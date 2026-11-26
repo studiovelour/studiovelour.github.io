@@ -1,279 +1,365 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="lv">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aurum Hair Clinic</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;900&family=Golos+Text:wght@400;500;600&family=Caveat:wght@600;700&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
 <style>
-:root{--ink:#1C1917;--ink2:#292524;--sand:#FAFAF9;--stone:#E7E5E4;--mute:#57534E;--gold:#D4A24C;--gold2:#A16207;--line:rgba(28,25,23,.12);--linel:rgba(250,250,249,.16)}
-*{box-sizing:border-box;margin:0;padding:0}
+/* VOICE: confident, hand-drawn, honest; a hairline is drawn by a person, not a conveyor.
+   IDEA: a surgeon's marker sketch on warm paper; violet marker notes over bold condensed type.
+   COLOUR and TYPE: paper beige, ink black, marker violet; Roboto Condensed 900 display, Golos Text, Caveat for notes. */
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font:16px/1.65 Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--sand)}
-a{color:inherit}
-.serif{font-family:Cormorant,"Cormorant Light",Georgia,serif;font-weight:600}
-.w{max-width:1200px;margin:0 auto;padding:0 24px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;font:600 14px Montserrat,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background .2s,color .2s}
-.gold{background:var(--gold);color:var(--ink)} .gold:hover{background:#E0B25E}
-.line{border-color:rgba(250,250,249,.4);color:var(--sand)} .line:hover{background:rgba(250,250,249,.08)}
-.dk{background:var(--ink);color:var(--sand)}
-header{position:sticky;top:0;z-index:30;background:rgba(28,25,23,.94);backdrop-filter:blur(8px);color:var(--sand)}
-.hd{display:flex;align-items:center;gap:28px;height:74px}
-.logo{font:600 27px Cormorant,"Cormorant Light",serif;text-decoration:none;letter-spacing:.02em}.logo span{color:var(--gold)}
-nav{display:flex;gap:26px;margin-left:auto;font-size:14px} nav a{text-decoration:none;color:var(--stone)} nav a:hover{color:var(--gold)}
-.lng{display:flex;gap:2px;border:1px solid var(--linel);border-radius:999px;padding:3px}
-.lng button{background:none;border:0;color:var(--stone);font:600 12px Montserrat;padding:6px 10px;border-radius:999px;cursor:pointer}
-.lng button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:80px 24px 100px}
-.eyebrow{font-size:13px;color:var(--gold);letter-spacing:.06em;margin-bottom:18px;font-weight:600}
-h1{font-size:clamp(44px,5.6vw,76px);line-height:1.03}
-.hero p.l{font-size:18px;color:#D6D3D1;max-width:520px;margin:24px 0 34px}
-.hero .ct{display:flex;gap:12px;flex-wrap:wrap}
-.art{aspect-ratio:4/5;border-radius:220px 220px 24px 24px;background:radial-gradient(120% 80% at 50% 0%,#3a2f22 0%,#1C1917 65%);border:1px solid var(--linel);position:relative;overflow:hidden}
-.art svg{position:absolute;inset:0;width:100%;height:100%}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linel)}
-.stats div{padding:28px 24px 34px 0} .stats b{display:block;font:600 34px/1.1 Cormorant,"Cormorant Light",serif;color:var(--gold)} .stats span{font-size:14px;color:#D6D3D1}
-section{padding:100px 0}
-.sh{max-width:680px;margin-bottom:50px} .sh h2{font-size:clamp(36px,4vw,54px);line-height:1.08} .sh p{color:var(--mute);margin-top:14px;font-size:17px}
-.dk .sh p{color:#D6D3D1}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px}
-.card svg{width:44px;height:44px;stroke:var(--gold2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.card h3{font:600 28px/1.15 Cormorant,"Cormorant Light",serif;margin:18px 0 10px} .card p{color:var(--mute);font-size:15px}
-.ba-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 18px}
-.tabs button{min-height:44px;padding:10px 20px;border-radius:999px;font:600 14px Montserrat;cursor:pointer;background:transparent;color:var(--ink);border:1px solid #A8A29E}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--sand);border-color:var(--ink)}
-.note{font-size:14px;color:var(--mute)}
-.ba{position:relative;aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:#1C1917;border:1px solid var(--line);user-select:none}
+body{margin:0;background:#ECE6DB;font-family:'Golos Text',system-ui,sans-serif;color:#111;font-size:17px;line-height:1.6;overflow-x:clip}
+a{color:#5B2DD9}a:hover{color:#3D1A9E}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #5B2DD9;outline-offset:3px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.wrap{max-width:1320px;margin:0 auto;padding-left:24px;padding-right:24px}
+.disp{font-family:'Roboto Condensed',sans-serif;font-weight:900;text-transform:uppercase;line-height:.9;margin:0}
+h2.disp{font-size:clamp(48px,7vw,104px)}
+.btn{display:inline-flex;align-items:center;text-decoration:none;font-weight:600;border-radius:10px;transition:transform 200ms,background-color 200ms}
+.btn:hover{transform:translateY(-2px)}
+.btn-v{background:#5B2DD9;color:#fff;padding:0 28px;min-height:56px}.btn-v:hover{color:#fff;background:#4A22BF}
+.btn-o{border:2px solid #111;color:#111;padding:0 28px;min-height:56px}.btn-o:hover{color:#111}
+.mk{font-family:Caveat,cursive;color:#5B2DD9;font-weight:700}
+.draw path.ln{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease forwards .4s}
+@keyframes draw{to{stroke-dashoffset:0}}
+header{position:sticky;top:0;z-index:10;background:rgba(236,230,219,.92);backdrop-filter:blur(10px);border-bottom:1px solid #D5CCBD}
+.hd{display:flex;gap:20px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.logo{font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:26px;color:#111;text-decoration:none}
+.nav-links{display:flex;gap:28px;font-size:15px}.nav-links a{color:#111;text-decoration:none;padding:10px 0}
+.hr{display:flex;gap:14px;align-items:center}
+.langs{display:flex;gap:4px}
+.langs button{font:inherit;font-size:13px;font-weight:600;background:transparent;border:2px solid transparent;border-radius:8px;min-width:40px;min-height:40px;cursor:pointer;color:#111}
+.langs button[aria-pressed="true"]{border-color:#111}
+.cta{background:#111;color:#ECE6DB;font-size:15px;padding:0 22px;min-height:46px}.cta:hover{color:#ECE6DB}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:center;margin-top:36px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.stat b{display:block;font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:64px;line-height:1}
+.stat span{font-size:15px;color:#BDB5A6}
+.row{padding:30px 0;border-bottom:2px solid #111;align-items:baseline}
+.row h3{margin:0;font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:clamp(30px,3.4vw,46px);line-height:1;text-transform:uppercase}
+.row p{margin:0;color:#3F3A33}
+.case{min-height:46px;padding:10px 20px;border-radius:6px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:transparent;color:#fff;border:2px solid #fff}
+.case[aria-pressed="true"]{background:#111;border-color:#111}
+.ba{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#E9E2D5;border:3px solid #111;box-shadow:12px 12px 0 #111}
 .ba svg{position:absolute;inset:0;width:100%;height:100%}
-.ba .before{clip-path:inset(0 50% 0 0)}
-.ba .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-1px)}
-.ba .knob{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;pointer-events:none}
-.ba .lb{position:absolute;top:18px;font-size:12px;font-weight:600;background:rgba(28,25,23,.8);color:#fff;padding:6px 12px;border-radius:999px}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
-.illus{font-size:12px;color:var(--mute);margin-top:12px}
-.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--linel)}
-.tl div{padding:28px 22px 0 0}
-.tl i{font:italic 500 18px Cormorant,"Cormorant Light",serif;color:var(--gold)}
-.tl h3{font:600 26px/1.15 Cormorant,"Cormorant Light",serif;margin:10px 0 8px} .tl p{font-size:15px;color:#D6D3D1}
-.pt{width:100%;border-collapse:collapse;font-size:16px;background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
-.pt th,.pt td{padding:20px 26px;text-align:left;border-bottom:1px solid var(--line)}
-.pt th{font-size:13px;color:var(--mute);font-weight:600;background:#F5F3F0}
-.pt td:last-child,.pt th:last-child{text-align:right;white-space:nowrap}
-.pt td b{font:600 22px Cormorant,"Cormorant Light",serif}
-.pn{font-size:14px;color:var(--mute);margin-top:16px}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-form{background:var(--ink2);border:1px solid var(--linel);border-radius:24px;padding:32px;display:grid;gap:18px}
-label{font-size:13px;font-weight:600;color:var(--stone);display:grid;gap:8px}
-input[type=text],input[type=tel]{min-height:48px;border-radius:12px;border:1px solid #57534E;background:#1C1917;color:var(--sand);padding:0 14px;font:15px Montserrat}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{display:inline-flex;align-items:center;gap:8px;border:1px solid #57534E;border-radius:999px;padding:9px 14px;font-weight:500;cursor:pointer}
-.chips input{accent-color:var(--gold)}
-.drop{border:1.5px dashed #57534E;border-radius:14px;padding:20px;text-align:center;font-size:14px;color:#A8A29E}
-.ok{display:none;background:#2f2a1f;border:1px solid var(--gold);color:var(--sand);padding:16px;border-radius:12px;font-size:14px}
-details{border-bottom:1px solid var(--line)} summary{list-style:none;cursor:pointer;padding:22px 36px 22px 0;font:600 24px/1.25 Cormorant,"Cormorant Light",serif;position:relative}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";position:absolute;right:0;top:18px;font:400 26px Montserrat;color:var(--gold2)}
-details[open] summary:after{content:"−"}
-details p{padding:0 0 22px;color:var(--mute);max-width:760px}
-footer{background:#0f0d0c;color:#A8A29E;font-size:14px;padding:32px 0}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media (max-width:900px){nav{display:none}.lng{margin-left:auto}.hero,.ba-wrap,.form{grid-template-columns:1fr}.art{max-width:420px}.cards{grid-template-columns:1fr}.stats,.tl{grid-template-columns:1fr 1fr}section{padding:72px 0}.hd .gold{display:none}}
-@media (max-width:520px){.stats,.tl{grid-template-columns:1fr}.pt th,.pt td{padding:16px}}
+.tag{position:absolute;top:14px;background:#111;color:#fff;font-size:13px;padding:6px 12px;border-radius:6px}
+.card{background:#F6F1E8;border:2px solid #111;border-radius:6px;padding:26px}
+.card h3{margin:10px 0 8px;font-size:20px;font-weight:600}.card p{margin:0;color:#3F3A33;font-size:16px}
+.price{border:2px solid #3A362F;border-radius:6px;padding:34px}
+.price h3{margin:0 0 10px;font-size:19px;font-weight:600}
+.price .v{font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:56px;line-height:1}
+.price p{margin:14px 0 0;color:#BDB5A6;font-size:16px}
+details{border-top:2px solid #111;padding:22px 0}details:last-of-type{border-bottom:2px solid #111}
+details summary{font-size:21px;font-weight:600}details p{margin:12px 0 0;color:#3F3A33}
+form label{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+form input,form textarea{width:100%;min-height:50px;padding:12px 14px;border:2px solid #111;border-radius:6px;font:inherit;background:#fff}
+form textarea{resize:vertical}
+.sent{margin:0;font-size:15px;color:#3D1A9E;font-weight:600;min-height:1em}
+@media (max-width:900px){.hero-grid,.two{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:minmax(0,1fr)}.nav-links,.cta{display:none!important}}
+@media (max-width:560px){.four{grid-template-columns:minmax(0,1fr)}.stat b{font-size:52px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.draw path.ln{stroke-dashoffset:0}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="w hd">
-  <a class="logo" href="#top">Aurum <span>Hair Clinic</span></a>
-  <nav><a href="#method" data-t="nMethod"></a><a href="#results" data-t="nResults"></a><a href="#prices" data-t="nPrices"></a><a href="#faq" data-t="nFaq"></a></nav>
-  <div class="lng" role="group" aria-label="Language"><button data-l="lv">LV</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
-  <a class="btn gold" href="#consult" data-t="cta"></a>
-</div></header>
 
-<main id="top">
-<div class="dk">
-  <div class="w hero">
-    <div>
-      <p class="eyebrow">Sapphire FUE · Rīga</p>
-      <h1 class="serif" data-t="h1"></h1>
-      <p class="l" data-t="lead"></p>
-      <div class="ct"><a class="btn gold" href="#consult" data-t="cta2"></a><a class="btn line" href="#results" data-t="seeRes"></a></div>
-    </div>
-    <div class="art" aria-hidden="true">
-      <svg viewBox="0 0 400 500">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8C27A"/><stop offset="1" stop-color="#A16207"/></linearGradient></defs>
-        <g stroke="url(#g)" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".9" id="strands"></g>
-        <circle cx="200" cy="330" r="92" fill="none" stroke="rgba(212,162,76,.35)"/>
-        <circle cx="200" cy="330" r="132" fill="none" stroke="rgba(212,162,76,.18)"/>
-        <g fill="#D4A24C" id="dots"></g>
-      </svg>
-    </div>
-  </div>
-  <div class="w"><div class="stats">
-    <div><b>1</b><span data-t="s1"></span></div>
-    <div><b>Sapphire</b><span data-t="s2"></span></div>
-    <div><b>12</b><span data-t="s3"></span></div>
-    <div><b>LV · RU · EN</b><span data-t="s4"></span></div>
-  </div></div>
+<header>
+<div class="wrap hd">
+<a href="#top" class="logo">AURUM<span style="color:#5B2DD9">.</span></a>
+<nav class="nav-links" data-i-label="navl">
+<a href="#method" data-i="n1"></a><a href="#results" data-i="n2"></a><a href="#prices" data-i="n3"></a><a href="#faq" data-i="n4"></a>
+</nav>
+<div class="hr">
+<div class="langs" role="group" aria-label="Language">
+<button type="button" data-l="lv">LV</button><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button>
 </div>
+<a href="#contact" class="btn cta" data-i="cta"></a>
+</div>
+</div>
+</header>
 
-<section id="method"><div class="w">
-  <div class="sh"><h2 class="serif" data-t="mH"></h2><p data-t="mP"></p></div>
-  <div class="cards">
-    <div class="card"><svg viewBox="0 0 48 48"><path d="M10 38L38 10M30 10h8v8"/></svg><h3 data-t="m1h"></h3><p data-t="m1p"></p></div>
-    <div class="card"><svg viewBox="0 0 48 48"><path d="M24 6c8 10 12 17 12 23a12 12 0 0 1-24 0c0-6 4-13 12-23z"/></svg><h3 data-t="m2h"></h3><p data-t="m2p"></p></div>
-    <div class="card"><svg viewBox="0 0 48 48"><path d="M8 40c6-14 10-22 16-30M18 40c4-10 7-16 12-22M28 40c3-7 6-12 10-16"/></svg><h3 data-t="m3h"></h3><p data-t="m3p"></p></div>
-  </div>
-</div></section>
+<section id="top" class="wrap" style="padding-top:56px;padding-bottom:40px">
+<p style="margin:0 0 18px;font-size:15px;font-weight:500" data-i="kick"></p>
+<h1 class="disp" style="font-size:clamp(56px,10.5vw,168px);line-height:.86;letter-spacing:-.02em" data-i="h1"></h1>
+<p class="mk" style="margin:6px 0 0 clamp(0px,34vw,520px);font-size:clamp(30px,3.4vw,46px);line-height:1;transform:rotate(-4deg)" data-i="h1n"></p>
+<div class="hero-grid">
+<div>
+<p style="margin:0 0 30px;max-width:520px;font-size:19px" data-i="lead"></p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#contact" class="btn btn-v" data-i="b1"></a>
+<a href="#results" class="btn btn-o" data-i="b2"></a>
+</div>
+</div>
+<div role="img" data-i-label="heroimg" style="position:relative;aspect-ratio:1/1;max-width:520px;width:100%;justify-self:end">
+<svg class="draw" viewBox="0 0 500 500" style="width:100%;height:100%;display:block" aria-hidden="true">
+<circle cx="250" cy="260" r="225" fill="#E2DACB"/>
+<path d="M150 470c-6-60 10-96 34-122-30-22-50-62-50-112 0-96 66-170 160-170 84 0 146 58 150 140 2 40-10 70-26 92l26 50c4 8-2 14-10 14h-20c4 22 0 40-14 48 6 18 0 34-24 36-26 2-46-4-58 12-10 14-8 26-6 30" fill="#F6F1E8" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+<path d="M150 236c-2-90 60-160 150-162 70-2 124 40 140 100" fill="none" stroke="#111" stroke-width="5" stroke-dasharray="4 10" stroke-linecap="round" opacity=".35"/>
+<path class="ln" d="M186 214c30-60 92-104 170-100 34 2 62 14 84 34" fill="none" stroke="#5B2DD9" stroke-width="8" stroke-linecap="round"/>
+<g fill="#5B2DD9"><circle cx="186" cy="214" r="7"/><circle cx="262" cy="134" r="7"/><circle cx="440" cy="148" r="7"/></g>
+<g stroke="#5B2DD9" stroke-width="3" stroke-linecap="round" fill="none"><path d="M120 120c20 10 36 26 44 50"/><path d="M156 162l8 10 4-14"/><path d="M400 70c-20 0-34 14-38 34"/><path d="M354 96l8 10 10-8"/></g>
+<text x="40" y="104" font-family="Caveat, cursive" font-weight="700" font-size="30" fill="#5B2DD9" data-i="s1"></text>
+<text x="492" y="56" text-anchor="end" font-family="Caveat, cursive" font-weight="700" font-size="28" fill="#5B2DD9" data-i="s2"></text>
+<text x="290" y="440" font-family="Caveat, cursive" font-weight="700" font-size="26" fill="#111" transform="rotate(-6 300 440)" data-i="s3"></text>
+</svg>
+</div>
+</div>
+</section>
 
-<section id="results" style="padding-top:0"><div class="w ba-wrap">
-  <div>
-    <div class="sh" style="margin:0"><h2 class="serif" data-t="rH"></h2><p data-t="rP"></p></div>
-    <div class="tabs" role="group" aria-label="Cases"><button data-c="0" aria-pressed="true" data-t="c0"></button><button data-c="1" aria-pressed="false" data-t="c1"></button><button data-c="2" aria-pressed="false" data-t="c2"></button></div>
-    <p class="note" id="cnote"></p>
-  </div>
-  <div>
-    <div class="ba" id="ba">
-      <svg viewBox="0 0 400 400" class="after" id="after"></svg>
-      <svg viewBox="0 0 400 400" class="before" id="before"></svg>
-      <div class="bar" id="bar"></div>
-      <div class="knob" id="knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1917" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
-      <span class="lb" style="left:18px" data-t="before"></span><span class="lb" style="right:18px" data-t="after"></span>
-      <input type="range" min="0" max="100" value="50" id="slider" aria-label="Before and after">
-    </div>
-    <p class="illus" data-t="illus"></p>
-  </div>
-</div></section>
+<section data-i-label="statl" style="border-block:2px solid #111;background:#111;color:#ECE6DB">
+<div class="wrap four" style="padding-top:40px;padding-bottom:40px">
+<div class="stat"><b>14</b><span data-i="st1"></span></div>
+<div class="stat"><b>3</b><span data-i="st2"></span></div>
+<div class="stat"><b>4 200+</b><span data-i="st3"></span></div>
+<div class="stat"><b data-i="st4b"></b><span data-i="st4"></span></div>
+</div>
+</section>
 
-<section class="dk"><div class="w">
-  <div class="sh"><h2 class="serif" data-t="tH"></h2></div>
-  <div class="tl">
-    <div><i data-t="t1i"></i><h3 data-t="t1h"></h3><p data-t="t1p"></p></div>
-    <div><i data-t="t2i"></i><h3 data-t="t2h"></h3><p data-t="t2p"></p></div>
-    <div><i data-t="t3i"></i><h3 data-t="t3h"></h3><p data-t="t3p"></p></div>
-    <div><i data-t="t4i"></i><h3 data-t="t4h"></h3><p data-t="t4p"></p></div>
-  </div>
-</div></section>
+<section id="method" class="wrap" style="padding-top:110px;padding-bottom:110px">
+<div style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:48px">
+<h2 class="disp" data-i="mh"></h2>
+<p class="mk" style="margin:0;font-size:34px;transform:rotate(-3deg)" data-i="mn"></p>
+</div>
+<div style="border-top:2px solid #111">
+<div class="two row"><h3><span class="mk" style="font-size:.9em;margin-right:14px">1</span><span data-i="m1"></span></h3><p data-i="m1t"></p></div>
+<div class="two row"><h3><span class="mk" style="font-size:.9em;margin-right:14px">2</span><span data-i="m2"></span></h3><p data-i="m2t"></p></div>
+<div class="two row"><h3><span class="mk" style="font-size:.9em;margin-right:14px">3</span><span data-i="m3"></span></h3><p data-i="m3t"></p></div>
+</div>
+</section>
 
-<section id="prices"><div class="w">
-  <div class="sh"><h2 class="serif" data-t="pH"></h2><p data-t="pP"></p></div>
-  <table class="pt">
-    <thead><tr><th data-t="pc1"></th><th data-t="pc2"></th></tr></thead>
-    <tbody>
-      <tr><td data-t="p1"></td><td><b data-t="free"></b></td></tr>
-      <tr><td data-t="p2"></td><td><span data-t="from"></span> <b>2 400 €</b></td></tr>
-      <tr><td data-t="p3"></td><td><span data-t="from"></span> <b>3 200 €</b></td></tr>
-      <tr><td data-t="p4"></td><td><span data-t="from"></span> <b>1 900 €</b></td></tr>
-    </tbody>
-  </table>
-  <p class="pn" data-t="pn"></p>
-</div></section>
+<section id="results" style="background:#5B2DD9;color:#fff">
+<div class="wrap two" style="padding-top:110px;padding-bottom:110px;align-items:center">
+<div>
+<h2 class="disp" style="margin-bottom:18px" data-i="rh"></h2>
+<p style="margin:0 0 28px;color:#E4DBFF;max-width:30em" data-i="rt"></p>
+<div style="display:flex;flex-wrap:wrap;gap:10px" id="cases">
+<button type="button" class="case" data-c="0" data-i="c1"></button>
+<button type="button" class="case" data-c="1" data-i="c2"></button>
+<button type="button" class="case" data-c="2" data-i="c3"></button>
+</div>
+<p class="mk" style="margin:26px 0 0;font-size:30px;color:#fff" id="note"></p>
+</div>
+<div>
+<div class="ba" role="img" data-i-label="bal">
+<svg id="after" viewBox="0 0 400 300" aria-hidden="true"></svg>
+<svg id="before" viewBox="0 0 400 300" aria-hidden="true" style="background:#D9D1C3"></svg>
+<div id="line" style="position:absolute;top:0;bottom:0;width:3px;background:#5B2DD9;left:calc(50% - 1.5px)"></div>
+<span class="tag" style="left:14px" data-i="bef"></span>
+<span class="tag" style="right:14px" data-i="aft"></span>
+</div>
+<label for="ba" style="display:block;margin:22px 0 6px;font-size:15px;color:#E4DBFF" data-i="bal"></label>
+<input id="ba" type="range" min="0" max="100" value="50" style="width:100%;min-height:44px;accent-color:#111">
+</div>
+</div>
+</section>
 
-<section class="dk" id="consult"><div class="w form">
-  <div class="sh"><h2 class="serif" data-t="fH"></h2><p data-t="fP"></p></div>
-  <form id="f" novalidate>
-    <label><span data-t="fName"></span><input type="text" name="n" autocomplete="name" required></label>
-    <label><span data-t="fContact"></span><input type="tel" name="c" autocomplete="tel" required></label>
-    <div><label style="margin-bottom:8px"><span data-t="fZone"></span></label>
-      <div class="chips"><label><input type="checkbox"><span data-t="c0"></span></label><label><input type="checkbox"><span data-t="c1"></span></label><label><input type="checkbox"><span data-t="c2"></span></label></div></div>
-    <div class="drop" data-t="fPhotos"></div>
-    <button class="btn gold" type="submit" data-t="fSend"></button>
-    <div class="ok" id="ok" role="status" data-t="fOk"></div>
-  </form>
-</div></section>
+<section class="wrap" style="padding-top:110px;padding-bottom:110px">
+<h2 class="disp" style="margin-bottom:56px" data-i="sh"></h2>
+<ol class="four" style="list-style:none;margin:0;padding:0">
+<li class="card"><div class="mk" style="font-size:52px;line-height:1">1</div><h3 data-i="p1"></h3><p data-i="p1t"></p></li>
+<li class="card"><div class="mk" style="font-size:52px;line-height:1">2</div><h3 data-i="p2"></h3><p data-i="p2t"></p></li>
+<li class="card"><div class="mk" style="font-size:52px;line-height:1">3</div><h3 data-i="p3"></h3><p data-i="p3t"></p></li>
+<li class="card"><div class="mk" style="font-size:52px;line-height:1">4</div><h3 data-i="p4"></h3><p data-i="p4t"></p></li>
+</ol>
+</section>
 
-<section id="faq"><div class="w">
-  <div class="sh"><h2 class="serif" data-t="qH"></h2></div>
-  <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
-  <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
-  <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
-  <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
-</div></section>
-</main>
-<footer><div class="w"><span>© 2026 Aurum Hair Clinic</span><span>Rīga</span></div></footer>
+<section id="prices" style="background:#111;color:#ECE6DB">
+<div class="wrap" style="padding-top:110px;padding-bottom:110px">
+<div style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:48px">
+<h2 class="disp" data-i="ph"></h2>
+<p class="mk" style="margin:0;font-size:34px;color:#8F6BFF;transform:rotate(-3deg)" data-i="pn"></p>
+</div>
+<div class="three">
+<div class="price"><h3 data-i="q1"></h3><div class="v">60 €</div><p data-i="q1t"></p></div>
+<div class="price" style="border-color:#8F6BFF;background:#5B2DD9;color:#fff"><h3>FUE</h3><div class="v" data-i="q2v"></div><p style="color:#E4DBFF" data-i="q2t"></p></div>
+<div class="price"><h3 data-i="q3"></h3><div class="v" data-i="q3v"></div><p data-i="q3t"></p></div>
+</div>
+</div>
+</section>
+
+<section id="faq" style="max-width:980px;margin:0 auto;padding:110px 24px">
+<h2 class="disp" style="margin-bottom:32px" data-i="fh"></h2>
+<details><summary data-i="f1"></summary><p data-i="f1t"></p></details>
+<details><summary data-i="f2"></summary><p data-i="f2t"></p></details>
+<details><summary data-i="f3"></summary><p data-i="f3t"></p></details>
+<details><summary data-i="f4"></summary><p data-i="f4t"></p></details>
+</section>
+
+<section id="contact" style="background:#E2DACB;border-top:2px solid #111">
+<div class="wrap two" style="padding-top:110px;padding-bottom:110px">
+<div>
+<h2 class="disp" style="margin-bottom:14px;font-size:clamp(48px,6vw,88px)" data-i="kh"></h2>
+<p class="mk" style="margin:0 0 28px;font-size:32px;transform:rotate(-2deg)" data-i="kn"></p>
+<p style="margin:0 0 6px"><strong data-i="ka"></strong> Krišjāņa Valdemāra iela 00, Rīga</p>
+<p style="margin:0 0 6px"><strong data-i="kp"></strong> <a href="tel:+37120000000">+371 20 000 000</a></p>
+<p style="margin:0"><strong>WhatsApp / Telegram:</strong> <a href="https://wa.me/37120000000">+371 20 000 000</a></p>
+</div>
+<form id="form" style="background:#F6F1E8;border:2px solid #111;border-radius:6px;padding:34px;display:flex;flex-direction:column;gap:18px;box-shadow:12px 12px 0 #5B2DD9">
+<div><label for="f-name" data-i="fn"></label><input id="f-name" type="text" autocomplete="name"></div>
+<div><label for="f-phone" data-i="fp"></label><input id="f-phone" type="tel" autocomplete="tel"></div>
+<div><label for="f-msg" data-i="fm"></label><textarea id="f-msg" rows="3"></textarea><p style="margin:6px 0 0;font-size:14px;color:#3F3A33" data-i="fmh"></p></div>
+<button type="submit" class="btn" style="background:#5B2DD9;color:#fff;border:0;font:inherit;font-weight:600;min-height:56px;border-radius:6px;cursor:pointer;justify-content:center" data-i="fs"></button>
+<p class="sent" id="sent" aria-live="polite"></p>
+</form>
+</div>
+</section>
+
+<footer style="background:#111;color:#8A8377;font-size:14px;overflow:hidden">
+<div aria-hidden="true" style="font-family:'Roboto Condensed',sans-serif;font-weight:900;font-size:clamp(90px,22vw,340px);line-height:.8;color:#ECE6DB;text-align:center;padding-top:40px;white-space:nowrap">AURUM<span style="color:#5B2DD9">.</span></div>
+<div class="wrap" style="padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between">
+<span data-i="foot"></span><span data-i="city"></span>
+</div>
+</footer>
 
 <script>
-const T={
-lv:{nMethod:"Metode",nResults:"Rezultāti",nPrices:"Cenas",nFaq:"Jautājumi",cta:"Konsultācija",cta2:"Pieteikties konsultācijai",seeRes:"Skatīt rezultātus",
-h1:"Dabīga matu līnija, ko veido ārsts, nevis konveijers",lead:"Matu transplantācija ar FUE metodi un safīra asmeņiem. Vienā dienā mēs strādājam tikai ar vienu pacientu.",
-s1:"pacients dienā, bez plūsmas",s2:"asmeņi smalkākiem kanāliem",s3:"mēneši novērošanas pēc operācijas",s4:"konsultācijas trīs valodās",
-mH:"Kāpēc safīra asmeņi",mP:"Mazāka trauma ādai nozīmē ātrāku dzīšanu un dabīgāku rezultātu.",
-m1h:"Smalkāki iegriezumi",m1p:"Safīrs ļauj veidot precīzākus mikrokanālus nekā tērauda asmeņi, audi tiek traumēti mazāk.",
-m2h:"Ātrāka dzīšana",m2p:"Mazāk tūskas un kreveļu, pie ierastās dzīves atgriežas ātrāk.",
-m3h:"Dabīgs augšanas leņķis",m3p:"Katrs kanāls tiek veidots jūsu matu augšanas leņķī, tāpēc līnija neizskatās pārstādīta.",
-rH:"Pirms un pēc",rP:"Velciet slīdni, lai salīdzinātu. Izvēlieties zonu.",c0:"Matu līnija",c1:"Pakausis",c2:"Bārda",
-n0:"Piemērs: matu līnijas atjaunošana, rezultāts pēc 12 mēnešiem.",n1:"Piemērs: pakauša zonas sabiezināšana, rezultāts pēc 12 mēnešiem.",n2:"Piemērs: bārdas veidošana, rezultāts pēc 9 mēnešiem.",
-before:"Pirms",after:"Pēc",illus:"Ilustrācija. Reālajā vietnē šeit būs pacientu fotogrāfijas ar viņu piekrišanu.",
-tH:"Kā notiek ārstēšana",t1i:"1. solis",t1h:"Foto konsultācija",t1p:"Atsūtiet 3 fotogrāfijas, ārsts novērtēs zonu un grafu skaitu.",t2i:"2. solis",t2h:"Plāns un cena",t2p:"Saņemat individuālu plānu ar fiksētu cenu pirms operācijas.",t3i:"3. solis",t3h:"Operācijas diena",t3p:"Viens pacients dienā, vietējā anestēzija, 6 līdz 8 stundas.",t4i:"4. solis",t4h:"Atveseļošanās",t4p:"Kontroles vizītes un saziņa ar klīniku 12 mēnešus.",
-pH:"Cenas",pP:"Galīgā cena ir atkarīga no grafu skaita un tiek fiksēta pēc konsultācijas.",pc1:"Pakalpojums",pc2:"Cena",p1:"Tiešsaistes foto konsultācija",p2:"FUE līdz 2000 grafiem",p3:"FUE 2000 līdz 3500 grafi",p4:"Bārdas transplantācija",free:"Bez maksas",from:"no",pn:"Demonstrācijas cenas vizuālam paraugam.",
-fH:"Bezmaksas foto konsultācija",fP:"Atstājiet kontaktus un atsūtiet fotogrāfijas. Ārsts atbildēs 24 stundu laikā.",fName:"Vārds",fContact:"Tālrunis vai WhatsApp",fZone:"Zona",fPhotos:"Fotogrāfijas: priekšpuse, virspuse, pakausis",fSend:"Nosūtīt",fOk:"Paldies! Šī ir demonstrācija, pieteikums netika nosūtīts.",
-qH:"Jautājumi",q1:"Vai operācija sāp?",a1:"Operāciju veic vietējā anestēzijā. Pacienti parasti apraksta sajūtas kā nelielu diskomfortu tikai anestēzijas brīdī.",q2:"Kad būs redzams rezultāts?",a2:"Pirmie mati sāk augt pēc 3 līdz 4 mēnešiem, galīgais rezultāts ir redzams pēc 12 mēnešiem.",q3:"Vai pārstādītie mati izkritīs?",a3:"Mati tiek ņemti no zonas, kas ir izturīga pret izkrišanu, tāpēc tie saglabājas ilgstoši.",q4:"Cik ilgi jāatpūšas pēc operācijas?",a4:"Lielākā daļa pacientu atgriežas pie biroja darba pēc 3 līdz 5 dienām."},
-ru:{nMethod:"Метод",nResults:"Результаты",nPrices:"Цены",nFaq:"Вопросы",cta:"Консультация",cta2:"Записаться на консультацию",seeRes:"Смотреть результаты",
-h1:"Естественная линия волос, которую делает врач, а не конвейер",lead:"Пересадка волос методом FUE сапфировыми лезвиями. В день мы работаем только с одним пациентом.",
-s1:"пациент в день, без потока",s2:"лезвия для более тонких каналов",s3:"месяцев наблюдения после операции",s4:"консультации на трёх языках",
-mH:"Почему сапфировые лезвия",mP:"Меньше травма кожи означает быстрее заживление и более естественный результат.",
-m1h:"Более тонкие разрезы",m1p:"Сапфир позволяет делать микроканалы аккуратнее стальных лезвий, ткани травмируются меньше.",
-m2h:"Быстрее заживление",m2p:"Меньше отёка и корочек, к обычной жизни возвращаются быстрее.",
-m3h:"Естественный угол роста",m3p:"Каждый канал направляется под угол ваших родных волос, поэтому линия не выглядит пересаженной.",
-rH:"До и после",rP:"Двигайте ползунок, чтобы сравнить. Выберите зону.",c0:"Линия лба",c1:"Макушка",c2:"Борода",
-n0:"Пример: восстановление линии лба, результат через 12 месяцев.",n1:"Пример: загущение макушки, результат через 12 месяцев.",n2:"Пример: формирование бороды, результат через 9 месяцев.",
-before:"До",after:"После",illus:"Иллюстрация. На реальном сайте здесь будут фото пациентов с их согласия.",
-tH:"Как проходит лечение",t1i:"Шаг 1",t1h:"Фото-консультация",t1p:"Пришлите 3 фото, врач оценит зону и количество графтов.",t2i:"Шаг 2",t2h:"План и цена",t2p:"Вы получаете индивидуальный план с фиксированной ценой до операции.",t3i:"Шаг 3",t3h:"День операции",t3p:"Один пациент в день, местная анестезия, от 6 до 8 часов.",t4i:"Шаг 4",t4h:"Восстановление",t4p:"Контрольные визиты и связь с клиникой в течение 12 месяцев.",
-pH:"Цены",pP:"Итоговая цена зависит от количества графтов и фиксируется после консультации.",pc1:"Услуга",pc2:"Цена",p1:"Онлайн фото-консультация",p2:"FUE до 2000 графтов",p3:"FUE от 2000 до 3500 графтов",p4:"Пересадка бороды",free:"Бесплатно",from:"от",pn:"Демонстрационные цены для визуального примера.",
-fH:"Бесплатная фото-консультация",fP:"Оставьте контакты и пришлите фото. Врач ответит в течение 24 часов.",fName:"Имя",fContact:"Телефон или WhatsApp",fZone:"Зона",fPhotos:"Фото: спереди, сверху, затылок",fSend:"Отправить",fOk:"Спасибо! Это демонстрация, заявка не отправлена.",
-qH:"Вопросы",q1:"Операция болезненная?",a1:"Операция проходит под местной анестезией. Пациенты обычно описывают ощущения как небольшой дискомфорт только в момент анестезии.",q2:"Когда будет виден результат?",a2:"Первые волосы начинают расти через 3-4 месяца, окончательный результат виден через 12 месяцев.",q3:"Пересаженные волосы выпадут?",a3:"Волосы берутся из зоны, устойчивой к выпадению, поэтому сохраняются надолго.",q4:"Сколько нужно на восстановление?",a4:"Большинство пациентов возвращаются к офисной работе через 3-5 дней."},
-en:{nMethod:"Method",nResults:"Results",nPrices:"Prices",nFaq:"Questions",cta:"Consultation",cta2:"Book a consultation",seeRes:"See results",
-h1:"A natural hairline, made by a doctor, not a conveyor belt",lead:"FUE hair transplantation with sapphire blades. We work with only one patient a day.",
-s1:"patient a day, no conveyor",s2:"blades for finer channels",s3:"months of follow-up after surgery",s4:"consultations in three languages",
-mH:"Why sapphire blades",mP:"Less trauma to the skin means faster healing and a more natural result.",
-m1h:"Finer incisions",m1p:"Sapphire makes more precise micro-channels than steel blades, with less tissue trauma.",
-m2h:"Faster healing",m2p:"Less swelling and scabbing, so you get back to normal life sooner.",
-m3h:"Natural growth angle",m3p:"Each channel follows the angle of your own hair, so the line never looks transplanted.",
-rH:"Before and after",rP:"Drag the slider to compare. Choose a zone.",c0:"Hairline",c1:"Crown",c2:"Beard",
-n0:"Example: hairline restoration, result after 12 months.",n1:"Example: crown thickening, result after 12 months.",n2:"Example: beard shaping, result after 9 months.",
-before:"Before",after:"After",illus:"Illustration. On a real site this shows patient photos, with their consent.",
-tH:"How treatment works",t1i:"Step 1",t1h:"Photo consultation",t1p:"Send 3 photos and the doctor assesses the zone and the number of grafts.",t2i:"Step 2",t2h:"Plan and price",t2p:"You get a personal plan with a fixed price before surgery.",t3i:"Step 3",t3h:"Surgery day",t3p:"One patient a day, local anaesthesia, 6 to 8 hours.",t4i:"Step 4",t4h:"Recovery",t4p:"Check-ups and direct contact with the clinic for 12 months.",
-pH:"Prices",pP:"The final price depends on the number of grafts and is fixed after the consultation.",pc1:"Service",pc2:"Price",p1:"Online photo consultation",p2:"FUE up to 2,000 grafts",p3:"FUE 2,000 to 3,500 grafts",p4:"Beard transplant",free:"Free",from:"from",pn:"Demo prices for a visual example.",
-fH:"Free photo consultation",fP:"Leave your contact and send photos. The doctor replies within 24 hours.",fName:"Name",fContact:"Phone or WhatsApp",fZone:"Zone",fPhotos:"Photos: front, top, back of the head",fSend:"Send",fOk:"Thank you! This is a demo, nothing was sent.",
-qH:"Questions",q1:"Does the surgery hurt?",a1:"Surgery is done under local anaesthesia. Patients usually describe mild discomfort only while it is applied.",q2:"When will I see the result?",a2:"New hair starts growing after 3 to 4 months, the final result shows at 12 months.",q3:"Will transplanted hair fall out?",a3:"Hair is taken from a zone resistant to hair loss, so it stays long term.",q4:"How long is recovery?",a4:"Most patients return to office work after 3 to 5 days."}};
-let L="lv",C=0;
-function apply(){document.documentElement.lang=L;document.querySelectorAll("[data-t]").forEach(e=>{const v=T[L][e.dataset.t];if(v!=null)e.textContent=v});
-document.querySelectorAll(".lng button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));document.getElementById("cnote").textContent=T[L]["n"+C]}
-document.querySelectorAll(".lng button").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("aurum-l",L)}catch(e){}apply()});
-try{const s=localStorage.getItem("aurum-l");if(s&&T[s])L=s}catch(e){}
-/* hero strands */
-(function(){const g=document.getElementById("strands"),d=document.getElementById("dots");let s="",p="";for(let i=0;i<46;i++){const x=40+i*7.1,top=60+Math.abs(23-i)*3.2+Math.sin(i)*6,bend=(i-23)*1.8;s+=`<path d="M${x} ${top+190} C ${x+bend*.4} ${top+120}, ${x+bend} ${top+60}, ${x+bend*1.6} ${top}"/>`;p+=`<circle cx="${x}" cy="${top+190}" r="1.6"/>`}g.innerHTML=s;d.innerHTML=p})();
-/* before / after: one set of follicles, "before" shows fewer of them */
-function rnd(seed){return function(){seed=(seed*16807)%2147483647;return seed/2147483647}}
-const PTS=[];(function(){for(let k=0;k<3;k++){const R=rnd(11+k*31),a=[];
- if(k===0){for(let i=0;i<1000;i++){const x=64+R()*272,y=100+R()*170;const dx=(x-200)/136;if(dx*dx+((y-400)/298)**2>1)continue;a.push([x,y,R(),R()])}}
- else if(k===1){for(let i=0;i<620;i++){const t=R()*Math.PI*2,r=Math.sqrt(R())*145;a.push([200+Math.cos(t)*r,200+Math.sin(t)*r,R(),t])}}
- else{for(let i=0;i<700;i++){const x=92+R()*216,y=150+R()*200;const dx=(x-200)/112;if(dx*dx+((y-140)/210)**2>1)continue;if(y<150+ (1-Math.abs(dx))*70)continue;if(Math.abs(x-200)<40&&y>232&&y<262)continue;a.push([x,y,R(),R()])}}
- PTS.push(a)}})();
-function head(kind,full){let h='<rect width="400" height="400" fill="#1C1917"/>',p="";
- if(kind===0){h+='<path d="M60 400 C 60 0 340 0 340 400" stroke="rgba(250,250,249,.16)" fill="none" stroke-width="1.5"/>';
-  for(const [x,y,r1,r2] of PTS[0]){const t=(x-64)/272,arc=Math.sin(t*Math.PI);
-   const hAfter=262-arc*48;const temple=Math.max(0,1-Math.abs(t-0.15)/0.15)+Math.max(0,1-Math.abs(t-0.85)/0.15);
-   const hBefore=200-arc*30-temple*75;
-   if(y>(full?hAfter:hBefore))continue;if(!full&&r1<0.35)continue;
-   const ang=(t-0.5)*0.8;p+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+ang*14).toFixed(1)}" y2="${(y-12).toFixed(1)}" opacity="${(0.45+r2*0.55).toFixed(2)}"/>`}}
- else if(kind===1){h+='<circle cx="200" cy="200" r="152" stroke="rgba(250,250,249,.16)" fill="none" stroke-width="1.5"/>';
-  for(const [x,y,r1,t] of PTS[1]){const r=Math.hypot(x-200,y-200);if(!full&&(r<88||r1<0.3))continue;const sw=t+1.9;
-   p+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+Math.cos(sw)*10).toFixed(1)}" y2="${(y+Math.sin(sw)*10).toFixed(1)}" opacity="${(0.45+r1*0.55).toFixed(2)}"/>`}}
- else{h+='<path d="M88 140 C 88 300 150 350 200 352 C 250 350 312 300 312 140" stroke="rgba(250,250,249,.16)" fill="none" stroke-width="1.5"/><path d="M168 248 C 186 240 214 240 232 248" stroke="rgba(250,250,249,.25)" fill="none" stroke-width="1.5"/>';
-  for(const [x,y,r1,r2] of PTS[2]){if(!full&&r1<0.68)continue;p+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+(x<200?-2.5:2.5)).toFixed(1)}" y2="${(y+8).toFixed(1)}" opacity="${(0.45+r2*0.55).toFixed(2)}"/>`}}
- return h+`<g stroke="#D4A24C" stroke-width="1.4" stroke-linecap="round">${p}</g>`}
-function draw(){document.getElementById("before").innerHTML=head(C,false);document.getElementById("after").innerHTML=head(C,true)}
-const sl=document.getElementById("slider"),bf=document.getElementById("before"),bar=document.getElementById("bar"),kn=document.getElementById("knob");
-function pos(v){bf.style.clipPath=`inset(0 ${100-v}% 0 0)`;bar.style.left=v+"%";kn.style.left=v+"%"}
-sl.oninput=e=>pos(+e.target.value);
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{C=+b.dataset.c;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));sl.value=50;pos(50);draw();apply()});
-document.getElementById("f").onsubmit=e=>{e.preventDefault();document.getElementById("ok").style.display="block"};
-draw();pos(50);apply();
+var T={
+lv:{navl:"Galvenā izvēlne",n1:"Metode",n2:"Rezultāti",n3:"Cenas",n4:"Jautājumi",cta:"Konsultācija",
+kick:"FUE matu transplantācija · Rīga",
+h1:'Matu līniju<br>zīmē <span style="position:relative;display:inline-block">ķirurgs<svg aria-hidden="true" viewBox="0 0 400 40" preserveAspectRatio="none" style="position:absolute;left:-2%;bottom:-14px;width:104%;height:28px"><path d="M4 26C80 12 180 8 260 14s110 10 134 4" fill="none" stroke="#5B2DD9" stroke-width="7" stroke-linecap="round"/></svg></span>',
+h1n:"nevis konveijers ✓",
+lead:"Matu transplantācija ar FUE metodi. Nākamo matu līniju ķirurgs uzzīmē ar marķieri uz jūsu ādas, un jūs to redzat pirms operācijas.",
+b1:"Pieteikties konsultācijai",b2:"Pirms un pēc",heroimg:"Shēma: galvas profils ar marķiera zīmētu nākamo matu līniju",
+s1:"jaunā līnija",s2:"dabisks leņķis",s3:"donora zona",statl:"Kāpēc mums uzticas",
+st1:"gadi klīnikai Rīgā",st2:"ķirurgi komandā",st3:"veiktas operācijas",st4b:"1",st4:"pacients dienā katram ķirurgam",
+mh:"Kāpēc FUE",mn:"bez lineāras rētas",
+m1:"Bez griezuma joslas",m1t:"Grafti tiek ņemti pa vienam, tāpēc donora zonā nepaliek lineāra rēta.",
+m2:"Ātrāka atlabšana",m2t:"Mazāk tūskas un kreveļu, pie ierastās dzīves atgriežas jau pēc dažām dienām.",
+m3:"Dabisks augšanas leņķis",m3t:"Katru kanālu ķirurgs virza dabisko matu leņķī, tāpēc līnija neizskatās “pārstādīta”.",
+rh:"Pirms un pēc",rt:"Šeit būs jūsu pacientu foto. Koncepcijā ilustrācijas. Velciet slīdni, lai salīdzinātu.",
+c1:"Pieres līnija",c2:"Galvas virsotne",c3:"Deniņi",
+notes:["1. gadījums: 2 400 grafti, foto pēc 12 mēnešiem","2. gadījums: 1 800 grafti, foto pēc 12 mēnešiem","3. gadījums: 1 500 grafti, foto pēc 10 mēnešiem"],
+bef:"Pirms",aft:"Pēc",bal:"Salīdzinājums pirms un pēc",
+sh:"Četri soļi",p1:"Konsultācija",p1t:"Klātienē vai pēc foto. Ķirurgs novērtē donora zonu un uzzīmē nākamo līniju.",
+p2:"Plāns un cena",p2t:"Precīzs graftu skaits un fiksēta cena pirms operācijas, bez piemaksām vēlāk.",
+p3:"Operācija",p3t:"Viena diena vietējā anestēzijā. Varat skatīties filmu vai atpūsties.",
+p4:"Novērošana",p4t:"Kontroles apskates un saziņa ar ķirurgu visu gadu, kamēr aug mati.",
+ph:"Cenas",pn:"par operāciju, nevis par graftu",q1:"Konsultācija",q1t:"Apskate, plāns, graftu aprēķins. Tiek ieskaitīta operācijas cenā.",
+q2v:"no 2 900 €",q2t:"Fiksēta cena par operāciju. Analīzes, medikamenti un aprūpe iekļauti.",
+q3:"Novērtējums pēc foto",q3v:"Bez maksas",q3t:"Atsūtiet 4 foto, un ķirurgs atbildēs ar provizorisku plānu.",
+fh:"Jautājumi",f1:"Vai tas sāp?",f1t:"Operācija notiek vietējā anestēzijā. Nepatīkami ir tikai injekcijas brīdī, tālāk jūs neko nejūtat.",
+f2:"Kad būs redzams rezultāts?",f2t:"Pirmie mati parādās pēc 3-4 mēnešiem, galīgo rezultātu vērtē pēc 12 mēnešiem.",
+f3:"Ar ko FUE atšķiras no FUT?",f3t:"FUE grafti tiek ņemti pa vienam, bez ādas joslas un lineāras rētas.",
+f4:"Vai var atbraukt no citas valsts?",f4t:"Jā. Pietiek ar 2-3 dienām Rīgā, iepriekšējo konsultāciju veicam tiešsaistē.",
+kh:"Uzzīmēsim jūsu līniju",kn:"atbildēsim darba dienas laikā",ka:"Adrese:",kp:"Tālrunis:",
+fn:"Vārds",fp:"Tālrunis vai messenger",fm:"Kas jūs satrauc",fmh:"Nav obligāti. Piemēram: atkāpusies matu līnija, galvas virsotne, labošana pēc citas klīnikas.",
+fs:"Nosūtīt pieteikumu",sent:"Šī ir demo versija: pieteikums netika nosūtīts. Īstajā vietnē mēs atbildētu darba dienas laikā.",
+foot:"© Aurum Hair Clinic. Koncepcija no Velour Studio. Izdomāta klīnika, paraugteksts.",city:"Rīga, Latvija"},
+ru:{navl:"Основное меню",n1:"Метод",n2:"Результаты",n3:"Цены",n4:"Вопросы",cta:"Консультация",
+kick:"Пересадка волос FUE · Рига",
+h1:'Линию волос<br>рисует <span style="position:relative;display:inline-block">хирург<svg aria-hidden="true" viewBox="0 0 400 40" preserveAspectRatio="none" style="position:absolute;left:-2%;bottom:-14px;width:104%;height:28px"><path d="M4 26C80 12 180 8 260 14s110 10 134 4" fill="none" stroke="#5B2DD9" stroke-width="7" stroke-linecap="round"/></svg></span>',
+h1n:"а не конвейер ✓",
+lead:"Пересадка волос методом FUE. Будущую линию хирург рисует маркером на вашей коже, и вы видите её до операции.",
+b1:"Записаться на консультацию",b2:"До и после",heroimg:"Схема: профиль головы с нарисованной маркером будущей линией волос",
+s1:"новая линия",s2:"угол как у родных",s3:"донорская зона",statl:"Почему нам доверяют",
+st1:"лет клинике в Риге",st2:"хирурга в команде",st3:"проведённых операций",st4b:"1",st4:"пациент в день на хирурга",
+mh:"Почему FUE",mn:"без линейного шрама",
+m1:"Без полосы кожи",m1t:"Графты извлекают по одному, поэтому в донорской зоне не остаётся линейного шрама.",
+m2:"Быстрее восстановление",m2t:"Меньше отёка и корочек, к обычной жизни возвращаются уже через несколько дней.",
+m3:"Естественный угол роста",m3t:"Каждый канал хирург направляет под угол ваших родных волос, поэтому линия не выглядит «пересаженной».",
+rh:"До и после",rt:"Здесь будут фото ваших пациентов. В концепте иллюстрации. Двигайте ползунок, чтобы сравнить.",
+c1:"Линия лба",c2:"Макушка",c3:"Залысины",
+notes:["Случай 1: 2 400 графтов, фото через 12 месяцев","Случай 2: 1 800 графтов, фото через 12 месяцев","Случай 3: 1 500 графтов, фото через 10 месяцев"],
+bef:"До",aft:"После",bal:"Сравнение до и после",
+sh:"Четыре шага",p1:"Консультация",p1t:"Очно или по фото. Хирург оценивает донорскую зону и рисует будущую линию.",
+p2:"План и цена",p2t:"Точное число графтов и фиксированная стоимость до операции, без доплат потом.",
+p3:"Операция",p3t:"Один день под местной анестезией. Можно смотреть фильм или отдыхать.",
+p4:"Наблюдение",p4t:"Контрольные осмотры и связь с хирургом весь год, пока растут волосы.",
+ph:"Цены",pn:"за операцию, а не за графт",q1:"Консультация",q1t:"Осмотр, план, расчёт графтов. Засчитывается в стоимость операции.",
+q2v:"от 2 900 €",q2t:"Фиксированная цена за операцию. Анализы, препараты и уход включены.",
+q3:"Оценка по фото",q3v:"Бесплатно",q3t:"Пришлите 4 фото, и хирург ответит с предварительным планом.",
+fh:"Вопросы",f1:"Больно ли это?",f1t:"Операция идёт под местной анестезией. Неприятно только в момент укола, дальше вы ничего не чувствуете.",
+f2:"Когда будет виден результат?",f2t:"Первые волосы появляются через 3-4 месяца, итоговый результат оценивают через 12 месяцев.",
+f3:"Чем FUE отличается от FUT?",f3t:"При FUE графты извлекают по одному, без полосы кожи и линейного шрама.",
+f4:"Можно ли приехать из другой страны?",f4t:"Да. Достаточно 2-3 дней в Риге, предварительную консультацию проводим онлайн.",
+kh:"Давайте нарисуем вашу линию",kn:"ответим в течение рабочего дня",ka:"Адрес:",kp:"Телефон:",
+fn:"Имя",fp:"Телефон или мессенджер",fm:"Что вас беспокоит",fmh:"Необязательно. Например: залысины, макушка, исправление после другой клиники.",
+fs:"Отправить заявку",sent:"Это демо-версия: заявка не отправлена. На настоящем сайте мы бы ответили в течение рабочего дня.",
+foot:"© Aurum Hair Clinic. Концепт Velour Studio. Вымышленная клиника, примерный текст.",city:"Рига, Латвия"},
+en:{navl:"Main menu",n1:"Method",n2:"Results",n3:"Prices",n4:"FAQ",cta:"Consultation",
+kick:"FUE hair transplant · Riga",
+h1:'Your hairline<br>is drawn by <span style="position:relative;display:inline-block">a surgeon<svg aria-hidden="true" viewBox="0 0 400 40" preserveAspectRatio="none" style="position:absolute;left:-2%;bottom:-14px;width:104%;height:28px"><path d="M4 26C80 12 180 8 260 14s110 10 134 4" fill="none" stroke="#5B2DD9" stroke-width="7" stroke-linecap="round"/></svg></span>',
+h1n:"not a conveyor ✓",
+lead:"FUE hair transplantation. The surgeon draws your future hairline with a marker on your skin, so you see it before the procedure.",
+b1:"Book a consultation",b2:"Before and after",heroimg:"Sketch: a head in profile with the future hairline drawn in marker",
+s1:"new hairline",s2:"natural angle",s3:"donor area",statl:"Why patients trust us",
+st1:"years in Riga",st2:"surgeons on the team",st3:"procedures performed",st4b:"1",st4:"patient a day per surgeon",
+mh:"Why FUE",mn:"no linear scar",
+m1:"No strip of skin",m1t:"Grafts are taken one by one, so no linear scar is left in the donor area.",
+m2:"Faster recovery",m2t:"Less swelling and fewer scabs; most people are back to normal life within days.",
+m3:"Natural growth angle",m3t:"The surgeon sets every channel at the angle of your own hair, so the hairline never looks “transplanted”.",
+rh:"Before and after",rt:"Your patients' photos go here. This concept uses illustrations. Move the slider to compare.",
+c1:"Hairline",c2:"Crown",c3:"Temples",
+notes:["Case 1: 2,400 grafts, photo after 12 months","Case 2: 1,800 grafts, photo after 12 months","Case 3: 1,500 grafts, photo after 10 months"],
+bef:"Before",aft:"After",bal:"Before and after comparison",
+sh:"Four steps",p1:"Consultation",p1t:"In person or by photo. The surgeon assesses the donor area and draws the future hairline.",
+p2:"Plan and price",p2t:"The exact number of grafts and a fixed price before surgery, with no extras later.",
+p3:"Procedure",p3t:"One day under local anaesthesia. You can watch a film or rest.",
+p4:"Follow-up",p4t:"Check-ups and direct contact with the surgeon for a full year while your hair grows.",
+ph:"Prices",pn:"per procedure, not per graft",q1:"Consultation",q1t:"Examination, plan and graft estimate. Credited towards the procedure.",
+q2v:"from 2,900 €",q2t:"A fixed price per procedure. Tests, medication and aftercare included.",
+q3:"Photo assessment",q3v:"Free",q3t:"Send 4 photos and the surgeon will reply with a preliminary plan.",
+fh:"FAQ",f1:"Does it hurt?",f1t:"The procedure is done under local anaesthesia. You feel only the injection, then nothing.",
+f2:"When will I see the result?",f2t:"First hair appears after 3-4 months; the final result is assessed at 12 months.",
+f3:"How is FUE different from FUT?",f3t:"With FUE, grafts are taken one by one, with no strip of skin and no linear scar.",
+f4:"Can I come from another country?",f4t:"Yes. 2-3 days in Riga are enough; the first consultation is held online.",
+kh:"Let's draw your hairline",kn:"we reply within one working day",ka:"Address:",kp:"Phone:",
+fn:"Name",fp:"Phone or messenger",fm:"What concerns you",fmh:"Optional. For example: receding hairline, crown, repair after another clinic.",
+fs:"Send request",sent:"This is a demo: the request was not sent. On the real site we would reply within one working day.",
+foot:"© Aurum Hair Clinic. Concept by Velour Studio. Fictional clinic, sample content.",city:"Riga, Latvia"}
+};
+var lang="lv",picked=0;
+try{var s=localStorage.getItem("aurum-lang");if(T[s])lang=s}catch(e){}
+function apply(){
+  var d=T[lang];document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(function(el){var k=el.getAttribute("data-i");if(d[k]!=null){if(el.namespaceURI==="http://www.w3.org/2000/svg")el.textContent=d[k];else el.innerHTML=d[k]}});
+  document.querySelectorAll("[data-i-label]").forEach(function(el){el.setAttribute("aria-label",d[el.getAttribute("data-i-label")])});
+  document.querySelectorAll(".langs button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===lang?"true":"false")});
+  document.getElementById("note").textContent=d.notes[picked];
+  document.getElementById("sent").textContent="";
+}
+document.querySelectorAll(".langs button").forEach(function(b){b.addEventListener("click",function(){lang=b.getAttribute("data-l");try{localStorage.setItem("aurum-lang",lang)}catch(e){}apply()})});
+
+/* before/after illustration: top view of a head, dots = hair density */
+function rnd(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}}
+function head(sparse,dense){
+  var r=rnd(7),out='<ellipse cx="200" cy="158" rx="118" ry="134" fill="#F1E3D3" stroke="#111" stroke-width="4"/>'
+   +'<path d="M186 22l14-14 14 14" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>';
+  for(var i=0;i<1500;i++){
+    var x=82+r()*236,y=24+r()*268,dx=(x-200)/118,dy=(y-158)/134;
+    if(dx*dx+dy*dy>.93)continue;
+    var keep=dense?.88:1-sparse(dx,dy);
+    if(r()>keep)continue;
+    var a=(r()-.5)*.6+dx*.5,l=5+r()*3;
+    out+='<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+'l'+(Math.sin(a)*l).toFixed(1)+' '+(Math.cos(a)*l).toFixed(1)+'" stroke="#2B231C" stroke-width="1.6" stroke-linecap="round"/>';
+  }
+  return out;
+}
+var zones=[
+  function(dx,dy){return dy<-.15?Math.min(.97,(-.15-dy)*3.2):0},
+  function(dx,dy){var d=Math.sqrt(dx*dx+(dy-.2)*(dy-.2));return d<.5?.97-d*1.1:0},
+  function(dx,dy){return dy<-.25&&Math.abs(dx)>.28?Math.min(.95,(Math.abs(dx)-.28)*2.4+(-.25-dy)*1.4):0}
+];
+function draw(){
+  document.getElementById("before").innerHTML=head(zones[picked],false);
+  document.getElementById("after").innerHTML=head(zones[picked],true);
+  document.querySelectorAll(".case").forEach(function(b){b.setAttribute("aria-pressed",+b.getAttribute("data-c")===picked?"true":"false")});
+  document.getElementById("note").textContent=T[lang].notes[picked];
+  document.getElementById("ba").value=50;slide();
+}
+function slide(){var p=+document.getElementById("ba").value;
+  document.getElementById("before").style.clipPath="inset(0 "+(100-p)+"% 0 0)";
+  document.getElementById("line").style.left="calc("+p+"% - 1.5px)";}
+document.getElementById("ba").addEventListener("input",slide);
+document.querySelectorAll(".case").forEach(function(b){b.addEventListener("click",function(){picked=+b.getAttribute("data-c");draw()})});
+document.getElementById("form").addEventListener("submit",function(e){e.preventDefault();document.getElementById("sent").textContent=T[lang].sent});
+apply();draw();
 </script>
-<a href="../../" style="position:fixed;left:12px;bottom:84px;z-index:99999;background:#5B1F2A;color:#F4EFE6;font:500 12px/1.3 Inter,system-ui,sans-serif;padding:8px 12px;border-radius:20px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)">Concept by Velour Studio. Fictional business.</a></body>
+<a href="../../" class="vlr-badge" style="position:fixed;left:12px;bottom:84px;z-index:99999;background:#5B1F2A;color:#F4EFE6;font:500 12px/1.3 Inter,system-ui,sans-serif;padding:8px 12px;border-radius:20px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)">Concept by Velour Studio. Fictional business.</a>
+</body>
 </html>
