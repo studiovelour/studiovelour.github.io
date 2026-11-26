@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanok Thai Spa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+<style>
+/* VOICE: warm, slow, sensory; an evening in Thailand in the middle of Vilnius.
+   IDEA: a temple garden at dusk; you step out of the city into it.
+   PICTURE: a full-bleed illustrated scene of temple roofs, saffron sun, palms and a lotus pond.
+   COLOUR and TYPE: deep jungle green, saffron, lotus pink, rice-paper light; Yeseva One titles, Nunito Sans text.
+   LAYOUT: fixed side rail instead of a header, poster hero, sideways massage carousel, live ritual builder, messenger booking. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF4E8,#10201B);--paper:light-dark(#FFFBF3,#172A24);--ink:light-dark(#22261F,#F2EBDD);--soft:light-dark(#6A6656,#BDB6A2);
+--jungle:#0F4D3F;--deep:#0A3229;--saffron:#E8892F;--gold:#F2C14E;--lotus:#F0A3B6;--line:light-dark(#E8DCC6,#2B4038)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,82px)}h2{font-size:clamp(32px,4vw,52px)}h3{font-size:24px;line-height:1.2}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rail{position:fixed;inset:0 auto 0 0;width:96px;z-index:30;background:var(--deep);color:#F7EBD3;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{writing-mode:vertical-rl;transform:rotate(180deg);font:400 28px "Yeseva One",serif;text-decoration:none;letter-spacing:.04em;display:flex;align-items:center;gap:14px}
+.brand svg{width:34px;height:34px;transform:rotate(90deg)}
+.rnav{display:flex;flex-direction:column;gap:6px}
+.rnav a{writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;font-size:14px;opacity:.72;padding:10px 6px}.rnav a:hover{opacity:1}
+.langs{display:flex;flex-direction:column;gap:4px}
+.langs button{border:0;background:none;color:inherit;opacity:.65;font:700 13px "Nunito Sans",system-ui,sans-serif;width:44px;height:38px;border-radius:12px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--saffron);color:#1C140C;opacity:1}
+main{margin-left:96px}
+.hero{position:relative;min-height:min(100vh,860px);display:flex;align-items:flex-end;overflow:hidden;background:#F0A35A;color:#FFF7E8}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .copy{position:relative;z-index:2;padding:clamp(28px,5vw,72px);max-width:760px}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);margin-top:18px;max-width:30em;color:#F6EAD2}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:700 16px "Nunito Sans",system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn svg{width:20px;height:20px}
+.btn.wa{background:#25D366;color:#0B2B19}.btn.tg{background:#2AABEE;color:#062436}.btn.sf{background:var(--saffron);color:#1C140C}
+.btn.ghost{background:rgba(10,50,41,.35);color:#FFF7E8;box-shadow:inset 0 0 0 1.5px rgba(255,247,232,.7)}
+.band{padding:clamp(56px,7vw,112px) clamp(20px,5vw,72px)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:34px}
+.head p{color:var(--soft);max-width:30em}
+.arrows{display:flex;gap:10px}
+.arrows button{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;cursor:pointer}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.m{flex:0 0 min(330px,82vw);scroll-snap-align:start;background:var(--paper);border-radius:32px 32px 32px 4px;overflow:hidden;border:1.5px solid var(--line);display:flex;flex-direction:column}
+.m .art{height:190px;display:block}.m .art svg{width:100%;height:100%;display:block}
+.m .t{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.m p{color:var(--soft);font-size:15.5px}
+.m .pr{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.m .pr span{font-size:14px;font-weight:700;background:var(--bg);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.builder{background:var(--jungle);color:#F7EBD3;position:relative;overflow:hidden}
+.builder .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);position:relative;z-index:1}
+.builder .head p{color:#CFE0D6}
+fieldset{border:0;padding:0;margin:0 0 24px}legend{font-weight:700;margin-bottom:10px;font-size:15px;color:#F2C14E}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font:600 15.5px "Nunito Sans",system-ui,sans-serif;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(247,235,211,.35);background:transparent;color:#F7EBD3;cursor:pointer}
+.pill[aria-pressed=true]{background:#F7EBD3;color:var(--deep);border-color:#F7EBD3}
+.pill:disabled{opacity:.3;cursor:not-allowed}
+.ticket{background:#FFF7E8;color:#22261F;border-radius:28px;padding:28px;align-self:start;position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;top:58%;width:28px;height:28px;border-radius:50%;background:var(--jungle)}
+.ticket::before{left:-14px}.ticket::after{right:-14px}
+.ticket .sum{font:400 64px "Yeseva One",serif;line-height:1;margin:6px 0 4px;color:var(--jungle)}
+.ticket ul{margin:16px 0 0;padding:16px 0 0;list-style:none;border-top:2px dashed #E3D6BE;display:grid;gap:6px;font-size:15.5px}
+.ticket .btns{display:grid;gap:10px;margin-top:22px}
+.small{font-size:14px;color:#8A8370;margin-top:12px}
+.ritual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative;margin-top:10px}
+.ritual::before{content:"";position:absolute;left:6%;right:6%;top:58px;border-top:2px dotted var(--saffron)}
+.ritual div{text-align:center;position:relative}
+.ritual .ic{width:116px;height:116px;margin:0 auto 18px;border-radius:50%;background:var(--paper);border:1.5px solid var(--line);display:grid;place-items:center}
+.ritual .ic svg{width:64px;height:64px}
+.ritual p{color:var(--soft);font-size:15.5px;margin-top:6px}
+.gift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;background:var(--lotus);color:#2A1A20}
+.gift p{color:#4A2E37;margin-top:14px}
+.card{aspect-ratio:16/10;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(60,20,30,.55);transform:rotate(-3deg)}
+.card svg{width:100%;height:100%;display:block}
+.amts{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.amts .pill{color:#2A1A20;border-color:rgba(42,26,32,.35)}.amts .pill[aria-pressed=true]{background:#2A1A20;color:#FFE9EE;border-color:#2A1A20}
+.gal{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:220px 220px;gap:14px}
+.gal div{border-radius:24px;overflow:hidden;position:relative}.gal div:first-child{grid-row:span 2}
+.gal svg{width:100%;height:100%;display:block}
+.gal span{position:absolute;left:14px;bottom:12px;font-size:13px;background:rgba(255,251,243,.85);color:#22261F;padding:4px 10px;border-radius:999px}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px)}
+.contact{display:grid;gap:16px;align-content:start;margin-top:24px}.contact div{border-left:3px solid var(--saffron);padding-left:14px}
+.contact b{display:block;font-size:14px;color:var(--soft);font-weight:600}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.faq div{background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:22px}.faq h3{font-size:20px}.faq p{color:var(--soft);margin-top:8px;font-size:15.5px}
+footer{padding:26px clamp(20px,5vw,72px);font-size:14px;color:var(--soft);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+.mbar{display:none}
+@media(max-width:900px){
+ .rail{inset:0 0 auto 0;width:auto;height:64px;flex-direction:row;padding:0 14px}
+ .brand{writing-mode:horizontal-tb;transform:none;font-size:24px}.brand svg{transform:none;width:28px;height:28px}
+ .rnav{display:none}.langs{flex-direction:row}
+ main{margin-left:0;padding-top:64px}
+ .builder .grid,.gift,.info{grid-template-columns:minmax(0,1fr)}
+ .ritual{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.ritual::before{display:none}
+ .faq{grid-template-columns:minmax(0,1fr)}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:40}
+ .mbar .btn{min-height:50px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+ footer{padding-bottom:84px}}
+@media(max-width:600px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:180px 140px 140px}.gal div:first-child{grid-column:span 2;grid-row:auto}.ticket .sum{font-size:52px}.hero{min-height:680px}.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(10,50,41,.95) 0,rgba(10,50,41,.75) 42%,rgba(10,50,41,0) 70%)}.arrows{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float{animation:none!important}}
+.float{animation:bob 6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body>
+<aside class="rail">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c4 6 4 14 0 22-4-8-4-16 0-22z" fill="#F0A3B6"/><path d="M20 28C14 26 9 20 8 13c6 1 10 6 12 15zM20 28c6-2 11-8 12-15-6 1-10 6-12 15z" fill="#E8892F"/><path d="M8 30h24" stroke="#F2C14E" stroke-width="2.5" stroke-linecap="round"/></svg>Kanok</a>
+  <nav class="rnav"><a href="#massages" data-i="n1"></a><a href="#builder" data-i="n2"></a><a href="#gift" data-i="n3"></a><a href="#info" data-i="n4"></a></nav>
+  <div class="langs" role="group" aria-label="Language"><button data-l="lt">LT</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+</aside>
+
+<main>
+<section class="hero" id="top">
+  <svg class="scene" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMax slice" id="scene" aria-hidden="true"></svg>
+  <div class="copy">
+    <h1 data-i="h1"></h1>
+    <p class="lead" data-i="lead"></p>
+    <div class="cta"><a class="btn wa" id="wa1" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span data-i="wa"></span></a><a class="btn ghost" href="#massages" data-i="pick"></a></div>
+  </div>
+</section>
+
+<section class="band" id="massages">
+  <div class="head"><div><h2 data-i="h2a"></h2><p data-i="p2a" style="margin-top:12px"></p></div>
+    <div class="arrows"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div></div>
+  <div class="track" id="track"></div>
+</section>
+
+<section class="band builder" id="builder">
+  <div class="head"><div><h2 data-i="h2b"></h2><p data-i="p2b" style="margin-top:12px"></p></div></div>
+  <div class="grid">
+    <div>
+      <fieldset><legend data-i="lb1"></legend><div class="pills" id="b-type"></div></fieldset>
+      <fieldset><legend data-i="lb2"></legend><div class="pills" id="b-dur"></div></fieldset>
+      <fieldset><legend data-i="lb3"></legend><div class="pills" id="b-ext"></div></fieldset>
+    </div>
+    <div class="ticket" aria-live="polite">
+      <b data-i="total"></b>
+      <div class="sum" id="sum"></div>
+      <ul id="lines"></ul>
+      <div class="btns"><a class="btn wa" id="wa2" href="#"><span data-i="bwa"></span></a><a class="btn tg" id="tg2" href="#"><span data-i="btg"></span></a></div>
+      <p class="small" data-i="pnote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="head"><h2 data-i="h2c"></h2></div>
+  <div class="ritual" id="ritual"></div>
+</section>
+
+<section class="band gift" id="gift">
+  <div>
+    <h2 data-i="h2d"></h2>
+    <p data-i="p2d"></p>
+    <div class="amts" id="amts"></div>
+    <a class="btn sf" id="wa3" href="#" data-i="bgift"></a>
+  </div>
+  <div class="card"><svg viewBox="0 0 640 400" id="gcard"></svg></div>
+</section>
+
+<section class="band">
+  <div class="head"><h2 data-i="h2e"></h2><p data-i="p2e"></p></div>
+  <div class="gal" id="gal"></div>
+</section>
+
+<section class="band" id="info">
+  <div class="info">
+    <div><h2 data-i="h2f"></h2>
+      <div class="contact"><div><b data-i="ca"></b><span data-i="cav"></span></div><div><b data-i="ch"></b><span data-i="chv"></span></div><div><b>WhatsApp / Telegram</b>+370 600 00000</div></div></div>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+<footer><span>© 2026 Kanok Thai Spa</span><span data-i="credit"></span></footer>
+</main>
+<div class="mbar"><a class="btn wa" id="wa4" href="#">WhatsApp</a><a class="btn tg" id="tg4" href="#">Telegram</a></div>
+
+<script>
+{
+const T={
+lt:{n1:"Masažai",n2:"Ritualas",n3:"Dovanos",n4:"Kontaktai",h1:"Tajų masažas Vilniaus senamiestyje",
+lead:"Tradicinės technikos, šiltas aliejus ir ramybė. Parašykite mums, ir per kelias minutes rasime jums laiką.",wa:"Parašyti WhatsApp",pick:"Rinktis masažą",
+h2a:"Masažai",p2a:"Kiekvieną masažą pritaikome jūsų kūnui ir nuotaikai.",min:"min",
+h2b:"Susikurkite savo ritualą",p2b:"Pasirinkite masažą, trukmę ir priedus. Kainą matysite iškart, o rezervuoti galėsite viena žinute.",
+lb1:"Masažas",lb2:"Trukmė",lb3:"Priedai",total:"Iš viso",bwa:"Rezervuoti per WhatsApp",btg:"Rezervuoti per Telegram",pnote:"Koncepto pavyzdinės kainos.",
+msg:"Sveiki! Norėčiau užsiregistruoti:",
+h2c:"Kaip vyksta vizitas",h2d:"Dovanų kuponai",p2d:"Gražus kuponas el. paštu arba atspausdintas. Galioja 6 mėnesius ir tinka bet kuriam masažui.",bgift:"Užsakyti kuponą",gmsg:"Sveiki! Norėčiau dovanų kupono už",
+h2e:"Studijos atmosfera",p2e:"Čia bus tikros studijos nuotraukos. Kol kas iliustracijos.",ph:"Nuotrauka bus čia",
+h2f:"Kontaktai",ca:"Adresas",cav:"Vilnius, senamiestis (koncepto adresas)",ch:"Darbo laikas",chv:"Kasdien 10:00-21:00",
+credit:"Konceptas: Velour Studio. Išgalvota studija, pavyzdinis tekstas.",gift:"Dovanų kuponas"},
+ru:{n1:"Массажи",n2:"Ритуал",n3:"Подарки",n4:"Контакты",h1:"Тайский массаж в Старом городе Вильнюса",
+lead:"Традиционные техники, тёплое масло и тишина. Напишите нам, и за пару минут мы найдём для вас время.",wa:"Написать в WhatsApp",pick:"Выбрать массаж",
+h2a:"Массажи",p2a:"Каждый массаж подстраиваем под ваше тело и настроение.",min:"мин",
+h2b:"Соберите свой ритуал",p2b:"Выберите массаж, длительность и дополнения. Цену увидите сразу, а записаться можно одним сообщением.",
+lb1:"Массаж",lb2:"Длительность",lb3:"Дополнительно",total:"Итого",bwa:"Записаться в WhatsApp",btg:"Записаться в Telegram",pnote:"Примерные цены концепта.",
+msg:"Здравствуйте! Хочу записаться:",
+h2c:"Как проходит визит",h2d:"Подарочные сертификаты",p2d:"Красивый сертификат на почту или в печатном виде. Действует 6 месяцев на любой массаж.",bgift:"Заказать сертификат",gmsg:"Здравствуйте! Хочу подарочный сертификат на",
+h2e:"Атмосфера студии",p2e:"Здесь будут настоящие фото студии. Пока иллюстрации.",ph:"Здесь будет фото",
+h2f:"Контакты",ca:"Адрес",cav:"Вильнюс, Старый город (адрес концепта)",ch:"Часы работы",chv:"Ежедневно 10:00-21:00",
+credit:"Концепт Velour Studio. Вымышленная студия, примерный текст.",gift:"Подарочный сертификат"},
+en:{n1:"Massages",n2:"Ritual",n3:"Gifts",n4:"Contact",h1:"Thai massage in Vilnius Old Town",
+lead:"Traditional techniques, warm oil and quiet. Message us and we'll find you a time within minutes.",wa:"Message on WhatsApp",pick:"Choose a massage",
+h2a:"Massages",p2a:"Every massage is adapted to your body and mood.",min:"min",
+h2b:"Build your ritual",p2b:"Pick a massage, length and extras. You'll see the price right away and book with one message.",
+lb1:"Massage",lb2:"Length",lb3:"Extras",total:"Total",bwa:"Book on WhatsApp",btg:"Book on Telegram",pnote:"Sample prices for this concept.",
+msg:"Hello! I'd like to book:",
+h2c:"How a visit goes",h2d:"Gift vouchers",p2d:"A beautiful voucher by email or printed. Valid for 6 months on any massage.",bgift:"Order a voucher",gmsg:"Hello! I'd like a gift voucher for",
+h2e:"The studio",p2e:"Real photos of the studio go here. For now, illustrations.",ph:"Photo goes here",
+h2f:"Contact",ca:"Address",cav:"Vilnius, Old Town (concept address)",ch:"Opening hours",chv:"Daily 10:00-21:00",
+credit:"Concept by Velour Studio. Fictional studio, sample content.",gift:"Gift voucher"}};
+
+/* id, prices by duration, art colours */
+const M=[["thai",{60:45,90:60,120:80},"#0F4D3F","#E8892F"],["oil",{60:50,90:65,120:85},"#7A2E3B","#F0A3B6"],["herb",{60:55,90:70,120:90},"#5C6B2A","#F2C14E"],["foot",{60:35,90:45},"#1F5B66","#E8892F"],["back",{60:35,90:50},"#3B2A55","#F0A3B6"],["couple",{60:90,90:120,120:160},"#8A4A14","#F2C14E"]];
+const MT={
+lt:{thai:["Tradicinis tajų masažas","Tempimai ir spaudimas be aliejaus. Grąžina judrumą ir lengvumą."],oil:["Aromaterapinis masažas","Lėtas masažas su šiltu kokosų aliejumi ir eteriniais aliejais."],herb:["Žolelių maišeliai","Šilti maišeliai su citrinžole ir imbieru atpalaiduoja raumenis."],foot:["Pėdų refleksoterapija","Taškinis pėdų masažas, kai pavargusios kojos ir galva."],back:["Nugara ir kaklas","Kai ilgai sėdite prie kompiuterio. Tikslinis darbas su įtampa."],couple:["Masažas poroms","Du meistrai, vienas kambarys, bendras poilsis."]},
+ru:{thai:["Традиционный тайский массаж","Растяжка и давление без масла. Возвращает подвижность и лёгкость."],oil:["Ароматерапевтический массаж","Медленный массаж с тёплым кокосовым и эфирными маслами."],herb:["Травяные мешочки","Тёплые мешочки с лемонграссом и имбирём расслабляют мышцы."],foot:["Рефлексотерапия стоп","Точечный массаж стоп, когда устали ноги и голова."],back:["Спина и шея","Для тех, кто долго сидит за компьютером. Точечная работа с напряжением."],couple:["Массаж для двоих","Два мастера, одна комната, общий отдых."]},
+en:{thai:["Traditional Thai massage","Stretching and pressure without oil. Brings back mobility and lightness."],oil:["Aromatherapy massage","A slow massage with warm coconut and essential oils."],herb:["Herbal compress","Warm pouches of lemongrass and ginger relax the muscles."],foot:["Foot reflexology","Point massage for tired feet and a tired head."],back:["Back and neck","For long days at a desk. Focused work on tension."],couple:["Couples massage","Two therapists, one room, shared calm."]}};
+const EXT=[["herbs",15],["oil",5],["tea",0]];
+const ET={lt:{herbs:"Žolelių maišeliai +15 €",oil:"Jazminų aliejus +5 €",tea:"Imbiero arbata, nemokamai"},ru:{herbs:"Травяные мешочки +15 €",oil:"Масло жасмина +5 €",tea:"Имбирный чай, бесплатно"},en:{herbs:"Herbal compress +15 €",oil:"Jasmine oil +5 €",tea:"Ginger tea, free"}};
+const STEPS={
+lt:[["Arbata","Pasitinkame šilta imbiero arbata ir pasikalbame apie savijautą."],["Pėdų ritualas","Šilta vonelė su citrinžole ir jūros druska."],["Masažas","Pasirinkta technika, tylus kambarys, šilti rankšluosčiai."],["Poilsis","Dar kelios minutės ramybės ir arbatos po masažo."]],
+ru:[["Чай","Встречаем тёплым имбирным чаем и спрашиваем о самочувствии."],["Ритуал для стоп","Тёплая ванночка с лемонграссом и морской солью."],["Массаж","Выбранная техника, тихая комната, тёплые полотенца."],["Отдых","Ещё несколько минут тишины и чая после массажа."]],
+en:[["Tea","We welcome you with warm ginger tea and ask how you feel."],["Foot ritual","A warm bath with lemongrass and sea salt."],["Massage","Your chosen technique, a quiet room, warm towels."],["Rest","A few more minutes of calm and tea afterwards."]]};
+const FAQ={
+lt:[["Ką apsirengti?","Duosime laisvus tajų drabužius. Aliejiniam masažui turime vienkartinius apatinius."],["Ar masažas skauda?","Tajų masažas gali būti intensyvus, bet stiprumą visada derinsime su jumis."],["Kada nerekomenduojama?","Karščiuojant, esant ūmiam uždegimui ar pirmąjį nėštumo trimestrą. Jei abejojate, pasitarkite su gydytoju."],["Kaip atšaukti vizitą?","Parašykite mums bent prieš 24 valandas, ir perkelsime laiką."]],
+ru:[["Что надеть?","Мы дадим свободную тайскую одежду. Для масляного массажа есть одноразовое бельё."],["Массаж болезненный?","Тайский массаж бывает интенсивным, но силу давления мы всегда согласуем с вами."],["Когда не рекомендуется?","При температуре, остром воспалении и в первом триместре беременности. Если сомневаетесь, посоветуйтесь с врачом."],["Как отменить визит?","Напишите нам минимум за 24 часа, и мы перенесём время."]],
+en:[["What should I wear?","We'll give you loose Thai clothes. For oil massage we have disposable underwear."],["Does it hurt?","Thai massage can be intense, but we always agree the pressure with you."],["When is it not advised?","With a fever, acute inflammation or in the first trimester of pregnancy. If in doubt, ask your doctor."],["How do I cancel?","Message us at least 24 hours ahead and we'll move your time."]]};
+
+const $=s=>document.querySelector(s);
+let L="lt",B={type:"thai",dur:90,ext:new Set(["tea"])},G=50;
+const WA="https://wa.me/37060000000",TG="https://t.me/share/url?url=kanok.example&text=";
+
+/* small illustrations */
+const lotus=(x,y,s,c="#F0A3B6")=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="14" rx="46" ry="8" fill="#0A3229" opacity=".35"/><path d="M0-40c12 16 12 34 0 50-12-16-12-34 0-50z" fill="${c}"/><path d="M0 10C-16 6-30-6-34-24c16 2 28 14 34 34zM0 10c16-4 30-16 34-34-16 2-28 14-34 34z" fill="${c}" opacity=".85"/><path d="M0 12c-22 2-40-4-50-14 18-6 36-2 50 14zM0 12c22 2 40-4 50-14-18-6-36-2-50 14z" fill="#F7C7D3"/><circle cx="0" cy="-2" r="5" fill="#F2C14E"/></g>`;
+const roof=(x,y,w,h,c)=>{const g="#F2C14E",hall=`<rect x="${-w*.36}" y="0" width="${w*.72}" height="${h*1.5}" fill="#E9CFA6"/>`+[...Array(7)].map((_,k)=>`<rect x="${-w*.33+k*w*.105}" y="${h*.15}" width="${w*.03}" height="${h*1.35}" fill="#B9865A"/>`).join("");
+ const tier=(bw,tw,top,hh,col)=>`<path d="M${-bw/2} ${top} L${-tw/2} ${top-hh} L${tw/2} ${top-hh} L${bw/2} ${top} Z" fill="${col}"/><path d="M${-bw/2} ${top} L${bw/2} ${top}" stroke="${g}" stroke-width="${Math.max(2,h*.07)}"/><path d="M${-bw/2} ${top} q${-h*.35} ${-h*.05} ${-h*.3} ${-h*.55}" stroke="${g}" stroke-width="${Math.max(2,h*.06)}" fill="none" stroke-linecap="round"/><path d="M${bw/2} ${top} q${h*.35} ${-h*.05} ${h*.3} ${-h*.55}" stroke="${g}" stroke-width="${Math.max(2,h*.06)}" fill="none" stroke-linecap="round"/>`;
+ return `<g transform="translate(${x} ${y})">${hall}${tier(w,w*.62,0,h,c)}${tier(w*.7,w*.36,-h*.75,h*.9,"#9A3A45")}${tier(w*.42,w*.16,-h*1.45,h*.8,c)}<path d="M${-w*.05} ${-h*2.2} L0 ${-h*3.4} L${w*.05} ${-h*2.2} Z" fill="${g}"/></g>`};
+const palm=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M-4 0 C -2 -80, 6 -150, 2 -220 L10 -220 C 14 -150, 6 -80, 6 0 Z"/>${[-70,-35,0,35,70,110,-110].map(a=>`<path transform="translate(6 -220) rotate(${a})" d="M0 0 C 30 -20, 80 -10, 110 30 C 70 10, 30 6, 0 0 Z"/>`).join("")}</g>`;
+
+$("#scene").innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E1F3A"/><stop offset=".45" stop-color="#C4564A"/><stop offset=".75" stop-color="#F0A35A"/><stop offset="1" stop-color="#F6C980"/></linearGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D5E50"/><stop offset="1" stop-color="#0A3229"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A3229" stop-opacity=".75"/><stop offset=".6" stop-color="#0A3229" stop-opacity="0"/></linearGradient></defs>
+<rect width="1440" height="860" fill="url(#sky)"/>
+<circle cx="1060" cy="330" r="120" fill="#F7D28A"/><circle cx="1060" cy="330" r="170" fill="#F7D28A" opacity=".18"/>
+${roof(1080,560,520,70,"#7A2E3B")}${roof(820,600,300,46,"#5A2130")}${roof(1320,610,260,40,"#5A2130")}
+<rect x="0" y="600" width="1440" height="40" fill="#3B1A28"/>
+${palm(560,640,1.25,"#14382F")}${palm(1400,650,1.1,"#14382F")}${palm(700,650,.9,"#1B4A3E")}
+<rect x="0" y="630" width="1440" height="230" fill="url(#water)"/>
+${[0,1,2,3,4].map(i=>`<rect x="${880+i*30}" y="${660+i*26}" width="${360-i*70}" height="3" rx="1.5" fill="#F7D28A" opacity="${.5-i*.08}"/>`).join("")}
+<g class="float">${lotus(1180,760,1.3)}${lotus(980,800,.9,"#F7C7D3")}${lotus(1360,820,.8)}</g>
+<g fill="#1B4A3E">${[[880,780,60],[1080,830,48],[1280,760,40],[760,820,52]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.28}"/>`).join("")}</g>
+<rect width="1440" height="860" fill="url(#fade)"/>`;
+
+const art=(i)=>{const [id,,bg,ac]=M[i];
+  const extra={thai:`<circle cx="230" cy="70" r="26" fill="${ac}"/>`,oil:`<path d="M215 60c10 14 14 24 14 32a14 14 0 0 1-28 0c0-8 4-18 14-32z" fill="${ac}"/>`,herb:`<circle cx="218" cy="86" r="22" fill="${ac}"/><path d="M218 64l-10-16h20z" fill="${ac}"/>`,
+   foot:`<ellipse cx="225" cy="90" rx="16" ry="26" fill="${ac}"/>`,back:`<path d="M200 50 q20 30 0 70" stroke="${ac}" stroke-width="8" fill="none" stroke-linecap="round"/>`,couple:`<circle cx="208" cy="80" r="18" fill="${ac}"/><circle cx="240" cy="80" r="18" fill="${ac}" opacity=".7"/>`}[id];
+  return `<svg viewBox="0 0 330 190" preserveAspectRatio="xMidYMid slice"><rect width="330" height="190" fill="${bg}"/><circle cx="60" cy="210" r="140" fill="#fff" opacity=".06"/>${lotus(110,130,1.1,ac)}${extra}</svg>`};
+
+const ICONS=[
+`<path d="M14 28h30v12a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z" fill="#E8892F"/><path d="M44 31h4a5 5 0 0 1 0 10h-4" fill="none" stroke="#E8892F" stroke-width="3"/><path d="M22 22c0-4 4-4 4-8M30 22c0-4 4-4 4-8" stroke="#0F4D3F" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+`<ellipse cx="32" cy="44" rx="24" ry="10" fill="#0F4D3F"/><ellipse cx="32" cy="40" rx="22" ry="8" fill="#1F5B66"/><path d="M24 36c-2-8 0-18 6-24M34 36c2-6 6-10 10-12" stroke="#F2C14E" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+`<path d="M10 40c10-14 34-14 44 0" stroke="#0F4D3F" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M20 30c4-10 20-10 24 0" stroke="#E8892F" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="32" cy="18" r="6" fill="#F0A3B6"/>`,
+`<path d="M8 44h48" stroke="#0F4D3F" stroke-width="4" stroke-linecap="round"/><path d="M32 12c6 8 6 18 0 26-6-8-6-18 0-26z" fill="#F0A3B6"/><path d="M32 38c-8-2-14-8-16-16 8 2 14 8 16 16zM32 38c8-2 14-8 16-16-8 2-14 8-16 16z" fill="#E8892F"/>`];
+
+const galArt=[["#0F4D3F","#E8892F",`<path d="M40 300 L40 120 Q40 60 110 60 L250 60 Q320 60 320 120 L320 300 Z" fill="#0A3229"/><rect x="70" y="230" width="220" height="40" rx="12" fill="#F7EBD3"/><rect x="100" y="200" width="160" height="34" rx="14" fill="#F0A3B6"/>${lotus(180,140,1,"#F2C14E")}`],["#F0A3B6","#7A2E3B",`<circle cx="120" cy="140" r="56" fill="#FFF7E8"/><circle cx="120" cy="140" r="38" fill="#C9874A"/><path d="M80 210h80" stroke="#7A2E3B" stroke-width="10" stroke-linecap="round"/>`],["#E8892F","#0F4D3F",`<rect x="80" y="70" width="60" height="120" rx="20" fill="#0F4D3F"/><rect x="96" y="44" width="28" height="30" rx="6" fill="#0A3229"/><ellipse cx="190" cy="180" rx="40" ry="14" fill="#7A2E3B"/><ellipse cx="190" cy="168" rx="30" ry="10" fill="#9A4A55"/>`],["#1F5B66","#F2C14E",`<ellipse cx="120" cy="190" rx="90" ry="26" fill="#0A3229"/>${[0,1,2].map(i=>`<ellipse cx="${90+i*34}" cy="${170-i*6}" rx="${28-i*4}" ry="${16-i*2}" fill="#3D3A36"/>`).join("")}`],["#5C6B2A","#F2C14E",`${lotus(120,150,1.4,"#F2C14E")}`]];
+
+function priceOf(){const p=M.find(m=>m[0]===B.type)[1][B.dur];return p+[...B.ext].reduce((s,e)=>s+EXT.find(x=>x[0]===e)[1],0)}
+function renderBuilder(){
+  const t=T[L],m=M.find(x=>x[0]===B.type);
+  if(!m[1][B.dur])B.dur=+Object.keys(m[1])[0];
+  $("#b-type").innerHTML=M.map(([id])=>`<button class="pill" data-t="${id}" aria-pressed="${id===B.type}">${MT[L][id][0]}</button>`).join("");
+  $("#b-dur").innerHTML=[60,90,120].map(d=>`<button class="pill" data-d="${d}" aria-pressed="${d===B.dur}" ${m[1][d]?"":"disabled"}>${d} ${t.min}</button>`).join("");
+  $("#b-ext").innerHTML=EXT.map(([id])=>`<button class="pill" data-e="${id}" aria-pressed="${B.ext.has(id)}">${ET[L][id]}</button>`).join("");
+  const total=priceOf();$("#sum").textContent=total+" €";
+  const lines=[`${MT[L][B.type][0]}, ${B.dur} ${t.min}`,...[...B.ext].map(e=>ET[L][e])];
+  $("#lines").innerHTML=lines.map(l=>`<li></li>`).join("");[...$("#lines").children].forEach((li,i)=>li.textContent=lines[i]);
+  const msg=`${t.msg} ${lines.join("; ")}. ${total} €`;
+  $("#wa2").href=WA+"?text="+encodeURIComponent(msg);$("#tg2").href=TG+encodeURIComponent(msg);
+}
+function renderGift(){
+  const t=T[L];
+  $("#amts").innerHTML=[30,50,80,120].map(a=>`<button class="pill" data-a="${a}" aria-pressed="${a===G}">${a} €</button>`).join("");
+  $("#wa3").href=WA+"?text="+encodeURIComponent(`${t.gmsg} ${G} €`);
+  $("#gcard").innerHTML=`<rect width="640" height="400" fill="#0F4D3F"/><circle cx="560" cy="60" r="200" fill="#E8892F" opacity=".9"/><circle cx="560" cy="60" r="120" fill="#F2C14E"/>
+   ${lotus(470,330,2,"#F0A3B6")}<text x="44" y="78" fill="#F7EBD3" font-family="Yeseva One,serif" font-size="40">Kanok</text>
+   <text x="44" y="118" fill="#CFE0D6" font-family="Nunito Sans,sans-serif" font-size="20"></text>
+   <text x="44" y="340" fill="#FFF7E8" font-family="Yeseva One,serif" font-size="88">${G} €</text>`;
+  $("#gcard").querySelectorAll("text")[1].textContent=t.gift;
+}
+function render(){
+  const t=T[L];document.documentElement.lang=L;
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=t[el.dataset.i];if(typeof v==="string")el.textContent=v});
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+  const hello=encodeURIComponent(t.msg.replace(/:$/,""));
+  ["#wa1","#wa4"].forEach(s=>$(s).href=WA+"?text="+hello);$("#tg4").href=TG+hello;
+  $("#track").innerHTML=M.map(([id,pr],i)=>`<article class="m"><div class="art">${art(i)}</div><div class="t"><h3>${MT[L][id][0]}</h3><p>${MT[L][id][1]}</p><div class="pr">${Object.entries(pr).map(([d,p])=>`<span>${d} ${t.min} · ${p} €</span>`).join("")}</div></div></article>`).join("");
+  $("#ritual").innerHTML=STEPS[L].map(([h,p],i)=>`<div><div class="ic"><svg viewBox="0 0 64 64">${ICONS[i]}</svg></div><h3>${h}</h3><p>${p}</p></div>`).join("");
+  $("#gal").innerHTML=galArt.map(([bg,,inner])=>`<div><svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid slice"><rect width="360" height="300" fill="${bg}"/>${inner}</svg><span>${t.ph}</span></div>`).join("");
+  $("#faq").innerHTML=FAQ[L].map(([q,a])=>`<div><h3>${q}</h3><p>${a}</p></div>`).join("");
+  renderBuilder();renderGift();
+}
+$("#b-type").addEventListener("click",e=>{const b=e.target.closest("button");if(b){B.type=b.dataset.t;renderBuilder()}});
+$("#b-dur").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled){B.dur=+b.dataset.d;renderBuilder()}});
+$("#b-ext").addEventListener("click",e=>{const b=e.target.closest("button");if(b){const id=b.dataset.e;B.ext.has(id)?B.ext.delete(id):B.ext.add(id);renderBuilder()}});
+$("#amts").addEventListener("click",e=>{const b=e.target.closest("button");if(b){G=+b.dataset.a;renderGift()}});
+const step=d=>{const tr=$("#track");tr.scrollBy({left:d*(tr.querySelector(".m").offsetWidth+20),behavior:"smooth"})};
+$("#prev").addEventListener("click",()=>step(-1));$("#next").addEventListener("click",()=>step(1));
+$("#track").addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});$("#track").tabIndex=0;
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.l;try{localStorage.setItem("kanok-lang",L)}catch(e){}render()}));
+try{const s=localStorage.getItem("kanok-lang");if(T[s])L=s}catch(e){}
+const mq=matchMedia("(max-width:600px)"),fit=()=>$("#scene").setAttribute("preserveAspectRatio",mq.matches?"xMaxYMin slice":"xMidYMax slice");mq.addEventListener("change",fit);fit();
+render();
+}
+</script>
+<a href="../../" style="position:fixed;left:12px;bottom:84px;z-index:99999;background:#5B1F2A;color:#F4EFE6;font:500 12px/1.3 Inter,system-ui,sans-serif;padding:8px 12px;border-radius:20px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)">Concept by Velour Studio. Fictional business.</a></body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nord Dental Tallinn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600;700&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+<style>
+/* VOICE: precise, calm, trustworthy; a modern Nordic clinic.
+   IDEA: a dental chart; the clinic sees every tooth and plans before treating.
+   PICTURE: an upper dental arch of 16 teeth drawn in porcelain on ultramarine, a few marked as planned.
+   COLOUR and TYPE: ultramarine field, porcelain white, ice blue band, small coral marks; Commissioner throughout.
+   LAYOUT: hero with chart, service tabs, searchable price list, doctors, a four-step booking wizard, FAQ, contacts. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F7FB,#0E1224);--paper:light-dark(#FFFFFF,#161B33);--ink:light-dark(#121735,#E8EBFA);--soft:light-dark(#5B6180,#A7AECB);
+--ultra:light-dark(#2C3FCF,#22309E);--ice:light-dark(#E6EBFF,#1A2147);--coral:#FF6B5E;--porc:#FBFCFF;--line:light-dark(#DDE2F2,#2A3156)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Commissioner,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(38px,5.2vw,62px);font-weight:500}h2{font-size:clamp(28px,3.4vw,42px);font-weight:500}h3{font-size:19px;line-height:1.3}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(52px,7vw,104px) max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;font:600 16px Commissioner,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.main{background:var(--porc);color:#2C3FCF}.btn.ink{background:var(--ultra);color:#fff}.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);max-width:1300px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:28px;height:28px}
+nav{display:flex;gap:24px;margin-left:auto}nav a{text-decoration:none;color:var(--soft);font-weight:500}nav a:hover{color:var(--ink)}
+.tel{font-weight:600;white-space:nowrap}
+.langs{display:flex;border:1.5px solid var(--line);border-radius:10px;padding:3px}
+.langs button{border:0;background:none;color:var(--soft);font:600 13px Commissioner,system-ui,sans-serif;min-width:38px;min-height:34px;border-radius:7px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ultra);color:#fff}
+.hero{background:var(--ultra);color:var(--porc)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero .lead{font-size:19px;color:#D9DEFF;margin-top:22px;max-width:32em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.hero .btn.ghost{color:var(--porc)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px;border-top:1px solid rgba(255,255,255,.25);padding-top:22px}
+.stats b{display:block;font-size:17px;font-weight:600}.stats span{font-size:14.5px;color:#C9D0FF}
+.chart{position:relative}.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;font-size:14px;color:#D9DEFF;margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:7px;vertical-align:-1px}
+.plan-dot{animation:pulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.25);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.plan-dot{animation:none}html{scroll-behavior:auto}}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:32px}
+.head p{color:var(--soft);max-width:34em;font-size:17.5px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:22px;scrollbar-width:thin}
+.tabs button{flex:none;font:500 15.5px Commissioner,system-ui,sans-serif;min-height:46px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0;background:var(--paper);border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.svc .txt{padding:clamp(24px,3vw,40px)}.svc .txt p{color:var(--soft);margin-top:12px}
+.svc ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.svc li{display:flex;gap:10px}.svc li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--coral);margin-top:9px}
+.svc .pl{background:var(--ice);padding:clamp(24px,3vw,40px)}
+.pl table{width:100%;border-collapse:collapse}.pl td{padding:12px 0;border-bottom:1px solid var(--line)}.pl tr:last-child td{border:0}
+.num{text-align:right;white-space:nowrap;font-weight:600}
+.prices{background:var(--ice)}
+.search{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.search input{flex:1 1 260px}
+input,select{font:16px Commissioner,system-ui,sans-serif;min-height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.ptable{width:100%;border-collapse:collapse;background:var(--paper);border-radius:18px;overflow:hidden}
+.ptable th,.ptable td{padding:15px 22px;text-align:left;border-bottom:1px solid var(--line)}
+.ptable .num{text-align:right}.ptable th{font-size:14px;font-weight:600;color:var(--soft)}.ptable td.c{color:var(--soft);font-size:15px}
+.empty{padding:22px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.doc{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.doc .ph{aspect-ratio:4/3;background:linear-gradient(160deg,var(--ice),color-mix(in srgb,var(--ultra) 28%,var(--ice)));display:grid;place-items:center}
+.doc .ph svg{width:72px;height:72px;opacity:.55}
+.doc div.t{padding:20px}.doc p{color:var(--soft);font-size:15px;margin-top:6px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
+.why div{border-top:2px solid var(--ultra);padding-top:16px}.why p{color:var(--soft);font-size:15px;margin-top:6px}
+.bookb{background:var(--ink);color:var(--bg)}
+.wizard{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,40px);max-width:880px;margin:0 auto}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.steps li{font-size:14px;color:var(--soft);border-top:4px solid var(--line);padding-top:8px}
+.steps li.on{color:var(--ink);border-color:var(--ultra);font-weight:600}.steps li.done{border-color:color-mix(in srgb,var(--ultra) 45%,var(--line))}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{text-align:left;font:500 16px Commissioner,system-ui,sans-serif;min-height:56px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt small{display:block;color:var(--soft);font-weight:400;font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--ultra);box-shadow:inset 0 0 0 1.5px var(--ultra);background:var(--ice)}
+.opt:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.times{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.days .opt,.times .opt{text-align:center;padding:10px 4px}
+.form{display:grid;gap:14px}label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.sum{background:var(--ice);border-radius:14px;padding:16px 18px;margin-bottom:18px;font-size:15.5px}
+.done-box{text-align:center;padding:20px 0}.done-box p{color:var(--soft);margin-top:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:17.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-weight:300;font-size:24px;line-height:1;color:var(--ultra)}details[open] summary::after{content:"−"}
+details p{color:var(--soft);margin-top:10px;max-width:60ch}
+.contact{display:grid;gap:18px;align-content:start}.contact div{border-top:1px solid var(--line);padding-top:14px}
+.contact b{display:block;font-size:14px;color:var(--soft);font-weight:500}
+footer{padding:28px max(5vw,18px);font-size:14px;color:var(--soft);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+@media(max-width:980px){nav,.tel{display:none}.langs{margin-left:auto}.hero .wrap,.svc,.two{grid-template-columns:minmax(0,1fr)}.docs{grid-template-columns:repeat(2,minmax(0,1fr))}.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bar .btn{display:none}.docs,.why,.opts{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(3,minmax(0,1fr))}.times{grid-template-columns:repeat(3,minmax(0,1fr))}.steps li{font-size:12.5px}.ptable th,.ptable td{padding:12px 14px}.ptable .c{display:none}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6c3-2 6 0 8 0s5-2 8 0 3 8 1 13-2 9-4 9-2-7-5-7-3 7-5 7-2-4-4-9-2-11 1-13z" fill="var(--ultra)"/><circle cx="23" cy="9" r="2.5" fill="var(--coral)"/></svg>Nord Dental</a>
+  <nav><a href="#services" data-i="n1"></a><a href="#prices" data-i="n2"></a><a href="#doctors" data-i="n3"></a><a href="#contacts" data-i="n4"></a></nav>
+  <span class="tel">+372 500 0000</span>
+  <div class="langs" role="group" aria-label="Language"><button data-l="et">ET</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+  <a class="btn ink" href="#book" data-i="book"></a>
+</div></header>
+
+<section class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1 data-i="h1"></h1>
+    <p class="lead" data-i="lead"></p>
+    <div class="cta"><a class="btn main" href="#book" data-i="book"></a><a class="btn ghost" href="#prices" data-i="seep"></a></div>
+    <div class="stats"><div><b data-i="s1"></b><span data-i="s1t"></span></div><div><b data-i="s2"></b><span data-i="s2t"></span></div><div><b data-i="s3"></b><span data-i="s3t"></span></div></div>
+  </div>
+  <div class="chart" aria-hidden="true"><svg viewBox="0 0 520 400" id="arch"></svg>
+    <div class="legend"><span><i style="background:#FBFCFF"></i><span data-i="lg1"></span></span><span><i style="background:#FF6B5E"></i><span data-i="lg2"></span></span><span><i style="background:#9FB0FF"></i><span data-i="lg3"></span></span></div></div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <div class="head"><h2 data-i="h2a"></h2><p data-i="p2a"></p></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="svc" role="tabpanel" id="panel"></div>
+</div></section>
+
+<section class="band prices" id="prices"><div class="wrap">
+  <div class="head"><h2 data-i="h2b"></h2><p data-i="p2b"></p></div>
+  <div class="search"><input id="q" type="search" autocomplete="off"><select id="cat"></select></div>
+  <table class="ptable"><thead><tr><th data-i="th1"></th><th class="c" data-i="th2"></th><th class="num" data-i="th3"></th></tr></thead><tbody id="plist"></tbody></table>
+  <p class="note" data-i="pnote"></p>
+</div></section>
+
+<section class="band" id="doctors"><div class="wrap">
+  <div class="head"><h2 data-i="h2c"></h2><p data-i="p2c"></p></div>
+  <div class="docs" id="docs"></div>
+  <div class="why" id="why"></div>
+</div></section>
+
+<section class="band bookb" id="book"><div class="wrap">
+  <div class="head" style="justify-content:center;text-align:center"><h2 data-i="h2d"></h2></div>
+  <div class="wizard"><ol class="steps" id="steps"></ol><div id="wz"></div></div>
+</div></section>
+
+<section class="band" id="contacts"><div class="wrap two">
+  <div><h2 data-i="h2e"></h2><div id="faq" style="margin-top:24px"></div></div>
+  <div class="contact">
+    <h2 data-i="h2f"></h2>
+    <div><b data-i="ca"></b><span data-i="cav"></span></div>
+    <div><b data-i="ch"></b><span data-i="chv"></span></div>
+    <div><b data-i="cp"></b>+372 500 0000</div>
+    <div><b data-i="ce"></b>info@nord-dental.example</div>
+  </div>
+</div></section>
+
+<footer><span>© 2026 Nord Dental</span><span data-i="credit"></span></footer>
+
+<script>
+{
+const T={
+et:{n1:"Teenused",n2:"Hinnakiri",n3:"Arstid",n4:"Kontakt",book:"Broneeri aeg",seep:"Vaata hinnakirja",
+h1:"Rahulik hambaravi Tallinna kesklinnas",lead:"Kaasaegne kliinik kogu perele: ravi, implantaadid, ortodontia ja esteetika. Selge raviplaan ja hind enne ravi algust.",
+s1:"Raviplaan kirjalikult",s1t:"Hind ja etapid enne ravi",s2:"E-R 8-20, L 10-16",s2t:"Ka õhtused ajad",s3:"ET / RU / EN",s3t:"Räägime teie keeles",
+lg1:"Terve",lg2:"Plaanitud ravi",lg3:"Ravitud",
+h2a:"Kogu hambaravi ühes kohas",p2a:"Ennetavast kontrollist implantaatideni. Iga ravi algab läbivaatuse ja selge plaaniga.",
+h2b:"Hinnakiri",p2b:"Lõplik hind sõltub ravi mahust. Täpse summa ütleme pärast läbivaatust, enne kui ravi algab.",
+qph:"Otsi teenust, nt täidis",all:"Kõik kategooriad",th1:"Teenus",th2:"Kategooria",th3:"Hind",from:"alates",none:"Sellist teenust ei leitud. Proovige teist sõna.",pnote:"Kontseptsiooni näidishinnad.",
+h2c:"Arstid",p2c:"Siia tulevad arstide fotod, nimed ja kvalifikatsioon.",docp:"Foto, nimi ja kvalifikatsioon",
+h2d:"Broneeri aeg nelja sammuga",st:["Teenus","Arst","Aeg","Andmed"],any:"Ükskõik milline arst",anyd:"Esimene vaba aeg",
+next:"Edasi",back:"Tagasi",confirm:"Kinnita broneering",fn:"Nimi",fp:"Telefon",fe:"E-post",
+sumt:"Teie broneering",donet:"Aitäh! See on demo.",doned:"Broneeringut ei saadetud. Päris lehel saadaksime kinnituse SMS-iga ja e-postiga.",again:"Uus broneering",
+h2e:"Korduma kippuvad küsimused",h2f:"Kontakt",ca:"Aadress",cav:"Tallinn, kesklinn (kontseptsiooni aadress)",ch:"Lahtiolekuajad",chv:"E-R 8:00-20:00, L 10:00-16:00",cp:"Telefon",ce:"E-post",
+credit:"Kontseptsioon: Velour Studio. Väljamõeldud kliinik, näidistekst.",loc:"et-EE"},
+ru:{n1:"Услуги",n2:"Цены",n3:"Врачи",n4:"Контакты",book:"Записаться",seep:"Смотреть цены",
+h1:"Спокойная стоматология в центре Таллина",lead:"Современная клиника для всей семьи: лечение, имплантация, ортодонтия и эстетика. Понятный план и цена до начала лечения.",
+s1:"План лечения письменно",s1t:"Цена и этапы до начала",s2:"Пн-Пт 8-20, Сб 10-16",s2t:"Есть вечерние часы",s3:"ET / RU / EN",s3t:"Говорим на вашем языке",
+lg1:"Здоров",lg2:"Запланировано",lg3:"Вылечен",
+h2a:"Вся стоматология в одном месте",p2a:"От профилактического осмотра до имплантов. Любое лечение начинается с осмотра и понятного плана.",
+h2b:"Цены",p2b:"Итоговая цена зависит от объёма лечения. Точную сумму назовём после осмотра, до начала лечения.",
+qph:"Найти услугу, например пломба",all:"Все категории",th1:"Услуга",th2:"Категория",th3:"Цена",from:"от",none:"Такой услуги не нашлось. Попробуйте другое слово.",pnote:"Примерные цены концепта.",
+h2c:"Врачи",p2c:"Здесь будут фото врачей, имена и квалификация.",docp:"Фото, имя и квалификация",
+h2d:"Запись в четыре шага",st:["Услуга","Врач","Время","Данные"],any:"Любой врач",anyd:"Ближайшее свободное время",
+next:"Далее",back:"Назад",confirm:"Подтвердить запись",fn:"Имя",fp:"Телефон",fe:"E-mail",
+sumt:"Ваша запись",donet:"Спасибо! Это демо.",doned:"Запись не отправлена. На настоящем сайте мы бы прислали подтверждение по SMS и на почту.",again:"Новая запись",
+h2e:"Частые вопросы",h2f:"Контакты",ca:"Адрес",cav:"Таллин, центр (адрес концепта)",ch:"Часы работы",chv:"Пн-Пт 8:00-20:00, Сб 10:00-16:00",cp:"Телефон",ce:"E-mail",
+credit:"Концепт Velour Studio. Вымышленная клиника, примерный текст.",loc:"ru-RU"},
+en:{n1:"Services",n2:"Prices",n3:"Dentists",n4:"Contact",book:"Book a visit",seep:"See prices",
+h1:"Calm dentistry in central Tallinn",lead:"A modern clinic for the whole family: treatment, implants, orthodontics and aesthetics. A clear plan and price before treatment begins.",
+s1:"Written treatment plan",s1t:"Price and stages up front",s2:"Mon-Fri 8-20, Sat 10-16",s2t:"Evening slots too",s3:"ET / RU / EN",s3t:"We speak your language",
+lg1:"Healthy",lg2:"Planned",lg3:"Treated",
+h2a:"All of dentistry in one place",p2a:"From preventive check-ups to implants. Every treatment starts with an examination and a clear plan.",
+h2b:"Prices",p2b:"The final price depends on the treatment. We'll give you the exact amount after the examination, before we begin.",
+qph:"Search a service, e.g. filling",all:"All categories",th1:"Service",th2:"Category",th3:"Price",from:"from",none:"No matching service. Try another word.",pnote:"Sample prices for this concept.",
+h2c:"Dentists",p2c:"Photos, names and qualifications of the dentists go here.",docp:"Photo, name and qualifications",
+h2d:"Book in four steps",st:["Service","Dentist","Time","Details"],any:"Any dentist",anyd:"First available time",
+next:"Next",back:"Back",confirm:"Confirm booking",fn:"Name",fp:"Phone",fe:"Email",
+sumt:"Your booking",donet:"Thank you! This is a demo.",doned:"The booking was not sent. On the real site we would send a confirmation by SMS and email.",again:"New booking",
+h2e:"Frequent questions",h2f:"Contact",ca:"Address",cav:"Tallinn, city centre (concept address)",ch:"Opening hours",chv:"Mon-Fri 8:00-20:00, Sat 10:00-16:00",cp:"Phone",ce:"Email",
+credit:"Concept by Velour Studio. Fictional clinic, sample content.",loc:"en-GB"}};
+
+const CAT=[["therapy",{et:"Hambaravi",ru:"Лечение",en:"Treatment"},{et:"Kaariese ravi, täidised ja juureravi mikroskoobi all.",ru:"Лечение кариеса, пломбы и лечение каналов под микроскопом.",en:"Cavity treatment, fillings and root canal therapy under a microscope."},{et:["Valutu tuimestus","Mikroskoobiga juureravi","Täidis ühe visiidiga"],ru:["Безболезненная анестезия","Лечение каналов под микроскопом","Пломба за один визит"],en:["Painless anaesthesia","Microscope root canal therapy","A filling in one visit"]}],
+["hygiene",{et:"Suuhügieen",ru:"Гигиена",en:"Hygiene"},{et:"Professionaalne puhastus, hambakivi eemaldamine ja nõuanded koduseks hoolduseks.",ru:"Профессиональная чистка, удаление зубного камня и советы по уходу дома.",en:"Professional cleaning, tartar removal and advice for care at home."},{et:["Ultraheli ja Air Flow","Poleerimine","Kodune hooldusplaan"],ru:["Ультразвук и Air Flow","Полировка","План ухода дома"],en:["Ultrasonic and Air Flow","Polishing","Home care plan"]}],
+["implant",{et:"Implantoloogia",ru:"Имплантация",en:"Implants"},{et:"Puuduvate hammaste asendamine implantaatide ja kroonidega.",ru:"Восстановление отсутствующих зубов имплантами и коронками.",en:"Replacing missing teeth with implants and crowns."},{et:["3D-röntgen ja plaan","Implantaat ja kroon","Garantii kirjalikult"],ru:["3D-снимок и план","Имплант и коронка","Гарантия письменно"],en:["3D scan and plan","Implant and crown","Written guarantee"]}],
+["ortho",{et:"Ortodontia",ru:"Ортодонтия",en:"Orthodontics"},{et:"Breketid ja läbipaistvad joondajad lastele ja täiskasvanutele.",ru:"Брекеты и прозрачные элайнеры для детей и взрослых.",en:"Braces and clear aligners for children and adults."},{et:["Konsultatsioon ja mudelid","Breketid või joondajad","Retentsioon pärast ravi"],ru:["Консультация и модели","Брекеты или элайнеры","Ретенция после лечения"],en:["Consultation and models","Braces or aligners","Retention after treatment"]}],
+["aesth",{et:"Esteetika",ru:"Эстетика",en:"Aesthetics"},{et:"Valgendamine ja laminaadid loomuliku naeratuse jaoks.",ru:"Отбеливание и виниры для естественной улыбки.",en:"Whitening and veneers for a natural smile."},{et:["Digitaalne naeratuse disain","Valgendamine","Keraamilised laminaadid"],ru:["Цифровой дизайн улыбки","Отбеливание","Керамические виниры"],en:["Digital smile design","Whitening","Ceramic veneers"]}],
+["kids",{et:"Lastele",ru:"Детям",en:"Children"},{et:"Sõbralik vastuvõtt ja ennetus lastele alates 3. eluaastast.",ru:"Дружелюбный приём и профилактика для детей от 3 лет.",en:"A friendly visit and prevention for children from age 3."},{et:["Tutvumisvisiit","Hammaste silanteerimine","Piimahammaste ravi"],ru:["Визит-знакомство","Герметизация фиссур","Лечение молочных зубов"],en:["Get-to-know visit","Fissure sealing","Baby teeth treatment"]}]];
+
+const P=[["therapy",{et:"Esmane läbivaatus ja raviplaan",ru:"Первичный осмотр и план лечения",en:"First check-up and treatment plan"},45,0],
+["therapy",{et:"Täidis (1 pind)",ru:"Пломба (1 поверхность)",en:"Filling (1 surface)"},70,1],
+["therapy",{et:"Juureravi (1 kanal)",ru:"Лечение канала (1 канал)",en:"Root canal (1 canal)"},150,1],
+["hygiene",{et:"Suuhügieen",ru:"Профессиональная гигиена",en:"Professional cleaning"},75,0],
+["hygiene",{et:"Fluoriidilakk",ru:"Фторлак",en:"Fluoride varnish"},20,0],
+["implant",{et:"Implantaat koos paigaldusega",ru:"Имплант с установкой",en:"Implant with placement"},850,1],
+["implant",{et:"Metallkeraamiline kroon",ru:"Металлокерамическая коронка",en:"Metal-ceramic crown"},450,1],
+["implant",{et:"Tsirkooniumkroon",ru:"Циркониевая коронка",en:"Zirconia crown"},550,1],
+["ortho",{et:"Ortodondi konsultatsioon",ru:"Консультация ортодонта",en:"Orthodontic consultation"},50,0],
+["ortho",{et:"Breketid (üks lõualuu)",ru:"Брекеты (одна челюсть)",en:"Braces (one jaw)"},1200,1],
+["aesth",{et:"Hammaste valgendamine",ru:"Отбеливание зубов",en:"Teeth whitening"},290,0],
+["aesth",{et:"Keraamiline laminaat",ru:"Керамический винир",en:"Ceramic veneer"},600,1],
+["kids",{et:"Lapse läbivaatus",ru:"Осмотр ребёнка",en:"Child check-up"},30,0],
+["kids",{et:"Piimahamba täidis",ru:"Пломба молочного зуба",en:"Baby tooth filling"},45,1]];
+
+const DOCS=[["therapy",{et:"Hambaarst-terapeut",ru:"Стоматолог-терапевт",en:"General dentist"}],["implant",{et:"Suukirurg-implantoloog",ru:"Хирург-имплантолог",en:"Oral surgeon, implants"}],["ortho",{et:"Ortodont",ru:"Ортодонт",en:"Orthodontist"}]];
+const WHY={et:[["Plaan enne ravi","Kirjalik raviplaan, etapid ja hind enne ravi algust."],["Valutu ravi","Kaasaegne tuimestus ja rahulik tempo."],["Kogu pere","Lapsed alates 3. eluaastast, täiskasvanud ja eakad."],["Haigekassa hüvitis","Saab kasutada hambaravihüvitist."]],
+ru:[["План до лечения","Письменный план, этапы и цена до начала лечения."],["Без боли","Современная анестезия и спокойный темп."],["Для всей семьи","Дети от 3 лет, взрослые и пожилые."],["Компенсация больничной кассы","Можно использовать стоматологическую компенсацию."]],
+en:[["Plan before treatment","A written plan, stages and price before we begin."],["Painless care","Modern anaesthesia and a calm pace."],["The whole family","Children from 3, adults and seniors."],["Health Insurance benefit","You can use the dental care benefit."]]};
+const FAQ={et:[["Kas ravi on valus?","Ei. Kasutame kaasaegset tuimestust ja anname alati teada, mis järgmisena juhtub."],["Kui kiiresti saan aja?","Valuga patsientidele leiame aja samal või järgmisel päeval."],["Kas raviplaan on tasuline?","Esmane läbivaatus ja raviplaan on hinnakirjas eraldi real. Plaan jääb teile ka siis, kui otsustate ravi edasi lükata."],["Kuidas aega tühistada?","Helistage või kirjutage vähemalt 24 tundi ette."]],
+ru:[["Лечение болезненно?","Нет. Мы используем современную анестезию и всегда предупреждаем, что будет дальше."],["Как быстро можно попасть?","Пациентам с болью находим время в тот же или на следующий день."],["План лечения платный?","Первичный осмотр и план лечения указаны в прайсе отдельной строкой. План остаётся у вас, даже если вы решите отложить лечение."],["Как отменить запись?","Позвоните или напишите минимум за 24 часа."]],
+en:[["Does treatment hurt?","No. We use modern anaesthesia and always tell you what happens next."],["How soon can I come in?","If you're in pain, we find a time the same or the next day."],["Is the treatment plan paid?","The first check-up and plan are a separate line in the price list. The plan stays yours even if you postpone treatment."],["How do I cancel?","Call or message us at least 24 hours ahead."]]};
+
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let L="et",tab="therapy",W={step:0,svc:null,doc:null,day:null,time:null,done:false};
+const catName=k=>CAT.find(c=>c[0]===k)[1][L];
+const price=([, ,p,f])=>`${f?T[L].from+" ":""}${p} €`;
+
+function renderTabs(){
+  $("#tabs").innerHTML=CAT.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-k="${k}">${n[L]}</button>`).join("");
+  const c=CAT.find(x=>x[0]===tab);
+  $("#panel").innerHTML=`<div class="txt"><h3>${c[1][L]}</h3><p>${c[2][L]}</p><ul>${c[3][L].map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="pl"><table>${P.filter(p=>p[0]===tab).map(p=>`<tr><td>${p[1][L]}</td><td class="num">${price(p)}</td></tr>`).join("")}</table>
+  <a class="btn ink" style="margin-top:20px" href="#book" data-svc="${tab}">${T[L].book}</a></div>`;
+}
+function renderPrices(){
+  const q=$("#q").value.trim().toLowerCase(),c=$("#cat").value;
+  const rows=P.filter(p=>(!c||p[0]===c)&&(!q||p[1][L].toLowerCase().includes(q)));
+  $("#plist").innerHTML=rows.length?rows.map(p=>`<tr><td>${p[1][L]}</td><td class="c">${catName(p[0])}</td><td class="num">${price(p)}</td></tr>`).join(""):`<tr><td colspan="3" class="empty">${T[L].none}</td></tr>`;
+}
+const days=(()=>{const out=[],d=new Date();d.setHours(12);while(out.length<6){d.setDate(d.getDate()+1);if(d.getDay()!==0)out.push(new Date(d))}return out})();
+const slots=["09:00","10:30","12:00","14:00","16:30","18:00"];
+const busy=(di,ti)=>(di*7+ti*3)%5===0;
+function renderWizard(){
+  const t=T[L];
+  $("#steps").innerHTML=t.st.map((s,i)=>`<li class="${i===W.step&&!W.done?"on":i<W.step||W.done?"done":""}">${i+1}. ${s}</li>`).join("");
+  const fmt=new Intl.DateTimeFormat(t.loc,{weekday:"short",day:"numeric",month:"short"});
+  let h="";
+  if(W.done){h=`<div class="done-box"><h3>${t.donet}</h3><p>${t.doned}</p><button class="btn ink" style="margin-top:20px" data-a="again">${t.again}</button></div>`;}
+  else if(W.step===0){h=`<div class="opts">${CAT.map(([k,n,d])=>`<button class="opt" data-a="svc" data-v="${k}" aria-pressed="${W.svc===k}">${n[L]}<small>${d[L]}</small></button>`).join("")}</div>`;}
+  else if(W.step===1){h=`<div class="opts"><button class="opt" data-a="doc" data-v="any" aria-pressed="${W.doc==="any"}">${t.any}<small>${t.anyd}</small></button>${DOCS.map(([k,n],i)=>`<button class="opt" data-a="doc" data-v="${i}" aria-pressed="${W.doc===String(i)}">${n[L]}<small>${catName(k)}</small></button>`).join("")}</div>`;}
+  else if(W.step===2){h=`<div class="days">${days.map((d,i)=>`<button class="opt" data-a="day" data-v="${i}" aria-pressed="${W.day===String(i)}">${fmt.format(d)}</button>`).join("")}</div>
+   <div class="times">${slots.map((s,i)=>`<button class="opt" data-a="time" data-v="${s}" aria-pressed="${W.time===s}" ${W.day===null||busy(+W.day,i)?"disabled":""}>${s}</button>`).join("")}</div>`;}
+  else{const doc=W.doc==="any"?t.any:DOCS[+W.doc][1][L];
+   h=`<div class="sum"><b>${t.sumt}:</b> ${catName(W.svc)}, ${esc(doc)}, ${fmt.format(days[+W.day])}, ${W.time}</div>
+   <div class="form"><label>${t.fn}<input id="w-n" autocomplete="name"></label><label>${t.fp}<input id="w-p" type="tel" autocomplete="tel"></label><label>${t.fe}<input id="w-e" type="email" autocomplete="email"></label></div>`;}
+  if(!W.done){const ok=[W.svc,W.doc,W.day!==null&&W.time,true][W.step];
+    h+=`<div class="nav2"><button class="btn ghost" data-a="back" ${W.step===0?"style=visibility:hidden":""}>${t.back}</button><button class="btn ink" data-a="next" ${ok?"":"disabled"}>${W.step===3?t.confirm:t.next}</button></div>`;}
+  $("#wz").innerHTML=h;
+}
+function render(){
+  const t=T[L];document.documentElement.lang=L;
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=t[el.dataset.i];if(typeof v==="string")el.textContent=v});
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+  $("#q").placeholder=t.qph;$("#q").setAttribute("aria-label",t.qph);
+  const cv=$("#cat").value;$("#cat").innerHTML=`<option value="">${t.all}</option>`+CAT.map(([k,n])=>`<option value="${k}">${n[L]}</option>`).join("");$("#cat").value=cv;
+  $("#docs").innerHTML=DOCS.map(([k,n])=>`<div class="doc"><div class="ph"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="9" fill="var(--ultra)"/><path d="M8 44c2-10 9-14 16-14s14 4 16 14z" fill="var(--ultra)"/></svg></div><div class="t"><h3>${n[L]}</h3><p>${t.docp}</p></div></div>`).join("");
+  $("#why").innerHTML=WHY[L].map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join("");
+  $("#faq").innerHTML=FAQ[L].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+  renderTabs();renderPrices();renderWizard();
+}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){tab=b.dataset.k;renderTabs()}});
+$("#tabs").addEventListener("keydown",e=>{if(!["ArrowRight","ArrowLeft"].includes(e.key))return;const i=CAT.findIndex(c=>c[0]===tab)+(e.key==="ArrowRight"?1:-1);tab=CAT[(i+CAT.length)%CAT.length][0];renderTabs();$("#tabs [aria-selected=true]").focus()});
+$("#panel").addEventListener("click",e=>{const a=e.target.closest("[data-svc]");if(a){W={step:1,svc:a.dataset.svc,doc:null,day:null,time:null,done:false};renderWizard()}});
+$("#q").addEventListener("input",renderPrices);$("#cat").addEventListener("change",renderPrices);
+$("#wz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;
+  if(a==="svc")W.svc=v;else if(a==="doc")W.doc=v;else if(a==="day"){W.day=v;W.time=null}else if(a==="time")W.time=v;
+  else if(a==="next"){if(W.step===3)W.done=true;else W.step++}else if(a==="back")W.step--;else if(a==="again")W={step:0,svc:null,doc:null,day:null,time:null,done:false};
+  renderWizard()});
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.l;try{localStorage.setItem("nord-lang",L)}catch(e){}render()}));
+try{const s=localStorage.getItem("nord-lang");if(T[s])L=s}catch(e){}
+
+/* hero picture: upper dental arch of 16 teeth */
+{const cx=260,cy=330,rx=200,ry=250,n=16,state={2:"plan",5:"done",9:"plan",12:"done",13:"done"};let g="";
+ {let d="";for(let k=0;k<=60;k++){const a=Math.PI*(0.04+0.92*k/60);d+=(k?"L":"M")+(cx-rx*Math.cos(a)).toFixed(1)+" "+(cy-ry*Math.sin(a)*1.08).toFixed(1)}
+  g+=`<path d="${d}" fill="none" stroke="#FBFCFF" stroke-opacity=".16" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>`;}
+ for(let i=0;i<n;i++){const a=Math.PI*(0.04+0.92*i/(n-1)),x=cx-rx*Math.cos(a),y=cy-ry*Math.sin(a)*1.08,rot=(a*180/Math.PI)-90;
+  const mid=Math.abs(i-7.5),w=mid<2?20:mid<4?22:30,h=mid<2?30:mid<4?28:30,st=state[i];
+  const fill=st==="done"?"#9FB0FF":"#FBFCFF";
+  g+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${w*.42}" fill="${fill}"/><rect x="${-w/2+4}" y="${-h/2+4}" width="${w*.35}" height="${h*.3}" rx="3" fill="#fff" opacity=".7"/>${st==="plan"?`<circle class="plan-dot" cx="0" cy="0" r="7" fill="#FF6B5E"/>`:""}</g>`;}
+
+ $("#arch").innerHTML=g;}
+render();
+}
+</script>
+<a href="../../" style="position:fixed;left:12px;bottom:84px;z-index:99999;background:#5B1F2A;color:#F4EFE6;font:500 12px/1.3 Inter,system-ui,sans-serif;padding:8px 12px;border-radius:20px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)">Concept by Velour Studio. Fictional business.</a></body>
+</html>

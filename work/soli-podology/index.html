@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soļi podoloģija</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+<style>
+/* VOICE: calm, clean, reassuring; a careful specialist, not a beauty salon.
+   IDEA: a trail of footprints walking out of pain into an easy step.
+   PICTURE: large SVG of soft footprints crossing a sage field with ripple rings.
+   COLOUR and TYPE: sage field, pale mineral white, deep pine ink, one warm sun accent; Lora headings, Manrope text.
+   LAYOUT: full-width sage hero with the trail, price list as a clear table, visit steps, booking form in one column. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F3F6F2,#141C19);--paper:light-dark(#FFFFFF,#1B2521);--ink:light-dark(#1D2B26,#E6EEE9);--soft:light-dark(#55665F,#A9BAB2);
+--sage:light-dark(#5E7F6E,#3E5A4C);--sage2:light-dark(#DCE7DF,#22332C);--pine:light-dark(#1F3A32,#0F1E19);--sun:#E3B34C;--line:light-dark(#D3DDD6,#2C3B35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,60px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:20px;line-height:1.25}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.main{background:var(--sun);color:#1D2B26}.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);max-width:1280px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font:600 24px Lora,serif;text-decoration:none}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:22px;margin-left:auto}nav a{text-decoration:none;font-weight:500;color:var(--soft)}nav a:hover{color:var(--ink)}
+.langs{display:flex;border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.langs button{border:0;background:none;color:var(--soft);font:600 13px Manrope,system-ui,sans-serif;min-width:38px;min-height:34px;border-radius:999px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* hero */
+.hero{background:var(--sage);color:#F6FAF7;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero p.lead{font-size:19px;max-width:30em;margin-top:22px;color:#E4EEE8}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.hero .btn.ghost{color:#F6FAF7}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:36px;font-size:15px;color:#E4EEE8}
+.facts span{display:flex;align-items:center;gap:8px}.facts span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.trail{position:relative;aspect-ratio:1/1;max-height:520px;width:100%}
+.trail svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.step{opacity:0;animation:in .7s ease forwards}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step{animation:none;opacity:1}html{scroll-behavior:auto}}
+/* problems */
+.intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:end;margin-bottom:44px}
+.intro p{color:var(--soft);font-size:18px}
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:22px;overflow:hidden}
+.prob{background:var(--paper);padding:28px}.prob p{color:var(--soft);margin-top:8px;font-size:15.5px}
+.prob svg{width:38px;height:38px;margin-bottom:16px;color:var(--sage)}
+/* prices */
+.prices{background:var(--sage2)}
+table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:22px;overflow:hidden}
+td,th{padding:18px 24px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;font-weight:600;color:var(--soft)}tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--soft);font-size:14.5px;margin-top:2px}
+.num{text-align:right;white-space:nowrap}.price{font:600 20px Lora,serif}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+/* visit */
+.visit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:s;margin-top:44px}
+.visit li{list-style:none;counter-increment:s;border-top:2px solid var(--sage);padding-top:18px}
+.visit li::before{content:counter(s);display:block;font:600 40px Lora,serif;color:var(--sage);margin-bottom:10px}
+.visit p{color:var(--soft);margin-top:6px;font-size:15.5px}ol.visit{padding:0;margin-bottom:0}
+/* specialist + booking */
+.dark{background:var(--pine);color:#E9F1EC}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px)}
+.dark p{color:#BFD0C7}.who p+p{margin-top:14px}
+.who ul{padding:0;margin:24px 0 0;list-style:none;display:grid;gap:10px}
+.who li{display:flex;gap:12px}.who li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;border:2px solid var(--sun)}
+form{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,36px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ok{display:none;background:var(--sage2);border-radius:14px;padding:16px;font-weight:600}
+.ok.on{display:block}
+/* faq + contacts */
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font:600 18px Lora,serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font:400 26px Manrope,system-ui,sans-serif;line-height:1;color:var(--sage)}details[open] summary::after{content:"−"}
+details p{color:var(--soft);margin-top:10px;max-width:60ch}
+.contact{display:grid;gap:18px;align-content:start}.contact div{border-top:1px solid var(--line);padding-top:14px}
+.contact b{display:block;font-size:14px;color:var(--soft);font-weight:600}
+footer{padding:28px max(5vw,18px);font-size:14px;color:var(--soft);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;display:none;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.wa svg{width:28px;height:28px}
+@media(max-width:900px){nav{display:none}.hero .wrap,.intro,.two{grid-template-columns:minmax(0,1fr)}.trail{max-height:340px}.probs{grid-template-columns:repeat(2,minmax(0,1fr))}.visit{grid-template-columns:repeat(2,minmax(0,1fr))}.wa{display:flex}}
+@media(max-width:600px){.bar .btn{display:none}.langs{margin-left:auto}.probs{grid-template-columns:minmax(0,1fr)}.visit{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}td,th{padding:14px 16px}.price{font-size:18px}.trail{max-height:250px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="13" cy="19" rx="7" ry="10" fill="var(--sage)"/><circle cx="23" cy="8" r="3" fill="var(--sun)"/><circle cx="26.5" cy="13.5" r="2.3" fill="var(--sage)"/></svg>Soļi</a>
+  <nav><a href="#services" data-i="nav1"></a><a href="#prices" data-i="nav2"></a><a href="#about" data-i="nav3"></a><a href="#contacts" data-i="nav4"></a></nav>
+  <div class="langs" role="group" aria-label="Language"><button data-l="lv">LV</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+  <a class="btn main" href="#book" data-i="book"></a>
+</div></header>
+
+<section class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1 data-i="h1"></h1>
+    <p class="lead" data-i="lead"></p>
+    <div class="cta"><a class="btn main" href="#book" data-i="book"></a><a class="btn ghost" href="#prices" data-i="seeprices"></a></div>
+    <div class="facts"><span data-i="f1"></span><span data-i="f2"></span><span data-i="f3"></span></div>
+  </div>
+  <div class="trail" aria-hidden="true"><svg viewBox="0 0 500 500" id="trail"></svg></div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <div class="intro"><h2 data-i="h2a"></h2><p data-i="p2a"></p></div>
+  <div class="probs" id="probs"></div>
+</div></section>
+
+<section class="band prices" id="prices"><div class="wrap">
+  <div class="intro"><h2 data-i="h2b"></h2><p data-i="p2b"></p></div>
+  <table><thead><tr><th data-i="th1"></th><th class="num" data-i="th2"></th><th class="num" data-i="th3"></th></tr></thead><tbody id="plist"></tbody></table>
+  <p class="note" data-i="pnote"></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 data-i="h2c"></h2>
+  <ol class="visit" id="visit"></ol>
+</div></section>
+
+<section class="band dark" id="about"><div class="wrap two">
+  <div class="who">
+    <h2 data-i="h2d"></h2>
+    <p style="margin-top:22px" data-i="pd1"></p><p data-i="pd2"></p>
+    <ul id="promise"></ul>
+  </div>
+  <form id="book" novalidate>
+    <h3 data-i="formh"></h3>
+    <label><span data-i="fn"></span><input id="f-name" autocomplete="name" required></label>
+    <div class="row">
+      <label><span data-i="fp"></span><input id="f-phone" type="tel" autocomplete="tel" required></label>
+      <label><span data-i="fl"></span><select id="f-lang"><option>Latviešu</option><option>Русский</option><option>English</option></select></label>
+    </div>
+    <label><span data-i="fs"></span><select id="f-service"></select></label>
+    <label><span data-i="fd"></span><select id="f-day"></select></label>
+    <button class="btn main" type="submit" data-i="send"></button>
+    <p class="ok" id="ok" role="status"></p>
+  </form>
+</div></section>
+
+<section class="band" id="contacts"><div class="wrap two">
+  <div><h2 data-i="h2e"></h2><div id="faq" style="margin-top:24px"></div></div>
+  <div class="contact">
+    <h2 data-i="h2f"></h2>
+    <div><b data-i="ca"></b><span data-i="cav"></span></div>
+    <div><b data-i="ch"></b><span data-i="chv"></span></div>
+    <div><b data-i="cp"></b>+371 2000 0000</div>
+    <div><b>WhatsApp</b><a href="https://wa.me/37120000000">wa.me/37120000000</a></div>
+  </div>
+</div></section>
+
+<footer><span>© 2026 Soļi</span><span data-i="credit"></span></footer>
+<a class="wa" href="https://wa.me/37120000000" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg></a>
+
+<script>
+{
+const T={
+lv:{nav1:"Ko ārstējam",nav2:"Cenas",nav3:"Par kabinetu",nav4:"Kontakti",book:"Pierakstīties",seeprices:"Skatīt cenas",
+h1:"Vieglāki soļi katru dienu",lead:"Podoloģiskā pēdu un nagu aprūpe Rīgas centrā. Bez sāpēm, ar sterilu instrumentu un skaidru cenu jau pirms vizītes.",
+f1:"Rīgas centrs",f2:"P-S, 9:00-19:00",f3:"Runājam latviski, krieviski un angliski",
+h2a:"Ar ko pie mums nāk",p2a:"Podologs strādā ar pēdu un nagu problēmām, ko nevar atrisināt parastajā pedikīrā. Ja kaut kas sāp vai traucē staigāt, sāciet ar konsultāciju.",
+h2b:"Cenas bez pārsteigumiem",p2b:"Cenā ietilpst konsultācija, apstrāde un ieteikumi mājas aprūpei. Precīzu plānu pateiksim pirmās vizītes laikā.",
+th1:"Pakalpojums",th2:"Ilgums",th3:"Cena",pnote:"Koncepta paraugcenas.",
+h2c:"Kā notiek vizīte",
+h2d:"Kabinets, kurā nav jāuztraucas",pd1:"Mēs strādājam ar pēdām katru dienu un zinām, ka daudzi nāk ar diskomfortu un nedaudz neērti. Tāpēc katrā vizītē vispirms izskaidrojam, ko darīsim, un tikai tad sākam.",pd2:"Šeit būs speciālista foto, izglītība un sertifikāti.",
+formh:"Pieteikties vizītei",fn:"Vārds",fp:"Tālrunis",fl:"Valoda",fs:"Pakalpojums",fd:"Ērtākā diena",send:"Nosūtīt pieteikumu",
+ok:"Paldies! Šī ir demo versija: pieteikums netika nosūtīts. Īstajā vietnē mēs atzvanītu vai uzrakstītu dienas laikā.",
+h2e:"Biežākie jautājumi",h2f:"Kontakti",ca:"Adrese",cav:"Rīga, centrs (koncepta adrese)",ch:"Darba laiks",chv:"Pirmdiena-sestdiena, 9:00-19:00",cp:"Tālrunis",
+credit:"Koncepts no Velour Studio. Izdomāts kabinets, paraugteksts.",days:["Jebkura diena","Pirmdiena","Otrdiena","Trešdiena","Ceturtdiena","Piektdiena","Sestdiena"]},
+ru:{nav1:"Что лечим",nav2:"Цены",nav3:"О кабинете",nav4:"Контакты",book:"Записаться",seeprices:"Смотреть цены",
+h1:"Лёгкий шаг каждый день",lead:"Подологический уход за стопами и ногтями в центре Риги. Без боли, стерильным инструментом и с понятной ценой ещё до визита.",
+f1:"Центр Риги",f2:"Пн-Сб, 9:00-19:00",f3:"Говорим на латышском, русском и английском",
+h2a:"С чем к нам приходят",p2a:"Подолог работает с проблемами стоп и ногтей, которые не решить обычным педикюром. Если что-то болит или мешает ходить, начните с консультации.",
+h2b:"Цены без сюрпризов",p2b:"В цену входят консультация, обработка и рекомендации по уходу дома. Точный план скажем на первом визите.",
+th1:"Услуга",th2:"Время",th3:"Цена",pnote:"Примерные цены концепта.",
+h2c:"Как проходит визит",
+h2d:"Кабинет, где не нужно волноваться",pd1:"Мы работаем со стопами каждый день и знаем, что многие приходят с дискомфортом и немного стесняются. Поэтому на каждом визите сначала объясняем, что будем делать, и только потом начинаем.",pd2:"Здесь будут фото специалиста, образование и сертификаты.",
+formh:"Записаться на визит",fn:"Имя",fp:"Телефон",fl:"Язык",fs:"Услуга",fd:"Удобный день",send:"Отправить заявку",
+ok:"Спасибо! Это демо-версия: заявка не отправлена. На настоящем сайте мы бы перезвонили или написали в течение дня.",
+h2e:"Частые вопросы",h2f:"Контакты",ca:"Адрес",cav:"Рига, центр (адрес концепта)",ch:"Часы работы",chv:"Понедельник-суббота, 9:00-19:00",cp:"Телефон",
+credit:"Концепт Velour Studio. Вымышленный кабинет, примерный текст.",days:["Любой день","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"]},
+en:{nav1:"What we treat",nav2:"Prices",nav3:"About",nav4:"Contacts",book:"Book a visit",seeprices:"See prices",
+h1:"An easier step every day",lead:"Podiatry care for feet and nails in central Riga. Painless, with sterile instruments and a clear price before you come.",
+f1:"Central Riga",f2:"Mon-Sat, 9:00-19:00",f3:"We speak Latvian, Russian and English",
+h2a:"What people come to us with",p2a:"A podiatrist treats foot and nail problems that a regular pedicure can't solve. If something hurts or makes walking hard, start with a consultation.",
+h2b:"Prices without surprises",p2b:"Each price includes a consultation, the treatment and advice for care at home. We'll confirm your exact plan at the first visit.",
+th1:"Service",th2:"Time",th3:"Price",pnote:"Sample prices for this concept.",
+h2c:"How a visit goes",
+h2d:"A room where you can relax",pd1:"We work with feet every day and know many people arrive in discomfort and a little shy. So every visit starts with us explaining what we'll do, and only then do we begin.",pd2:"The specialist's photo, education and certificates go here.",
+formh:"Request a visit",fn:"Name",fp:"Phone",fl:"Language",fs:"Service",fd:"Preferred day",send:"Send request",
+ok:"Thank you! This is a demo: the request was not sent. On the real site we would call or message you within a day.",
+h2e:"Frequent questions",h2f:"Contacts",ca:"Address",cav:"Riga, centre (concept address)",ch:"Opening hours",chv:"Monday-Saturday, 9:00-19:00",cp:"Phone",
+credit:"Concept by Velour Studio. Fictional practice, sample content.",days:["Any day","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]}};
+
+const ICON={
+nail:'<path d="M12 30c0-10 3-22 8-22s8 12 8 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15 18c3-2 7-2 10 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="27" cy="11" r="3" fill="var(--sun)"/>',
+thick:'<rect x="9" y="12" width="22" height="18" rx="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M13 19h14M13 24h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+corn:'<circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="20" r="4.5" fill="var(--sun)"/>',
+heel:'<path d="M10 12c0 12 4 18 10 18s10-6 10-18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M17 22l3-4 2 3 3-4" fill="none" stroke="var(--sun)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+drop:'<path d="M20 8c5 7 9 11 9 16a9 9 0 0 1-18 0c0-5 4-9 9-16z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 25h8M20 21v8" stroke="var(--sun)" stroke-width="2.4" stroke-linecap="round"/>',
+run:'<path d="M8 28c4-1 8-1 12 1s8 2 12 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12 22l6-10 5 6 5-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="11" r="2.6" fill="var(--sun)"/>'};
+
+const PROBS={
+lv:[["nail","Ieaugušais nags","Sāpīgs stūris, iekaisums, apsārtums. Bieži var izlabot bez operācijas ar korekcijas skavu."],["thick","Sabiezējuši un bojāti nagi","Sēnīte, traumas vai vecums. Nagu notievina un apstrādā, lai tas nespiestu apavos."],["corn","Varžacis un tulznas","Dziļās varžacis izņemam ar kodolu, lai tās neatgrieztos tik ātri."],["heel","Plaisas papēžos","Rūpīga apstrāde un plāns, kā saglabāt ādu mīkstu mājās."],["drop","Diabētiskā pēda","Saudzīga aprūpe cilvēkiem ar diabētu, kam svarīga katra mazā brūcīte."],["run","Sportistu pēdas","Tulznas, zilganie nagi un berzes vietas pēc skriešanas un treniņiem."]],
+ru:[["nail","Вросший ноготь","Болезненный уголок, воспаление, покраснение. Часто можно исправить без операции с помощью корректирующей скобы."],["thick","Утолщённые и повреждённые ногти","Грибок, травмы или возраст. Ноготь истончаем и обрабатываем, чтобы он не давил в обуви."],["corn","Мозоли и натоптыши","Стержневые мозоли удаляем с корнем, чтобы они не возвращались так быстро."],["heel","Трещины на пятках","Тщательная обработка и план, как сохранить кожу мягкой дома."],["drop","Диабетическая стопа","Бережный уход для людей с диабетом, для которых важна каждая маленькая ранка."],["run","Стопы спортсменов","Мозоли, синие ногти и натёртости после бега и тренировок."]],
+en:[["nail","Ingrown toenail","A painful corner, swelling, redness. Often fixed without surgery using a correction brace."],["thick","Thick or damaged nails","Fungus, injury or age. We thin and treat the nail so it stops pressing in your shoes."],["corn","Corns and calluses","Deep corns are removed with their core so they don't come back as quickly."],["heel","Cracked heels","Careful treatment and a plan to keep the skin soft at home."],["drop","Diabetic foot","Gentle care for people with diabetes, where every small wound matters."],["run","Runner's feet","Blisters, black toenails and friction spots after running and training."]]};
+
+const PRICES={
+lv:[["Podoloģiskā pēdu apstrāde","Nagi, ādas sabiezējumi, varžacis",60,45],["Ieaugušā naga apstrāde","Viens nags, ar tamponādi",40,35],["Korekcijas skava","Uzlikšana uz viena naga",40,40],["Sabiezējušu nagu apstrāde","Visi kāju nagi",45,35],["Diabētiskās pēdas aprūpe","Saudzīga pilna apstrāde",60,50],["Konsultācija","Apskate un aprūpes plāns",20,20]],
+ru:[["Подологическая обработка стоп","Ногти, огрубевшая кожа, мозоли",60,45],["Обработка вросшего ногтя","Один ноготь, с тампонадой",40,35],["Корректирующая скоба","Установка на один ноготь",40,40],["Обработка утолщённых ногтей","Все ногти на ногах",45,35],["Уход при диабетической стопе","Бережная полная обработка",60,50],["Консультация","Осмотр и план ухода",20,20]],
+en:[["Podiatry foot treatment","Nails, hard skin, corns",60,45],["Ingrown nail treatment","One nail, with dressing",40,35],["Correction brace","Fitted on one nail",40,40],["Thick nail treatment","All toenails",45,35],["Diabetic foot care","Gentle full treatment",60,50],["Consultation","Check-up and care plan",20,20]]};
+const MIN={lv:"min",ru:"мин",en:"min"};
+
+const VISIT={
+lv:[["Pieraksts","Pierakstieties tiešsaistē vai rakstiet WhatsApp. Atbildam tās pašas dienas laikā."],["Saruna","Pastāstiet, kas traucē. Mēs apskatām pēdas un izskaidrojam, ko darīsim."],["Apstrāde","Strādājam ar sterilu instrumentu no individuālas pakas. Bez sāpēm."],["Plāns mājām","Jūs saņemat vienkāršus ieteikumus un, ja vajag, nākamās vizītes laiku."]],
+ru:[["Запись","Запишитесь онлайн или напишите в WhatsApp. Отвечаем в тот же день."],["Разговор","Расскажите, что беспокоит. Мы осматриваем стопы и объясняем, что будем делать."],["Обработка","Работаем стерильным инструментом из индивидуального крафт-пакета. Без боли."],["План для дома","Вы получаете простые рекомендации и, если нужно, время следующего визита."]],
+en:[["Booking","Book online or message us on WhatsApp. We reply the same day."],["Conversation","Tell us what bothers you. We examine your feet and explain what we'll do."],["Treatment","Sterile instruments from a sealed individual pack. No pain."],["Plan for home","You get simple advice and, if needed, a time for the next visit."]]};
+
+const PROMISE={
+lv:["Sterili instrumenti no individuālas pakas katram klientam","Cena zināma pirms vizītes","Ieteikumi aprūpei mājās pēc katras apstrādes"],
+ru:["Стерильные инструменты из индивидуального пакета для каждого клиента","Цена известна до визита","Рекомендации по уходу дома после каждой обработки"],
+en:["Sterile instruments from an individual pack for every client","You know the price before the visit","Home care advice after every treatment"]};
+
+const FAQ={
+lv:[["Vai apstrāde sāp?","Nē. Podoloģiskā apstrāde notiek ar frēzēm un instrumentiem, kas nesagriež veselu ādu. Ja vieta ir iekaisusi, mēs strādājam īpaši saudzīgi."],["Cik bieži jānāk?","Parasti reizi 4-8 nedēļās. Ieaugušā naga gadījumā sākumā biežāk, līdz nags izaug pareizi."],["Vai varu nākt ar bērnu?","Jā, strādājam ar bērniem no 6 gadu vecuma kopā ar vecākiem."],["Kā atcelt vizīti?","Uzrakstiet WhatsApp vismaz 24 stundas iepriekš, un mēs pārcelsim laiku."]],
+ru:[["Обработка болезненна?","Нет. Подологическая обработка проводится фрезами и инструментами, которые не травмируют здоровую кожу. Если место воспалено, работаем особенно бережно."],["Как часто нужно приходить?","Обычно раз в 4-8 недель. При вросшем ногте сначала чаще, пока ноготь не начнёт расти правильно."],["Можно прийти с ребёнком?","Да, работаем с детьми от 6 лет вместе с родителями."],["Как отменить визит?","Напишите в WhatsApp минимум за 24 часа, и мы перенесём время."]],
+en:[["Does it hurt?","No. Podiatry treatment uses burrs and tools that don't cut healthy skin. If an area is inflamed, we work extra gently."],["How often should I come?","Usually every 4-8 weeks. With an ingrown nail, more often at first until the nail grows correctly."],["Can I bring my child?","Yes, we see children from age 6 together with a parent."],["How do I cancel?","Message us on WhatsApp at least 24 hours ahead and we'll move your time."]]};
+
+const $=s=>document.querySelector(s);
+let lang="lv";
+function render(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=t[el.dataset.i];if(v!==undefined)el.textContent=v});
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
+  $("#probs").innerHTML=PROBS[lang].map(([i,h,p])=>`<div class="prob"><svg viewBox="0 0 40 40" aria-hidden="true">${ICON[i]}</svg><h3>${h}</h3><p>${p}</p></div>`).join("");
+  $("#plist").innerHTML=PRICES[lang].map(([n,d,m,p])=>`<tr><td>${n}<small>${d}</small></td><td class="num">${m} ${MIN[lang]}</td><td class="num price">${p} €</td></tr>`).join("");
+  $("#visit").innerHTML=VISIT[lang].map(([h,p])=>`<li><h3>${h}</h3><p>${p}</p></li>`).join("");
+  $("#promise").innerHTML=PROMISE[lang].map(x=>`<li>${x}</li>`).join("");
+  $("#faq").innerHTML=FAQ[lang].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+  $("#f-service").innerHTML=PRICES[lang].map(([n])=>`<option>${n}</option>`).join("");
+  $("#f-day").innerHTML=t.days.map(d=>`<option>${d}</option>`).join("");
+  $("#f-lang").selectedIndex={lv:0,ru:1,en:2}[lang];
+  if($("#ok").classList.contains("on"))$("#ok").textContent=t.ok;
+}
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.l;try{localStorage.setItem("soli-lang",lang)}catch(e){}render()}));
+try{const s=localStorage.getItem("soli-lang");if(T[s])lang=s}catch(e){}
+
+$("#book").addEventListener("submit",e=>{e.preventDefault();const ok=$("#ok");ok.textContent=T[lang].ok;ok.classList.add("on")});
+
+/* hero picture: footprints walking up the field */
+const foot=(x,y,r,flip,d)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${flip?-.62:.62} .62)"><g class="step" style="animation-delay:${d}s">
+<ellipse cx="0" cy="18" rx="22" ry="38" fill="#F6FAF7" opacity=".95"/>
+<ellipse cx="-4" cy="58" rx="15" ry="16" fill="#F6FAF7" opacity=".95"/>
+<circle cx="-14" cy="-30" r="8.5" fill="#F6FAF7"/><circle cx="1" cy="-35" r="6.5" fill="#F6FAF7"/><circle cx="13" cy="-31" r="5.5" fill="#F6FAF7"/><circle cx="22" cy="-23" r="4.6" fill="#F6FAF7"/><circle cx="27" cy="-13" r="4" fill="#F6FAF7"/></g></g>`;
+const steps=[[150,420,-18,0],[255,350,-8,1],[205,240,-14,0],[310,175,-4,1],[262,70,-10,0]];
+$("#trail").innerHTML=
+ `<circle cx="300" cy="120" r="210" fill="none" stroke="#F6FAF7" stroke-opacity=".12" stroke-width="2"/>
+  <circle cx="300" cy="120" r="150" fill="none" stroke="#F6FAF7" stroke-opacity=".16" stroke-width="2"/>
+  <circle cx="300" cy="120" r="90" fill="#F6FAF7" fill-opacity=".08"/>
+  <circle cx="392" cy="64" r="26" fill="#E3B34C"/>
+  <path d="M120 470 C 230 380, 170 260, 300 170 S 290 40, 360 10" fill="none" stroke="#F6FAF7" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>`+
+ steps.map(([x,y,r,f],i)=>foot(x,y,r,f,.15+i*.22)).join("");
+render();
+}
+</script>
+<a href="../../" style="position:fixed;left:12px;bottom:84px;z-index:99999;background:#5B1F2A;color:#F4EFE6;font:500 12px/1.3 Inter,system-ui,sans-serif;padding:8px 12px;border-radius:20px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)">Concept by Velour Studio. Fictional business.</a></body>
+</html>
