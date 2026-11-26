@@ -6,257 +6,242 @@
 <title>Lūma skin studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Onest:wght@400;500;600&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
 <style>
-/* VOICE: quiet, sensory, expert; skin care as light, not as glamour.
-   IDEA: a dew drop on skin catching light; healthy skin glows.
-   PICTURE: a large luminous pearl orb with refraction rings on a deep plum field.
-   COLOUR and TYPE: plum field, pearl white, rose band, one peach accent; Tenor Sans titles, Onest text.
-   LAYOUT: centred hero over the orb, a skin-goal picker that lights the matching treatments, grouped price list, booking. */
+/* VOICE: hushed, expert, unhurried; skin care as light.
+   IDEA: a gallery catalogue printed on soft grey stock; one object, a lot of air.
+   PICTURE: a single monochrome pearl sphere floating in grey mist, LŪMA set in thin wide capitals across it.
+   COLOUR and TYPE: mist grey to warm white, graphite ink, no accent; Cormorant Garamond 300 display, Jost 300 text.
+   LAYOUT: 100% preloader, full-screen mist hero, word-by-word manifesto, editorial treatment index, three-part plan, quiet form. */
 :root{color-scheme:light dark;
---bg:light-dark(#FBF7F5,#170E15);--paper:light-dark(#FFFFFF,#211520);--ink:light-dark(#2A1626,#F3E8EE);--soft:light-dark(#6E5868,#BFA8B7);
---plum:light-dark(#3B1F33,#2A1424);--rose:light-dark(#F3E1DC,#2B1A25);--peach:#F2A585;--pearl:#FFF4EE;--line:light-dark(#ECDCD8,#3A2635)}
+--bg:light-dark(#F3F1EE,#111111);--mist:light-dark(#D6D4D1,#1E1E1E);--ink:light-dark(#171615,#ECE9E4);--soft:light-dark(#86817B,#8F8A84);--line:light-dark(#D9D5CF,#2A2927)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Onest,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Tenor Sans",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.01em}
-h1{font-size:clamp(40px,6.4vw,76px)}h2{font-size:clamp(30px,3.8vw,46px)}h3{font-size:21px;line-height:1.25}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.7 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;margin:0;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(40px,5.6vw,76px)}h2 em{font-style:italic}
+h3{font-size:clamp(26px,2.6vw,34px)}
 p{margin:0}a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto}
-.band{padding:clamp(52px,7vw,110px) max(5vw,18px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font:500 16px Onest,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
-.btn.main{background:var(--peach);color:#2A1626}.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-.btn:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
-header{position:absolute;top:0;left:0;right:0;z-index:20;color:var(--pearl)}
-.bar{display:flex;align-items:center;gap:22px;padding:18px max(5vw,18px);max-width:1280px;margin:0 auto}
-.logo{font:400 26px "Tenor Sans",serif;text-decoration:none;letter-spacing:.02em}
-.logo small{font:400 13px Onest,sans-serif;opacity:.7;margin-left:8px}
-nav{display:flex;gap:24px;margin-left:auto}nav a{text-decoration:none;opacity:.8}nav a:hover{opacity:1}
-.langs{display:flex;border:1.5px solid rgba(255,244,238,.35);border-radius:999px;padding:3px}
-.langs button{border:0;background:none;color:inherit;opacity:.75;font:500 13px Onest,system-ui,sans-serif;min-width:38px;min-height:34px;border-radius:999px;cursor:pointer}
-.langs button[aria-pressed=true]{background:var(--pearl);color:#3B1F33;opacity:1}
-.hero{background:var(--plum);color:var(--pearl);text-align:center;position:relative;overflow:hidden;padding-top:clamp(120px,14vw,170px)}
-.orb{width:min(560px,92vw);aspect-ratio:1/1;margin:-30px auto -70px;position:relative}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(80px,11vw,170px) max(5vw,18px)}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.lnk{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:400 15px Jost,sans-serif;text-decoration:none;border:0;background:none;color:inherit;cursor:pointer;padding:0;letter-spacing:.02em}
+.lnk::after{content:"";width:42px;height:1px;background:currentColor;transition:width .4s}
+.lnk:hover::after{width:72px}
+#pre{position:fixed;inset:0;z-index:90;background:radial-gradient(ellipse at 50% 30%,#9EA0A4,#5E6064);display:grid;place-items:center;transition:opacity .9s,visibility .9s}
+#pre.out{opacity:0;visibility:hidden}
+#pre b{font:300 clamp(80px,14vw,170px)/1 "Cormorant Garamond",serif;color:#F3F1EE}
+header{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .4s}
+header.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px)}
+.bar{display:flex;align-items:center;gap:30px;padding:20px max(5vw,18px)}
+.logo{font:400 22px "Cormorant Garamond",serif;letter-spacing:.32em;text-decoration:none}
+nav{display:flex;gap:30px;margin-left:auto;font-size:14px}nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--ink)}
+.langs{display:flex;gap:6px}
+.langs button{border:0;background:none;color:var(--soft);font:400 13px Jost,sans-serif;min-width:34px;min-height:40px;cursor:pointer}
+.langs button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.hero{min-height:100svh;position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 70% at 50% 40%,var(--bg) 0,var(--mist) 100%);display:grid;place-items:center}
+.orb{position:absolute;width:min(46vw,520px);aspect-ratio:1;left:50%;top:47%;transform:translate(-50%,-50%);animation:float 9s ease-in-out infinite}
 .orb svg{width:100%;height:100%;display:block}
-.hero .lead{max-width:34em;margin:22px auto 0;color:#E9D6DF;font-size:19px}
-.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}.hero .btn.ghost{color:var(--pearl)}
-.glow{animation:breathe 7s ease-in-out infinite;transform-origin:280px 280px}
-@keyframes breathe{50%{transform:scale(1.035)}}
-@media (prefers-reduced-motion:reduce){.glow{animation:none}html{scroll-behavior:auto}}
-.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;font-size:15px;color:#E9D6DF;position:relative;z-index:2;padding-bottom:8px}
-.intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:end;margin-bottom:36px}
-.intro p{color:var(--soft);font-size:18px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.chips button{font:500 15.5px Onest,system-ui,sans-serif;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:var(--pearl)}
-.match{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{background:var(--paper);border:1.5px solid var(--line);border-radius:26px;padding:26px;transition:opacity .3s,transform .3s}
-.card.dim{opacity:.35}.card.hit{border-color:var(--peach);transform:translateY(-3px)}
-.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.card .pr{font:400 22px "Tenor Sans",serif;white-space:nowrap}
-.card p{color:var(--soft);margin-top:10px;font-size:15.5px}
-.card .meta{margin-top:14px;font-size:14px;color:var(--soft)}
-.note{font-size:14px;color:var(--soft);margin-top:16px}
-.plan{background:var(--rose)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px);margin:40px 0 0;padding:0;counter-reset:s}
-.steps li{list-style:none;counter-increment:s;position:relative;padding-top:64px}
-.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--plum);color:var(--pearl);font:400 20px "Tenor Sans",serif}
-.steps p{color:var(--soft);margin-top:8px}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
-.ph{aspect-ratio:4/5;border-radius:26px;background:radial-gradient(circle at 35% 30%,#FFF4EE 0,#F3D3CB 45%,#E2B5AE 100%);display:flex;align-items:flex-end;padding:18px;color:#6E4A5E;font-size:14px}
-.dark{background:var(--plum);color:var(--pearl)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px)}
-.dark p{color:#E2CCD7}.who p+p{margin-top:14px}
-.who ul{padding:0;margin:26px 0 0;list-style:none;display:grid;gap:12px}
-.who li{display:flex;gap:12px}.who li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--peach);box-shadow:0 0 0 5px rgba(242,165,133,.2)}
-form{background:var(--paper);color:var(--ink);border-radius:28px;padding:clamp(22px,3vw,36px);display:grid;gap:16px}
-label{display:grid;gap:6px;font-weight:500;font-size:15px}
-input,select{font:16px Onest,system-ui,sans-serif;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.ok{display:none;background:var(--rose);border-radius:14px;padding:16px;font-weight:500}.ok.on{display:block}
-details{border-bottom:1px solid var(--line);padding:18px 0}
-summary{cursor:pointer;font:400 19px "Tenor Sans",serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";font:300 26px Onest,sans-serif;line-height:1;color:var(--peach)}details[open] summary::after{content:"−"}
-details p{color:var(--soft);margin-top:10px;max-width:60ch}
-.contact{display:grid;gap:18px;align-content:start}.contact div{border-top:1px solid var(--line);padding-top:14px}
-.contact b{display:block;font-size:14px;color:var(--soft);font-weight:500}
-footer{padding:28px max(5vw,18px);font-size:14px;color:var(--soft);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
-.wa{position:fixed;right:16px;bottom:16px;z-index:30;display:none;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.wa svg{width:28px;height:28px}
-@media(max-width:900px){nav{display:none}.langs{margin-left:auto}.intro,.two{grid-template-columns:minmax(0,1fr)}.match,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.wa{display:flex}}
-@media(max-width:600px){.match,.steps,.row{grid-template-columns:minmax(0,1fr)}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gallery .ph:last-child{display:none}.orb{margin:-10px auto -50px}.logo small{display:none}}
+@keyframes float{50%{transform:translate(-50%,-53%)}}
+@media (prefers-reduced-motion:reduce){.orb{animation:none}html{scroll-behavior:auto}#pre{display:none}.w{opacity:1!important}}
+.name{position:relative;z-index:2;text-align:center}
+.name h1{font-size:clamp(64px,13vw,210px);letter-spacing:.24em;margin-right:-.24em;font-weight:300;mix-blend-mode:multiply}
+:root[data-theme=dark] .name h1{mix-blend-mode:screen}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .name h1{mix-blend-mode:screen}}
+.name em{display:block;font:italic 300 clamp(22px,2.4vw,32px) "Cormorant Garamond",serif;color:var(--soft);margin-top:4px}
+.hfoot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:end;gap:24px;padding:0 max(5vw,18px) 34px;z-index:2}
+.hfoot p{max-width:24em;font-size:15px;color:var(--soft)}
+.mani p{font:300 clamp(30px,4.2vw,58px)/1.18 "Cormorant Garamond",serif;max-width:20em}
+.w{opacity:.14;transition:opacity .5s}
+.mani .sig{margin-top:40px;font-size:14px;color:var(--soft)}
+.idx{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(32px,6vw,100px)}
+.idx .side{position:sticky;top:100px;align-self:start}
+.idx .side p{color:var(--soft);margin:22px 0 28px;font-size:16px}
+.goals{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.goals button{border:0;background:none;color:var(--soft);font:300 17px Jost,sans-serif;min-height:40px;cursor:pointer;padding:0;text-align:left}
+.goals button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.list{border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 30px;padding:30px 0;border-bottom:1px solid var(--line);transition:opacity .5s}
+.it.dim{opacity:.22}
+.it p{color:var(--soft);font-size:15.5px;max-width:38em}
+.it .pr{font:300 32px "Cormorant Garamond",serif;white-space:nowrap;text-align:right}
+.it .mt{font-size:13px;color:var(--soft);white-space:nowrap;text-align:right}
+.note{font-size:13px;color:var(--soft);margin-top:20px}
+.plan{background:var(--mist)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,60px);margin-top:70px;padding:0;list-style:none}
+.parts li b{display:block;font:italic 300 64px/1 "Cormorant Garamond",serif;margin-bottom:18px}
+.parts p{color:var(--soft);margin-top:10px;font-size:15.5px}
+.frames{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:18px;margin-top:80px;align-items:end}
+.fr{background:linear-gradient(170deg,#EDEBE8,#BDBAB6);aspect-ratio:3/4;display:flex;align-items:flex-end;padding:16px;font-size:13px;color:#5E5A55}
+.fr:nth-child(2){aspect-ratio:3/5}.fr:nth-child(3){aspect-ratio:1}
+:root[data-theme=dark] .fr{background:linear-gradient(170deg,#2A2928,#161616);color:#8F8A84}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px)}
+.who p{color:var(--soft);margin-top:20px}
+.who ul{padding:0;margin:34px 0 0;list-style:none;border-top:1px solid var(--line)}
+.who li{padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+form{display:grid;gap:26px}
+form h3{margin-bottom:6px}
+label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
+input,select{font:300 18px Jost,sans-serif;min-height:48px;padding:0;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink)}
+select option{color:#171615}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
+.ok{display:none;font:italic 300 22px "Cormorant Garamond",serif}.ok.on{display:block}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;font:300 24px "Cormorant Garamond",serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font:300 22px Jost,sans-serif}details[open] summary::after{content:"−"}
+details p{color:var(--soft);margin-top:10px;max-width:60ch;font-size:15.5px}
+.contact{display:grid;gap:22px;align-content:start}.contact b{display:block;font-weight:400;font-size:12px;color:var(--soft);letter-spacing:.08em}
+footer{padding:60px max(5vw,18px) 26px;overflow:hidden}
+footer .g{font:300 clamp(90px,22vw,340px)/.8 "Cormorant Garamond",serif;letter-spacing:.2em;text-align:center;color:var(--mist);white-space:nowrap}
+footer .f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:13px;color:var(--soft);margin-top:30px}
+@media(max-width:960px){nav{display:none}.langs{margin-left:auto}.idx,.two{grid-template-columns:minmax(0,1fr)}.idx .side{position:static}.goals{flex-direction:row;flex-wrap:wrap;gap:4px 18px}.orb{width:min(70vw,440px)}}
+@media(max-width:600px){.parts,.r2{grid-template-columns:minmax(0,1fr)}.frames{grid-template-columns:1fr 1fr}.fr:nth-child(3){display:none}.hfoot{flex-direction:column;align-items:flex-start}.it{grid-template-columns:minmax(0,1fr)}.it .pr,.it .mt{text-align:left}.name h1{letter-spacing:.14em;margin-right:-.14em}}
 </style>
 </head>
 <body>
-<header><div class="bar">
-  <a class="logo" href="#top">Lūma<small>skin studio</small></a>
-  <nav><a href="#goals" data-i="nav1"></a><a href="#plan" data-i="nav2"></a><a href="#book" data-i="nav3"></a><a href="#contacts" data-i="nav4"></a></nav>
+<div id="pre" aria-hidden="true"><b id="pc">0%</b></div>
+<header id="hd"><div class="bar">
+  <a class="logo" href="#top">LŪMA</a>
+  <nav><a href="#treat" data-i="nav1"></a><a href="#plan" data-i="nav2"></a><a href="#book" data-i="nav3"></a><a href="#contacts" data-i="nav4"></a></nav>
   <div class="langs" role="group" aria-label="Language"><button data-l="lv">LV</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
 </div></header>
 
-<section class="hero band" id="top">
-  <h1 data-i="h1"></h1>
-  <p class="lead" data-i="lead"></p>
-  <div class="cta"><a class="btn main" href="#book" data-i="book"></a><a class="btn ghost" href="#goals" data-i="pick"></a></div>
-  <div class="orb" aria-hidden="true"><svg viewBox="0 0 560 560" id="orb"></svg></div>
-  <div class="facts"><span data-i="f1"></span><span data-i="f2"></span><span data-i="f3"></span></div>
+<section class="hero" id="top">
+  <div class="orb" aria-hidden="true"><svg viewBox="0 0 400 400" id="orb"></svg></div>
+  <div class="name"><h1>LŪMA</h1><em>skin studio · Rīga</em></div>
+  <div class="hfoot"><p data-i="lead"></p><a class="lnk" href="#book" data-i="book"></a></div>
 </section>
 
-<section class="band" id="goals"><div class="wrap">
-  <div class="intro"><h2 data-i="h2a"></h2><p data-i="p2a"></p></div>
-  <div class="chips" id="chips" role="group"></div>
-  <div class="match" id="cards"></div>
-  <p class="note" data-i="pnote"></p>
+<section class="band mani"><div class="wrap"><p id="mani"></p><div class="sig" data-i="sig"></div></div></section>
+
+<section class="band" id="treat" style="padding-top:0"><div class="wrap idx">
+  <div class="side"><h2 data-i="h2a"></h2><p data-i="p2a"></p><div class="goals" id="goals" role="group"></div></div>
+  <div><div class="list" id="list"></div><p class="note" data-i="pnote"></p></div>
 </div></section>
 
 <section class="band plan" id="plan"><div class="wrap">
-  <div class="intro"><h2 data-i="h2b"></h2><p data-i="p2b"></p></div>
-  <ol class="steps" id="steps"></ol>
-  <div class="gallery"><div class="ph" data-i="ph"></div><div class="ph" data-i="ph"></div><div class="ph" data-i="ph"></div></div>
+  <h2 id="h2b"></h2>
+  <ol class="parts" id="parts"></ol>
+  <div class="frames"><div class="fr" data-i="ph"></div><div class="fr" data-i="ph"></div><div class="fr" data-i="ph"></div></div>
 </div></section>
 
-<section class="band dark"><div class="wrap two">
-  <div class="who">
-    <h2 data-i="h2c"></h2>
-    <p style="margin-top:22px" data-i="pc1"></p><p data-i="pc2"></p>
-    <ul id="promise"></ul>
-  </div>
+<section class="band"><div class="wrap two">
+  <div class="who"><h2 data-i="h2c"></h2><p data-i="pc1"></p><p data-i="pc2"></p><ul id="promise"></ul></div>
   <form id="book" novalidate>
     <h3 data-i="formh"></h3>
-    <label><span data-i="fn"></span><input id="f-name" autocomplete="name"></label>
-    <div class="row">
-      <label><span data-i="fp"></span><input id="f-phone" type="tel" autocomplete="tel"></label>
-      <label><span data-i="fl"></span><select id="f-lang"><option>Latviešu</option><option>Русский</option><option>English</option></select></label>
-    </div>
+    <label><span data-i="fn"></span><input autocomplete="name"></label>
+    <div class="r2"><label><span data-i="fp"></span><input type="tel" autocomplete="tel"></label>
+    <label><span data-i="fl"></span><select id="f-lang"><option>Latviešu</option><option>Русский</option><option>English</option></select></label></div>
     <label><span data-i="fs"></span><select id="f-service"></select></label>
     <label><span data-i="fd"></span><select id="f-day"></select></label>
-    <button class="btn main" type="submit" data-i="send"></button>
+    <button class="lnk" type="submit" data-i="send"></button>
     <p class="ok" id="ok" role="status"></p>
   </form>
 </div></section>
 
-<section class="band" id="contacts"><div class="wrap two">
-  <div><h2 data-i="h2d"></h2><div id="faq" style="margin-top:24px"></div></div>
-  <div class="contact">
-    <h2 data-i="h2e"></h2>
+<section class="band" id="contacts" style="padding-top:0"><div class="wrap two">
+  <div><h2 data-i="h2d" style="margin-bottom:20px"></h2><div id="faq"></div></div>
+  <div class="contact"><h2 data-i="h2e"></h2>
     <div><b data-i="ca"></b><span data-i="cav"></span></div>
     <div><b data-i="ch"></b><span data-i="chv"></span></div>
     <div><b data-i="cp"></b>+371 2000 0001</div>
-    <div><b>Instagram</b>@luma.skin (koncepts)</div>
-  </div>
+    <div><b>INSTAGRAM</b>@luma.skin</div></div>
 </div></section>
 
-<footer><span>© 2026 Lūma skin studio</span><span data-i="credit"></span></footer>
-<a class="wa" href="https://wa.me/37120000001" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg></a>
+<footer><div class="g" aria-hidden="true">LŪMA</div><div class="f"><span>© 2026 Lūma skin studio</span><span data-i="credit"></span></div></footer>
 
 <script>
 {
 const T={
-lv:{nav1:"Procedūras",nav2:"Ādas plāns",nav3:"Pieraksts",nav4:"Kontakti",book:"Pierakstīties",pick:"Izvēlēties procedūru",
-h1:"Āda, kas mirdz pati",lead:"Kosmetoloģijas studija Rīgā. Mēs sākam ar ādas analīzi un tikai tad izvēlamies procedūras, lai rezultāts būtu redzams un saglabātos.",
-f1:"Rīga, Klusais centrs",f2:"O-S, 10:00-20:00",f3:"Runājam latviski, krieviski, angliski",
-h2a:"Kas jūs uztrauc?",p2a:"Izvēlieties ādas problēmu, un mēs izcelsim procedūras, kas ar to strādā vislabāk. Galīgo izvēli izdarām kopā konsultācijā.",
-all:"Visas procedūras",pnote:"Koncepta paraugcenas. Pirms procedūras pārbaudām kontrindikācijas.",
-h2b:"Ādas plāns, nevis viena procedūra",p2b:"Labākais rezultāts nāk no secības: analīze, kurss un mājas aprūpe. Tāpēc katram klientam veidojam savu plānu.",
-ph:"Šeit būs darbu foto pirms un pēc",
-h2c:"Studija, kurā āda atpūšas",pc1:"Mēs strādājam ar profesionālu kosmētiku un aparatūru, bet galvenais instruments ir uzmanība: katru reizi pārbaudām, kā āda reaģē, un pielāgojam plānu.",pc2:"Šeit būs kosmetologa foto, izglītība un sertifikāti.",
+lv:{nav1:"Procedūras",nav2:"Plāns",nav3:"Pieraksts",nav4:"Kontakti",book:"Pierakstīties",
+lead:"Kosmetoloģijas studija Klusajā centrā. Vispirms ādas analīze, tad procedūras.",
+mani:"Mēs neticam brīnumlīdzekļiem. Mēs ticam secībai: paskatīties uzmanīgi, izvēlēties vienu uzdevumu un ļaut ādai pašai atgūt savu gaismu.",sig:"Lūma, kopš 2026 (koncepts)",
+h2a:"Procedūras",p2a:"Izvēlieties, kas jūs uztrauc. Pārējo izvēlēsimies kopā konsultācijā.",all:"Viss",min:"min",pnote:"Koncepta paraugcenas. Pirms procedūras pārbaudām kontrindikācijas.",
+h2b:"Plāns, <em>nevis</em> viena procedūra",ph:"Darbu foto pirms un pēc",
+h2c:"Uzmanība ir galvenais instruments",pc1:"Profesionāla kosmētika un aparatūra ir svarīgas, bet katru reizi mēs vispirms paskatāmies, kā āda reaģē, un tikai tad pielāgojam plānu.",pc2:"Šeit būs kosmetologa foto, izglītība un sertifikāti.",
 formh:"Pieteikties vizītei",fn:"Vārds",fp:"Tālrunis",fl:"Valoda",fs:"Procedūra",fd:"Ērtākā diena",send:"Nosūtīt pieteikumu",
-ok:"Paldies! Šī ir demo versija: pieteikums netika nosūtīts. Īstajā vietnē mēs atbildētu dienas laikā.",
-h2d:"Biežākie jautājumi",h2e:"Kontakti",ca:"Adrese",cav:"Rīga, Klusais centrs (koncepta adrese)",ch:"Darba laiks",chv:"Otrdiena-sestdiena, 10:00-20:00",cp:"Tālrunis",
-credit:"Koncepts no Velour Studio. Izdomāta studija, paraugteksts.",min:"min",days:["Jebkura diena","Otrdiena","Trešdiena","Ceturtdiena","Piektdiena","Sestdiena"]},
-ru:{nav1:"Процедуры",nav2:"План ухода",nav3:"Запись",nav4:"Контакты",book:"Записаться",pick:"Подобрать процедуру",
-h1:"Кожа, которая сияет сама",lead:"Студия косметологии в Риге. Мы начинаем с анализа кожи и только потом подбираем процедуры, чтобы результат был заметен и держался.",
-f1:"Рига, Тихий центр",f2:"Вт-Сб, 10:00-20:00",f3:"Говорим на латышском, русском, английском",
-h2a:"Что вас беспокоит?",p2a:"Выберите проблему кожи, и мы подсветим процедуры, которые работают с ней лучше всего. Окончательный выбор делаем вместе на консультации.",
-all:"Все процедуры",pnote:"Примерные цены концепта. Перед процедурой проверяем противопоказания.",
-h2b:"План ухода, а не одна процедура",p2b:"Лучший результат даёт последовательность: анализ, курс и домашний уход. Поэтому для каждого клиента мы составляем свой план.",
-ph:"Здесь будут фото работ до и после",
-h2c:"Студия, где кожа отдыхает",pc1:"Мы работаем с профессиональной косметикой и аппаратами, но главный инструмент это внимание: каждый раз проверяем, как кожа реагирует, и корректируем план.",pc2:"Здесь будут фото косметолога, образование и сертификаты.",
+ok:"Paldies. Šī ir demo versija, pieteikums netika nosūtīts.",
+h2d:"Jautājumi",h2e:"Kontakti",ca:"ADRESE",cav:"Rīga, Klusais centrs (koncepta adrese)",ch:"LAIKS",chv:"Otrdiena-sestdiena, 10:00-20:00",cp:"TĀLRUNIS",
+credit:"Koncepts no Velour Studio. Izdomāta studija, paraugteksts.",days:["Jebkura diena","Otrdiena","Trešdiena","Ceturtdiena","Piektdiena","Sestdiena"]},
+ru:{nav1:"Процедуры",nav2:"План",nav3:"Запись",nav4:"Контакты",book:"Записаться",
+lead:"Студия косметологии в Тихом центре. Сначала анализ кожи, потом процедуры.",
+mani:"Мы не верим в чудо-средства. Мы верим в последовательность: внимательно посмотреть, выбрать одну задачу и позволить коже самой вернуть свой свет.",sig:"Lūma, с 2026 (концепт)",
+h2a:"Процедуры",p2a:"Выберите, что вас беспокоит. Остальное подберём вместе на консультации.",all:"Всё",min:"мин",pnote:"Примерные цены концепта. Перед процедурой проверяем противопоказания.",
+h2b:"План, <em>а не</em> одна процедура",ph:"Фото работ до и после",
+h2c:"Внимание как главный инструмент",pc1:"Профессиональная косметика и аппараты важны, но каждый раз мы сначала смотрим, как реагирует кожа, и только потом корректируем план.",pc2:"Здесь будут фото косметолога, образование и сертификаты.",
 formh:"Записаться на визит",fn:"Имя",fp:"Телефон",fl:"Язык",fs:"Процедура",fd:"Удобный день",send:"Отправить заявку",
-ok:"Спасибо! Это демо-версия: заявка не отправлена. На настоящем сайте мы бы ответили в течение дня.",
-h2d:"Частые вопросы",h2e:"Контакты",ca:"Адрес",cav:"Рига, Тихий центр (адрес концепта)",ch:"Часы работы",chv:"Вторник-суббота, 10:00-20:00",cp:"Телефон",
-credit:"Концепт Velour Studio. Вымышленная студия, примерный текст.",min:"мин",days:["Любой день","Вторник","Среда","Четверг","Пятница","Суббота"]},
-en:{nav1:"Treatments",nav2:"Skin plan",nav3:"Booking",nav4:"Contacts",book:"Book a visit",pick:"Find a treatment",
-h1:"Skin that glows on its own",lead:"A cosmetology studio in Riga. We start with a skin analysis and only then choose treatments, so the result shows and lasts.",
-f1:"Riga, Quiet Centre",f2:"Tue-Sat, 10:00-20:00",f3:"We speak Latvian, Russian, English",
-h2a:"What bothers you?",p2a:"Pick a skin concern and we'll highlight the treatments that work best for it. We make the final choice together at the consultation.",
-all:"All treatments",pnote:"Sample prices for this concept. We check contraindications before every treatment.",
-h2b:"A skin plan, not a single treatment",p2b:"The best results come from a sequence: analysis, a course and home care. So we build a plan for every client.",
-ph:"Before and after photos go here",
-h2c:"A studio where skin can rest",pc1:"We use professional skincare and devices, but our main tool is attention: every visit we check how your skin responds and adjust the plan.",pc2:"The cosmetologist's photo, education and certificates go here.",
+ok:"Спасибо. Это демо-версия, заявка не отправлена.",
+h2d:"Вопросы",h2e:"Контакты",ca:"АДРЕС",cav:"Рига, Тихий центр (адрес концепта)",ch:"ЧАСЫ",chv:"Вторник-суббота, 10:00-20:00",cp:"ТЕЛЕФОН",
+credit:"Концепт Velour Studio. Вымышленная студия, примерный текст.",days:["Любой день","Вторник","Среда","Четверг","Пятница","Суббота"]},
+en:{nav1:"Treatments",nav2:"Plan",nav3:"Booking",nav4:"Contacts",book:"Book a visit",
+lead:"A cosmetology studio in Riga's Quiet Centre. Skin analysis first, treatments second.",
+mani:"We don't believe in miracle products. We believe in sequence: look closely, choose one task, and let the skin find its own light again.",sig:"Lūma, since 2026 (concept)",
+h2a:"Treatments",p2a:"Choose what bothers you. We'll decide the rest together at the consultation.",all:"All",min:"min",pnote:"Sample prices for this concept. We check contraindications before every treatment.",
+h2b:"A plan, <em>not</em> a single treatment",ph:"Before and after photos",
+h2c:"Attention is the main tool",pc1:"Professional skincare and devices matter, but every visit we first look at how your skin responds, and only then adjust the plan.",pc2:"The cosmetologist's photo, education and certificates go here.",
 formh:"Request a visit",fn:"Name",fp:"Phone",fl:"Language",fs:"Treatment",fd:"Preferred day",send:"Send request",
-ok:"Thank you! This is a demo: the request was not sent. On the real site we would reply within a day.",
-h2d:"Frequent questions",h2e:"Contacts",ca:"Address",cav:"Riga, Quiet Centre (concept address)",ch:"Opening hours",chv:"Tuesday-Saturday, 10:00-20:00",cp:"Phone",
-credit:"Concept by Velour Studio. Fictional studio, sample content.",min:"min",days:["Any day","Tuesday","Wednesday","Thursday","Friday","Saturday"]}};
-
-const GOALS={lv:{pores:"Paplašinātas poras",acne:"Pinnes",pigment:"Pigmentācija",dry:"Sausa āda",age:"Pirmās grumbiņas"},
-ru:{pores:"Расширенные поры",acne:"Акне",pigment:"Пигментация",dry:"Сухость",age:"Первые морщины"},
-en:{pores:"Enlarged pores",acne:"Breakouts",pigment:"Pigmentation",dry:"Dryness",age:"First lines"}};
-
-/* [goals, minutes, price] + texts per language */
+ok:"Thank you. This is a demo, the request was not sent.",
+h2d:"Questions",h2e:"Contacts",ca:"ADDRESS",cav:"Riga, Quiet Centre (concept address)",ch:"HOURS",chv:"Tuesday-Saturday, 10:00-20:00",cp:"PHONE",
+credit:"Concept by Velour Studio. Fictional studio, sample content.",days:["Any day","Tuesday","Wednesday","Thursday","Friday","Saturday"]}};
+const GOALS={lv:{pores:"Paplašinātas poras",acne:"Pinnes",pigment:"Pigmentācija",dry:"Sausa āda",age:"Pirmās grumbiņas"},ru:{pores:"Расширенные поры",acne:"Акне",pigment:"Пигментация",dry:"Сухость",age:"Первые морщины"},en:{pores:"Enlarged pores",acne:"Breakouts",pigment:"Pigmentation",dry:"Dryness",age:"First lines"}};
 const S=[[["pores","acne"],75,55],[["pigment","acne","age"],45,50],[["pores","dry","pigment"],60,65],[["age","pigment","pores"],75,80],[["dry","age"],45,40],[["pores","acne","pigment","dry","age"],40,25]];
 const ST={
-lv:[["Kombinētā sejas tīrīšana","Ultraskaņa un manuāla tīrīšana, maska un nomierinoša aprūpe."],["Ķīmiskais pīlings","Skābju pīlings, kas izlīdzina toni un tekstūru. Kursā 3-5 reizes."],["Hidrofeiss","Vakuuma tīrīšana un mitrināšana vienā procedūrā. Uzreiz svaiga āda."],["Mikroadatu terapija","Stimulē kolagēnu, mazina poras un pēcpinņu pēdas."],["Sejas masāža","Limfodrenāža un muskuļu atslābināšana. Mazāk tūskas, vairāk tonusa."],["Konsultācija ar ādas analīzi","Apskate, ādas tipa noteikšana un personīgs plāns."]],
-ru:[["Комбинированная чистка лица","Ультразвук и ручная чистка, маска и успокаивающий уход."],["Химический пилинг","Кислотный пилинг выравнивает тон и текстуру. Курс 3-5 процедур."],["Гидрофейшал","Вакуумная чистка и увлажнение за одну процедуру. Свежая кожа сразу."],["Микронидлинг","Стимулирует коллаген, сужает поры и уменьшает следы постакне."],["Массаж лица","Лимфодренаж и расслабление мышц. Меньше отёков, больше тонуса."],["Консультация с анализом кожи","Осмотр, определение типа кожи и личный план."]],
-en:[["Combined facial cleansing","Ultrasonic and manual cleansing, mask and calming care."],["Chemical peel","An acid peel that evens tone and texture. A course of 3-5."],["Hydrafacial","Vacuum cleansing and hydration in one treatment. Fresh skin right away."],["Microneedling","Boosts collagen, refines pores and fades acne marks."],["Facial massage","Lymphatic drainage and muscle release. Less puffiness, more tone."],["Consultation with skin analysis","Examination, skin type assessment and a personal plan."]]};
-
-const STEPS={
-lv:[["Analīze","Apskatām ādu, noskaidrojam ieradumus un mērķi. Izvēlamies vienu galveno uzdevumu."],["Kurss","3-6 procedūras ar pareizām pauzēm. Pēc katras pielāgojam nākamo."],["Mājas aprūpe","Vienkārša rutīna no 3-4 līdzekļiem, kas atbalsta rezultātu starp vizītēm."]],
-ru:[["Анализ","Осматриваем кожу, узнаём привычки и цель. Выбираем одну главную задачу."],["Курс","3-6 процедур с правильными паузами. После каждой корректируем следующую."],["Домашний уход","Простая схема из 3-4 средств, которая поддерживает результат между визитами."]],
-en:[["Analysis","We examine your skin, habits and goal, and choose one main task."],["Course","3-6 treatments with the right breaks. After each one we adjust the next."],["Home care","A simple routine of 3-4 products that supports results between visits."]]};
-
-const PROMISE={lv:["Profesionāla kosmētika un sertificēta aparatūra","Vienreizējas un sterilas izejvielas","Godīgs plāns: neiesakām to, kas jums nav vajadzīgs"],
-ru:["Профессиональная косметика и сертифицированные аппараты","Одноразовые и стерильные расходники","Честный план: не советуем то, что вам не нужно"],
-en:["Professional skincare and certified devices","Single-use, sterile consumables","An honest plan: we never suggest what you don't need"]};
-
-const FAQ={
-lv:[["Vai pēc procedūras būs apsārtums?","Pēc tīrīšanas un pīlinga neliels apsārtums var saglabāties dažas stundas. Pirms svarīgiem notikumiem iesakām pierakstīties vismaz 2-3 dienas iepriekš."],["Vai pīlingu var darīt vasarā?","Vieglus pīlingus var visu gadu ar SPF. Dziļākus iesakām no oktobra līdz martam."],["Cik procedūru vajag?","Atkarīgs no mērķa. Plānu un aptuveno skaitu pateiksim pēc konsultācijas."],["Kā atcelt vizīti?","Uzrakstiet WhatsApp vismaz 24 stundas iepriekš, un mēs pārcelsim laiku."]],
-ru:[["Будет ли покраснение после процедуры?","После чистки и пилинга лёгкое покраснение может держаться несколько часов. Перед важными событиями советуем записываться минимум за 2-3 дня."],["Можно ли делать пилинг летом?","Лёгкие пилинги можно круглый год с SPF. Более глубокие советуем с октября по март."],["Сколько нужно процедур?","Зависит от цели. План и примерное количество скажем после консультации."],["Как отменить визит?","Напишите в WhatsApp минимум за 24 часа, и мы перенесём время."]],
-en:[["Will my skin be red afterwards?","After cleansing or a peel, light redness can last a few hours. Before an important event, book at least 2-3 days ahead."],["Can I have a peel in summer?","Light peels are fine all year with SPF. Deeper ones we recommend from October to March."],["How many treatments do I need?","It depends on your goal. We'll give you a plan and a rough number after the consultation."],["How do I cancel?","Message us on WhatsApp at least 24 hours ahead and we'll move your time."]]};
+lv:[["Kombinētā sejas tīrīšana","Ultraskaņa un manuāla tīrīšana, maska un nomierinoša aprūpe."],["Ķīmiskais pīlings","Izlīdzina toni un tekstūru. Kursā 3-5 reizes."],["Hidrofeiss","Vakuuma tīrīšana un mitrināšana vienā procedūrā."],["Mikroadatu terapija","Stimulē kolagēnu, mazina poras un pēcpinņu pēdas."],["Sejas masāža","Limfodrenāža un muskuļu atslābināšana."],["Konsultācija ar ādas analīzi","Apskate, ādas tipa noteikšana un personīgs plāns."]],
+ru:[["Комбинированная чистка лица","Ультразвук и ручная чистка, маска и успокаивающий уход."],["Химический пилинг","Выравнивает тон и текстуру. Курс 3-5 процедур."],["Гидрофейшал","Вакуумная чистка и увлажнение за одну процедуру."],["Микронидлинг","Стимулирует коллаген, сужает поры и уменьшает следы постакне."],["Массаж лица","Лимфодренаж и расслабление мышц."],["Консультация с анализом кожи","Осмотр, определение типа кожи и личный план."]],
+en:[["Combined facial cleansing","Ultrasonic and manual cleansing, mask and calming care."],["Chemical peel","Evens tone and texture. A course of 3-5."],["Hydrafacial","Vacuum cleansing and hydration in one treatment."],["Microneedling","Boosts collagen, refines pores and fades acne marks."],["Facial massage","Lymphatic drainage and muscle release."],["Consultation with skin analysis","Examination, skin type assessment and a personal plan."]]};
+const PARTS={lv:[["Analīze","Apskatām ādu, ieradumus un mērķi. Izvēlamies vienu galveno uzdevumu."],["Kurss","3-6 procedūras ar pareizām pauzēm. Pēc katras pielāgojam nākamo."],["Mājas aprūpe","Vienkārša rutīna no 3-4 līdzekļiem starp vizītēm."]],
+ru:[["Анализ","Смотрим кожу, привычки и цель. Выбираем одну главную задачу."],["Курс","3-6 процедур с правильными паузами. После каждой корректируем следующую."],["Домашний уход","Простая схема из 3-4 средств между визитами."]],
+en:[["Analysis","We look at your skin, habits and goal, and choose one main task."],["Course","3-6 treatments with the right breaks, each adjusting the next."],["Home care","A simple routine of 3-4 products between visits."]]};
+const PROMISE={lv:["Profesionāla kosmētika un sertificēta aparatūra","Vienreizējas, sterilas izejvielas","Neiesakām to, kas jums nav vajadzīgs"],ru:["Профессиональная косметика и сертифицированные аппараты","Одноразовые стерильные расходники","Не советуем то, что вам не нужно"],en:["Professional skincare and certified devices","Single-use, sterile consumables","We never suggest what you don't need"]};
+const FAQ={lv:[["Vai pēc procedūras būs apsārtums?","Pēc tīrīšanas un pīlinga neliels apsārtums var saglabāties dažas stundas. Pirms svarīgiem notikumiem pierakstieties 2-3 dienas iepriekš."],["Vai pīlingu var darīt vasarā?","Vieglus pīlingus var visu gadu ar SPF. Dziļākus iesakām no oktobra līdz martam."],["Kā atcelt vizīti?","Uzrakstiet WhatsApp vismaz 24 stundas iepriekš."]],
+ru:[["Будет ли покраснение?","После чистки и пилинга лёгкое покраснение может держаться несколько часов. Перед важными событиями записывайтесь за 2-3 дня."],["Можно ли пилинг летом?","Лёгкие пилинги можно круглый год с SPF. Более глубокие советуем с октября по март."],["Как отменить визит?","Напишите в WhatsApp минимум за 24 часа."]],
+en:[["Will my skin be red afterwards?","After cleansing or a peel, light redness can last a few hours. Before an event, book 2-3 days ahead."],["Can I have a peel in summer?","Light peels all year with SPF. Deeper ones from October to March."],["How do I cancel?","Message us on WhatsApp at least 24 hours ahead."]]};
 
 const $=s=>document.querySelector(s);
 let lang="lv",goal=null;
-function cards(){
-  $("#cards").innerHTML=S.map(([g,m,p],i)=>{const [n,d]=ST[lang][i];const cls=goal?(g.includes(goal)?" hit":" dim"):"";
-    return `<div class="card${cls}"><div class="top"><h3>${n}</h3><span class="pr">${p} €</span></div><p>${d}</p><div class="meta">${m} ${T[lang].min}</div></div>`}).join("");
-}
+function list(){$("#list").innerHTML=S.map(([g,m,p],i)=>{const [n,d]=ST[lang][i];return `<div class="it${goal&&!g.includes(goal)?" dim":""}"><div><h3>${n}</h3><p>${d}</p></div><div><div class="pr">${p} €</div><div class="mt">${m} ${T[lang].min}</div></div></div>`}).join("")}
 function render(){
   const t=T[lang];document.documentElement.lang=lang;
-  document.querySelectorAll("[data-i]").forEach(el=>{const v=t[el.dataset.i];if(v!==undefined)el.textContent=v});
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=t[el.dataset.i];if(typeof v==="string")el.textContent=v});
+  $("#h2b").innerHTML=t.h2b;
+  $("#mani").innerHTML=t.mani.split(" ").map(w=>`<span class="w">${w}</span>`).join(" ");
   document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
-  $("#chips").innerHTML=`<button data-g="" aria-pressed="${!goal}">${t.all}</button>`+Object.entries(GOALS[lang]).map(([k,v])=>`<button data-g="${k}" aria-pressed="${goal===k}">${v}</button>`).join("");
-  cards();
-  $("#steps").innerHTML=STEPS[lang].map(([h,p])=>`<li><h3>${h}</h3><p>${p}</p></li>`).join("");
+  $("#goals").innerHTML=`<button data-g="" aria-pressed="${!goal}">${t.all}</button>`+Object.entries(GOALS[lang]).map(([k,v])=>`<button data-g="${k}" aria-pressed="${goal===k}">${v}</button>`).join("");
+  list();
+  $("#parts").innerHTML=PARTS[lang].map(([h,p],i)=>`<li><b>${["I","II","III"][i]}</b><h3>${h}</h3><p>${p}</p></li>`).join("");
   $("#promise").innerHTML=PROMISE[lang].map(x=>`<li>${x}</li>`).join("");
   $("#faq").innerHTML=FAQ[lang].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
   $("#f-service").innerHTML=ST[lang].map(([n])=>`<option>${n}</option>`).join("");
   $("#f-day").innerHTML=t.days.map(d=>`<option>${d}</option>`).join("");
   $("#f-lang").selectedIndex={lv:0,ru:1,en:2}[lang];
   if($("#ok").classList.contains("on"))$("#ok").textContent=t.ok;
+  reveal();
 }
-$("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;goal=b.dataset.g||null;
-  document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-pressed",(x.dataset.g||null)===goal));cards()});
+$("#goals").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;goal=b.dataset.g||null;document.querySelectorAll("#goals button").forEach(x=>x.setAttribute("aria-pressed",(x.dataset.g||null)===goal));list()});
 document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.l;try{localStorage.setItem("luma-lang",lang)}catch(e){}render()}));
 try{const s=localStorage.getItem("luma-lang");if(T[s])lang=s}catch(e){}
 $("#book").addEventListener("submit",e=>{e.preventDefault();const ok=$("#ok");ok.textContent=T[lang].ok;ok.classList.add("on")});
 
-/* hero picture: a luminous dew-drop pearl with refraction rings */
-$("#orb").innerHTML=`<defs>
-<radialGradient id="pearl" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#FCE4DA"/><stop offset=".75" stop-color="#E7A99A"/><stop offset="1" stop-color="#9E5A6E"/></radialGradient>
-<radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#F2A585" stop-opacity=".35"/><stop offset="1" stop-color="#F2A585" stop-opacity="0"/></radialGradient>
-<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4EE" stop-opacity=".9"/><stop offset="1" stop-color="#FFF4EE" stop-opacity="0"/></linearGradient></defs>
-<g class="glow"><circle cx="280" cy="280" r="270" fill="url(#halo)"/></g>
-<circle cx="280" cy="280" r="235" fill="none" stroke="#FFF4EE" stroke-opacity=".12" stroke-width="1.5"/>
-<circle cx="280" cy="280" r="205" fill="none" stroke="#FFF4EE" stroke-opacity=".18" stroke-width="1.5"/>
-<circle cx="280" cy="290" r="168" fill="#2A1424" opacity=".35"/>
-<circle cx="280" cy="280" r="165" fill="url(#pearl)"/>
-<circle cx="280" cy="280" r="164" fill="none" stroke="url(#rim)" stroke-width="3"/>
-<ellipse cx="225" cy="215" rx="58" ry="34" fill="#FFFFFF" opacity=".75" transform="rotate(-28 225 215)"/>
-<circle cx="335" cy="345" r="14" fill="#FFFFFF" opacity=".55"/>
-<circle cx="420" cy="140" r="16" fill="#F2A585"/><circle cx="455" cy="182" r="7" fill="#FFF4EE" opacity=".7"/>`;
+/* manifesto: words light up as the paragraph scrolls through the screen */
+function reveal(){const ws=document.querySelectorAll("#mani .w"),r=$("#mani").getBoundingClientRect(),vh=innerHeight;
+  const k=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const n=Math.round(k*ws.length);ws.forEach((w,i)=>w.style.opacity=i<n?1:.14);
+  $("#hd").classList.toggle("solid",scrollY>40)}
+addEventListener("scroll",reveal,{passive:true});addEventListener("resize",reveal);
+
+/* the pearl: monochrome sphere with soft light */
+$("#orb").innerHTML=`<defs><radialGradient id="p" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".3" stop-color="#F2F1EF"/><stop offset=".72" stop-color="#B9B7B4"/><stop offset="1" stop-color="#76736F"/></radialGradient>
+<radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="rf" cx="50%" cy="80%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="200" cy="378" rx="120" ry="14" fill="url(#sh)"/>
+<circle cx="200" cy="190" r="160" fill="url(#p)"/>
+<ellipse cx="200" cy="300" rx="110" ry="40" fill="url(#rf)"/>
+<ellipse cx="148" cy="120" rx="46" ry="26" fill="#fff" opacity=".85" transform="rotate(-30 148 120)"/>`;
+
+/* preloader 0 to 100% */
+{const pre=$("#pre"),c=$("#pc");if(matchMedia("(prefers-reduced-motion:reduce)").matches)pre.remove();else{let n=0;const id=setInterval(()=>{n+=Math.ceil((100-n)/9);c.textContent=n+"%";if(n>=100){clearInterval(id);setTimeout(()=>pre.classList.add("out"),300)}},55)}}
 render();
 }
 </script>
-<a href="../../" style="position:fixed;left:12px;bottom:84px;z-index:99999;background:#5B1F2A;color:#F4EFE6;font:500 12px/1.3 Inter,system-ui,sans-serif;padding:8px 12px;border-radius:20px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)">Concept by Velour Studio. Fictional business.</a></body>
+<a href="../../" class="vlr-badge" style="position:fixed;left:12px;bottom:84px;z-index:99999;background:#5B1F2A;color:#F4EFE6;font:500 12px/1.3 Inter,system-ui,sans-serif;padding:8px 12px;border-radius:20px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)">Concept by Velour Studio. Fictional business.</a></body>
 </html>
