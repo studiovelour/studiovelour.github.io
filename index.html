@@ -21,7 +21,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--ivory);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-html[data-lang=en] [lang=ru],html[data-lang=ru] [lang=en]{display:none!important}
+html:not([data-lang=en]) [lang=en],html:not([data-lang=ru]) [lang=ru],html:not([data-lang=et]) [lang=et],html:not([data-lang=lt]) [lang=lt]{display:none!important}
 a{color:inherit} img{max-width:100%;display:block}
 button{font:inherit}
 .wrap{max-width:1280px;margin:0 auto;padding:0 36px}
@@ -259,13 +259,13 @@ footer a{text-decoration:none} footer a:hover{color:#fff}
 <header class="hd" id="hd"><div class="wrap">
   <a class="logo" href="#top" aria-label="Velour Studio"><img class="lg-l" src="img/logo-ivory.svg" alt="Velour Studio"><img class="lg-d" src="img/logo-burg.svg" alt=""></a>
   <nav>
-    <a href="#work"><span lang="en">Work</span><span lang="ru">Работы</span></a>
-    <a href="#try"><span lang="en">Try it</span><span lang="ru">Попробовать</span></a>
-    <a href="#process"><span lang="en">Process</span><span lang="ru">Процесс</span></a>
-    <a href="#packages"><span lang="en">Packages</span><span lang="ru">Пакеты</span></a>
+    <a href="#work"><span lang="en">Work</span><span lang="ru">Работы</span><span lang="et">Tööd</span><span lang="lt">Darbai</span></a>
+    <a href="#try"><span lang="en">Try it</span><span lang="ru">Попробовать</span><span lang="et">Proovi</span><span lang="lt">Išbandyti</span></a>
+    <a href="#process"><span lang="en">Process</span><span lang="ru">Процесс</span><span lang="et">Protsess</span><span lang="lt">Procesas</span></a>
+    <a href="#packages"><span lang="en">Packages</span><span lang="ru">Пакеты</span><span lang="et">Paketid</span><span lang="lt">Paketai</span></a>
   </nav>
-  <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ru" aria-pressed="false">RU</button></div>
-  <a class="btn b-ivory" href="https://ig.me/m/wearevelour" target="_blank" rel="noopener"><span lang="en">Write to us</span><span lang="ru">Написать нам</span></a>
+  <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="et" aria-pressed="false">ET</button><button data-l="lt" aria-pressed="false">LT</button></div>
+  <a class="btn b-ivory" href="https://ig.me/m/wearevelour" target="_blank" rel="noopener"><span lang="en">Write to us</span><span lang="ru">Написать нам</span><span lang="et">Kirjuta meile</span><span lang="lt">Parašykite mums</span></a>
 </div></header>
 
 <main id="top">
@@ -273,21 +273,21 @@ footer a{text-decoration:none} footer a:hover{color:#fff}
 <section class="velv dark hero" id="hero">
   <div class="fallback"></div>
   <canvas data-velvet aria-hidden="true"></canvas>
-  <div class="hint" aria-hidden="true"><i></i><span lang="en">Touch the velvet</span><span lang="ru">Коснитесь бархата</span></div>
+  <div class="hint" aria-hidden="true"><i></i><span lang="en">Touch the velvet</span><span lang="ru">Коснитесь бархата</span><span lang="et">Puuduta sametit</span><span lang="lt">Palieskite aksomą</span></div>
   <div class="wrap">
     <h1 id="h1en" lang="en">Websites as careful as <em>your work.</em></h1>
-    <h1 id="h1ru" lang="ru">Сайты, сделанные бережно, <em>как ваша работа.</em></h1>
+    <h1 id="h1ru" lang="ru">Сайты, сделанные бережно, <em>как ваша работа.</em></h1><h1 id="h1et" lang="et">Kodulehed, mis on sama hoolikad <em>kui teie töö.</em></h1><h1 id="h1lt" lang="lt">Svetainės, kurios tokios pat kruopščios <em>kaip jūsų darbas.</em></h1>
     <div class="hero-row">
-      <p class="for"><span lang="en">For </span><span lang="ru">Для </span><b id="rot">dentists</b></p>
+      <p class="for"><span lang="en">For </span><span lang="ru">Для </span><span lang="et"></span><span lang="lt"></span><b id="rot">dentists</b></p>
       <div class="cta">
-        <a class="btn b-ivory" href="#try"><span lang="en">See your site in 10 seconds</span><span lang="ru">Увидеть свой сайт за 10 секунд</span></a>
-        <a class="btn b-ghost" href="#work"><span lang="en">See the work</span><span lang="ru">Смотреть работы</span></a>
+        <a class="btn b-ivory" href="#try"><span lang="en">See your site in 10 seconds</span><span lang="ru">Увидеть свой сайт за 10 секунд</span><span lang="et">Vaata oma kodulehte 10 sekundiga</span><span lang="lt">Pamatykite savo svetainę per 10 sekundžių</span></a>
+        <a class="btn b-ghost" href="#work"><span lang="en">See the work</span><span lang="ru">Смотреть работы</span><span lang="et">Vaata töid</span><span lang="lt">Žiūrėti darbus</span></a>
       </div>
     </div>
     <div class="meta">
       <span><b>Riga, Tallinn, Vilnius</b></span>
-      <span><b>EN RU LV ET LT</b> <span lang="en">in your patients' languages</span><span lang="ru">на языках ваших пациентов</span></span>
-      <span><b lang="en">No calls.</b><b lang="ru">Без звонков.</b> <span lang="en">Everything in writing.</span><span lang="ru">Всё в переписке.</span></span>
+      <span><b>EN RU LV ET LT</b> <span lang="en">in your patients' languages</span><span lang="ru">на языках ваших пациентов</span><span lang="et">teie patsientide keeltes</span><span lang="lt">jūsų pacientų kalbomis</span></span>
+      <span><b lang="en">No calls.</b><b lang="ru">Без звонков.</b><b lang="et">Ilma kõnedeta.</b><b lang="lt">Be skambučių.</b> <span lang="en">Everything in writing.</span><span lang="ru">Всё в переписке.</span><span lang="et">Kõik kirja teel.</span><span lang="lt">Viskas raštu.</span></span>
     </div>
   </div>
 </section>
@@ -295,11 +295,11 @@ footer a{text-decoration:none} footer a:hover{color:#fff}
 <!-- STATEMENT -->
 <section class="statement"><div class="wrap">
   <p id="st-en" lang="en">Most clinic websites look the same. A stock photo, a phone number, <em>please call us.</em> Your patients deserve better, and so does your work.</p>
-  <p id="st-ru" lang="ru">Большинство сайтов клиник похожи друг на друга. Стоковое фото, телефон, <em>звоните нам.</em> Ваши пациенты заслуживают большего, и ваша работа тоже.</p>
+  <p id="st-ru" lang="ru">Большинство сайтов клиник похожи друг на друга. Стоковое фото, телефон, <em>звоните нам.</em> Ваши пациенты заслуживают большего, и ваша работа тоже.</p><p id="st-et" lang="et">Enamik kliinikute kodulehti on ühesugused. Pangafoto, telefoninumber, <em>palun helistage.</em> Teie patsiendid väärivad paremat, ja teie töö samuti.</p><p id="st-lt" lang="lt">Dauguma klinikų svetainių atrodo vienodai. Stoko nuotrauka, telefono numeris, <em>prašome skambinti.</em> Jūsų pacientai nusipelno daugiau, kaip ir jūsų darbas.</p>
   <div class="sub">
-    <div class="rv"><b><span lang="en">A face, not a stock photo</span><span lang="ru">Лицо, а не сток</span></b><span><span lang="en">People trust a person they can see.</span><span lang="ru">Доверяют человеку, которого видят.</span></span></div>
-    <div class="rv"><b><span lang="en">Prices and booking in view</span><span lang="ru">Цены и запись на виду</span></b><span><span lang="en">No calling to ask. Booking in two taps.</span><span lang="ru">Без звонка ради вопроса. Запись в два касания.</span></span></div>
-    <div class="rv"><b><span lang="en">Their language, their phone</span><span lang="ru">Их язык и их телефон</span></b><span><span lang="en">Built for mobile, in every language your patients read.</span><span lang="ru">Сделано для телефона, на всех языках ваших пациентов.</span></span></div>
+    <div class="rv"><b><span lang="en">A face, not a stock photo</span><span lang="ru">Лицо, а не сток</span><span lang="et">Nägu, mitte pangafoto</span><span lang="lt">Veidas, o ne stoko nuotrauka</span></b><span><span lang="en">People trust a person they can see.</span><span lang="ru">Доверяют человеку, которого видят.</span><span lang="et">Inimesed usaldavad inimest, keda nad näevad.</span><span lang="lt">Žmonės pasitiki žmogumi, kurį mato.</span></span></div>
+    <div class="rv"><b><span lang="en">Prices and booking in view</span><span lang="ru">Цены и запись на виду</span><span lang="et">Hinnad ja broneerimine nähtaval</span><span lang="lt">Kainos ir registracija matomoje vietoje</span></b><span><span lang="en">No calling to ask. Booking in two taps.</span><span lang="ru">Без звонка ради вопроса. Запись в два касания.</span><span lang="et">Ei pea küsimiseks helistama. Broneering kahe puudutusega.</span><span lang="lt">Nereikia skambinti, kad paklaustumėte. Registracija dviem paspaudimais.</span></span></div>
+    <div class="rv"><b><span lang="en">Their language, their phone</span><span lang="ru">Их язык и их телефон</span><span lang="et">Nende keel, nende telefon</span><span lang="lt">Jų kalba, jų telefonas</span></b><span><span lang="en">Built for mobile, in every language your patients read.</span><span lang="ru">Сделано для телефона, на всех языках ваших пациентов.</span><span lang="et">Loodud telefoni jaoks, kõigis keeltes, mida teie patsiendid loevad.</span><span lang="lt">Sukurta telefonui, visomis kalbomis, kuriomis skaito jūsų pacientai.</span></span></div>
   </div>
 </div></section>
 
@@ -309,39 +309,39 @@ footer a{text-decoration:none} footer a:hover{color:#fff}
     <div class="track" id="track">
       <div class="panel intro" data-bg="#1a0e11">
         <div>
-          <h2><span lang="en">Five practices. <em>Five worlds.</em></span><span lang="ru">Пять практик. <em>Пять миров.</em></span></h2>
-          <p><span lang="en">Every concept is a working website. The clinics are fictional, the design and code are ours.</span><span lang="ru">Каждый концепт это рабочий сайт. Клиники вымышленные, дизайн и код наши.</span></p>
-          <div class="go"><span lang="en">Keep scrolling</span><span lang="ru">Листайте дальше</span><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 7h32M26 1l6 6-6 6"/></svg></div>
+          <h2><span lang="en">Five practices. <em>Five worlds.</em></span><span lang="ru">Пять практик. <em>Пять миров.</em></span><span lang="et">Viis praktikat. <em>Viis maailma.</em></span><span lang="lt">Penkios praktikos. <em>Penki pasauliai.</em></span></h2>
+          <p><span lang="en">Every concept is a working website. The clinics are fictional, the design and code are ours.</span><span lang="ru">Каждый концепт это рабочий сайт. Клиники вымышленные, дизайн и код наши.</span><span lang="et">Iga kontseptsioon on töötav koduleht. Kliinikud on väljamõeldud, kujundus ja kood on meie omad.</span><span lang="lt">Kiekviena koncepcija yra veikianti svetainė. Klinikos išgalvotos, dizainas ir kodas mūsų.</span></p>
+          <div class="go"><span lang="en">Keep scrolling</span><span lang="ru">Листайте дальше</span><span lang="et">Keri edasi</span><span lang="lt">Slinkite toliau</span><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 7h32M26 1l6 6-6 6"/></svg></div>
         </div>
       </div>
       <div class="panel" data-bg="#1C1917" style="color:#F3E6CC">
-        <div class="pinfo"><div class="num">01</div><h3>Aurum Hair Clinic</h3><div class="where"><span lang="en">Hair restoration, Riga. LV RU EN</span><span lang="ru">Пересадка волос, Рига. LV RU EN</span><span class="concept">Concept</span></div>
-          <ul><li><i>a</i><span lang="en">Hand-drawn marker style, LV RU EN</span><span lang="ru">Стиль маркерного наброска, LV RU EN</span></li><li><i>b</i><span lang="en">Before and after slider by zone</span><span lang="ru">Слайдер до и после по зонам</span></li><li><i>c</i><span lang="en">Fixed price and free photo assessment</span><span lang="ru">Фиксированная цена и оценка по фото</span></li></ul>
-          <a class="btn" href="work/aurum-hair/" target="_blank" rel="noopener"><span lang="en">Open the site</span><span lang="ru">Открыть сайт</span></a></div>
+        <div class="pinfo"><div class="num">01</div><h3>Aurum Hair Clinic</h3><div class="where"><span lang="en">Hair restoration, Riga. LV RU EN</span><span lang="ru">Пересадка волос, Рига. LV RU EN</span><span lang="et">Juuksesiirdamine, Riia. LV RU EN</span><span lang="lt">Plaukų persodinimas, Ryga. LV RU EN</span><span class="concept">Concept</span></div>
+          <ul><li><i>a</i><span lang="en">Hand-drawn marker style, LV RU EN</span><span lang="ru">Стиль маркерного наброска, LV RU EN</span><span lang="et">Käsitsi joonistatud markeri stiil, LV RU EN</span><span lang="lt">Ranka pieštas žymeklio stilius, LV RU EN</span></li><li><i>b</i><span lang="en">Before and after slider by zone</span><span lang="ru">Слайдер до и после по зонам</span><span lang="et">Enne ja pärast liugur piirkondade kaupa</span><span lang="lt">Prieš ir po slankiklis pagal zonas</span></li><li><i>c</i><span lang="en">Fixed price and free photo assessment</span><span lang="ru">Фиксированная цена и оценка по фото</span><span lang="et">Fikseeritud hind ja tasuta hinnang foto järgi</span><span lang="lt">Fiksuota kaina ir nemokamas įvertinimas pagal nuotrauką</span></li></ul>
+          <a class="btn" href="work/aurum-hair/" target="_blank" rel="noopener"><span lang="en">Open the site</span><span lang="ru">Открыть сайт</span><span lang="et">Ava koduleht</span><span lang="lt">Atidaryti svetainę</span></a></div>
         <div class="stage"><div class="browser"><div class="chrome"><i></i><i></i><i></i></div><img src="img/aurum-hair-desk.webp" alt="Aurum Hair Clinic concept"></div><div class="phone"><img src="img/aurum-hair-mob.webp" alt=""></div></div>
       </div>
       <div class="panel" data-bg="#1f2b9a">
-        <div class="pinfo"><div class="num">02</div><h3>Nord Dental</h3><div class="where"><span lang="en">Dental clinic, Tallinn. ET RU EN</span><span lang="ru">Стоматология, Таллин. ET RU EN</span><span class="concept">Concept</span></div>
-          <ul><li><i>a</i><span lang="en">X-ray hero with a live tooth chart</span><span lang="ru">Рентген-снимок зубов на главном экране</span></li><li><i>b</i><span lang="en">Searchable price list</span><span lang="ru">Прайс с поиском</span></li><li><i>c</i><span lang="en">Step-by-step booking and doctor profiles</span><span lang="ru">Запись по шагам и страницы врачей</span></li></ul>
-          <a class="btn" href="work/nord-dental/" target="_blank" rel="noopener"><span lang="en">Open the site</span><span lang="ru">Открыть сайт</span></a></div>
+        <div class="pinfo"><div class="num">02</div><h3>Nord Dental</h3><div class="where"><span lang="en">Dental clinic, Tallinn. ET RU EN</span><span lang="ru">Стоматология, Таллин. ET RU EN</span><span lang="et">Hambakliinik, Tallinn. ET RU EN</span><span lang="lt">Odontologijos klinika, Talinas. ET RU EN</span><span class="concept">Concept</span></div>
+          <ul><li><i>a</i><span lang="en">X-ray hero with a live tooth chart</span><span lang="ru">Рентген-снимок зубов на главном экране</span><span lang="et">Röntgenpilt elava hambakaardiga avalehel</span><span lang="lt">Rentgeno nuotrauka su gyva dantų schema pagrindiniame ekrane</span></li><li><i>b</i><span lang="en">Searchable price list</span><span lang="ru">Прайс с поиском</span><span lang="et">Otsinguga hinnakiri</span><span lang="lt">Kainoraštis su paieška</span></li><li><i>c</i><span lang="en">Step-by-step booking and doctor profiles</span><span lang="ru">Запись по шагам и страницы врачей</span><span lang="et">Samm-sammuline broneerimine ja arstide profiilid</span><span lang="lt">Registracija žingsnis po žingsnio ir gydytojų profiliai</span></li></ul>
+          <a class="btn" href="work/nord-dental/" target="_blank" rel="noopener"><span lang="en">Open the site</span><span lang="ru">Открыть сайт</span><span lang="et">Ava koduleht</span><span lang="lt">Atidaryti svetainę</span></a></div>
         <div class="stage"><div class="browser"><div class="chrome"><i></i><i></i><i></i></div><img src="img/nord-dental-desk.webp" alt="Nord Dental concept"></div><div class="phone"><img src="img/nord-dental-mob.webp" alt=""></div></div>
       </div>
       <div class="panel" data-bg="#3b1f33">
-        <div class="pinfo"><div class="num">03</div><h3>Lūma skin studio</h3><div class="where"><span lang="en">Cosmetology, Riga. LV RU EN</span><span lang="ru">Косметология, Рига. LV RU EN</span><span class="concept">Concept</span></div>
-          <ul><li><i>a</i><span lang="en">Gallery calm: one object, a lot of air</span><span lang="ru">Галерейная эстетика: один объект и много воздуха</span></li><li><i>b</i><span lang="en">Editorial treatment index</span><span lang="ru">Каталог процедур в журнальном стиле</span></li><li><i>c</i><span lang="en">Three-step skin plan and booking form</span><span lang="ru">План ухода в три шага и форма записи</span></li></ul>
-          <a class="btn" href="work/luma-skin/" target="_blank" rel="noopener"><span lang="en">Open the site</span><span lang="ru">Открыть сайт</span></a></div>
+        <div class="pinfo"><div class="num">03</div><h3>Lūma skin studio</h3><div class="where"><span lang="en">Cosmetology, Riga. LV RU EN</span><span lang="ru">Косметология, Рига. LV RU EN</span><span lang="et">Kosmetoloogia, Riia. LV RU EN</span><span lang="lt">Kosmetologija, Ryga. LV RU EN</span><span class="concept">Concept</span></div>
+          <ul><li><i>a</i><span lang="en">Gallery calm: one object, a lot of air</span><span lang="ru">Галерейная эстетика: один объект и много воздуха</span><span lang="et">Galerii rahu: üks objekt ja palju õhku</span><span lang="lt">Galerijos ramybė: vienas objektas ir daug erdvės</span></li><li><i>b</i><span lang="en">Editorial treatment index</span><span lang="ru">Каталог процедур в журнальном стиле</span><span lang="et">Ajakirjastiilis protseduuride kataloog</span><span lang="lt">Procedūrų katalogas žurnalo stiliumi</span></li><li><i>c</i><span lang="en">Three-step skin plan and booking form</span><span lang="ru">План ухода в три шага и форма записи</span><span lang="et">Kolmeastmeline nahahoolduse plaan ja broneerimisvorm</span><span lang="lt">Trijų žingsnių odos priežiūros planas ir registracijos forma</span></li></ul>
+          <a class="btn" href="work/luma-skin/" target="_blank" rel="noopener"><span lang="en">Open the site</span><span lang="ru">Открыть сайт</span><span lang="et">Ava koduleht</span><span lang="lt">Atidaryti svetainę</span></a></div>
         <div class="stage"><div class="browser"><div class="chrome"><i></i><i></i><i></i></div><img src="img/luma-skin-desk.webp" alt="Lūma skin studio concept"></div><div class="phone"><img src="img/luma-skin-mob.webp" alt=""></div></div>
       </div>
       <div class="panel" data-bg="#2b4a3e">
-        <div class="pinfo"><div class="num">04</div><h3>Soļi</h3><div class="where"><span lang="en">Podiatry, Riga. LV RU EN</span><span lang="ru">Подология, Рига. LV RU EN</span><span class="concept">Concept</span></div>
-          <ul><li><i>a</i><span lang="en">Sticker-sheet design, foot care without shame</span><span lang="ru">Дизайн в стикерах, подология без стеснения</span></li><li><i>b</i><span lang="en">Price list as a receipt</span><span lang="ru">Прайс в виде чека</span></li><li><i>c</i><span lang="en">Booking form and WhatsApp</span><span lang="ru">Форма записи и WhatsApp</span></li></ul>
-          <a class="btn" href="work/soli-podology/" target="_blank" rel="noopener"><span lang="en">Open the site</span><span lang="ru">Открыть сайт</span></a></div>
+        <div class="pinfo"><div class="num">04</div><h3>Soļi</h3><div class="where"><span lang="en">Podiatry, Riga. LV RU EN</span><span lang="ru">Подология, Рига. LV RU EN</span><span lang="et">Podoloogia, Riia. LV RU EN</span><span lang="lt">Podologija, Ryga. LV RU EN</span><span class="concept">Concept</span></div>
+          <ul><li><i>a</i><span lang="en">Sticker-sheet design, foot care without shame</span><span lang="ru">Дизайн в стикерах, подология без стеснения</span><span lang="et">Kleebiste stiilis kujundus, jalahooldus ilma häbita</span><span lang="lt">Lipdukų stiliaus dizainas, pėdų priežiūra be gėdos</span></li><li><i>b</i><span lang="en">Price list as a receipt</span><span lang="ru">Прайс в виде чека</span><span lang="et">Hinnakiri tšekina</span><span lang="lt">Kainoraštis kaip kvitas</span></li><li><i>c</i><span lang="en">Booking form and WhatsApp</span><span lang="ru">Форма записи и WhatsApp</span><span lang="et">Broneerimisvorm ja WhatsApp</span><span lang="lt">Registracijos forma ir WhatsApp</span></li></ul>
+          <a class="btn" href="work/soli-podology/" target="_blank" rel="noopener"><span lang="en">Open the site</span><span lang="ru">Открыть сайт</span><span lang="et">Ava koduleht</span><span lang="lt">Atidaryti svetainę</span></a></div>
         <div class="stage"><div class="browser"><div class="chrome"><i></i><i></i><i></i></div><img src="img/soli-podology-desk.webp" alt="Soļi podiatry concept"></div><div class="phone"><img src="img/soli-podology-mob.webp" alt=""></div></div>
       </div>
       <div class="panel" data-bg="#5a2a14">
-        <div class="pinfo"><div class="num">05</div><h3>Kanok Thai Spa</h3><div class="where"><span lang="en">Massage and spa, Vilnius. LT RU EN</span><span lang="ru">Массаж и спа, Вильнюс. LT RU EN</span><span class="concept">Concept</span></div>
-          <ul><li><i>a</i><span lang="en">Every visit is a flight to Bangkok</span><span lang="ru">Каждый визит как полёт в Бангкок</span></li><li><i>b</i><span lang="en">Boarding-pass builder with live price</span><span lang="ru">Посадочный талон с расчётом цены</span></li><li><i>c</i><span lang="en">Gift voucher, WhatsApp and Telegram</span><span lang="ru">Подарочный сертификат, WhatsApp и Telegram</span></li></ul>
-          <a class="btn" href="work/kanok-thai/" target="_blank" rel="noopener"><span lang="en">Open the site</span><span lang="ru">Открыть сайт</span></a></div>
+        <div class="pinfo"><div class="num">05</div><h3>Kanok Thai Spa</h3><div class="where"><span lang="en">Massage and spa, Vilnius. LT RU EN</span><span lang="ru">Массаж и спа, Вильнюс. LT RU EN</span><span lang="et">Massaaž ja spaa, Vilnius. LT RU EN</span><span lang="lt">Masažas ir SPA, Vilnius. LT RU EN</span><span class="concept">Concept</span></div>
+          <ul><li><i>a</i><span lang="en">Every visit is a flight to Bangkok</span><span lang="ru">Каждый визит как полёт в Бангкок</span><span lang="et">Iga visiit on lend Bangkokki</span><span lang="lt">Kiekvienas vizitas kaip skrydis į Bankoką</span></li><li><i>b</i><span lang="en">Boarding-pass builder with live price</span><span lang="ru">Посадочный талон с расчётом цены</span><span lang="et">Pardakaardi koostaja elava hinnaga</span><span lang="lt">Įlaipinimo kortelės kūrėjas su gyva kaina</span></li><li><i>c</i><span lang="en">Gift voucher, WhatsApp and Telegram</span><span lang="ru">Подарочный сертификат, WhatsApp и Telegram</span><span lang="et">Kinkekaart, WhatsApp ja Telegram</span><span lang="lt">Dovanų kuponas, WhatsApp ir Telegram</span></li></ul>
+          <a class="btn" href="work/kanok-thai/" target="_blank" rel="noopener"><span lang="en">Open the site</span><span lang="ru">Открыть сайт</span><span lang="et">Ava koduleht</span><span lang="lt">Atidaryti svetainę</span></a></div>
         <div class="stage"><div class="browser"><div class="chrome"><i></i><i></i><i></i></div><img src="img/kanok-thai-desk.webp" alt="Kanok Thai Spa concept"></div><div class="phone"><img src="img/kanok-thai-mob.webp" alt=""></div></div>
       </div>
     </div>
@@ -352,20 +352,20 @@ footer a{text-decoration:none} footer a:hover{color:#fff}
 <!-- TRY IT -->
 <section class="try" id="try"><div class="wrap">
   <div class="try-hd rv">
-    <h2><span lang="en">See <em>your</em> website. Right now.</span><span lang="ru">Посмотрите на <em>свой</em> сайт. Прямо сейчас.</span></h2>
-    <p><span lang="en">Type the name of your practice and pick what you do. This is a rough sketch, a real concept is made by hand for you.</span><span lang="ru">Введите название практики и выберите направление. Это быстрый набросок, настоящий концепт мы делаем вручную под вас.</span></p>
+    <h2><span lang="en">See <em>your</em> website. Right now.</span><span lang="ru">Посмотрите на <em>свой</em> сайт. Прямо сейчас.</span><span lang="et">Vaata <em>oma</em> kodulehte. Kohe praegu.</span><span lang="lt">Pamatykite <em>savo</em> svetainę. Dabar pat.</span></h2>
+    <p><span lang="en">Type the name of your practice and pick what you do. This is a rough sketch, a real concept is made by hand for you.</span><span lang="ru">Введите название практики и выберите направление. Это быстрый набросок, настоящий концепт мы делаем вручную под вас.</span><span lang="et">Sisestage oma praktika nimi ja valige valdkond. See on kiire visand, päris kontseptsiooni teeme käsitsi just teile.</span><span lang="lt">Įveskite savo praktikos pavadinimą ir pasirinkite sritį. Tai greitas eskizas, tikrą koncepciją kuriame rankomis būtent jums.</span></p>
   </div>
   <div class="gen">
     <div class="ctrl rv">
-      <label><span lang="en">Practice name</span><span lang="ru">Название практики</span><input type="text" id="gName" maxlength="40" autocomplete="organization" value=""></label>
-      <div class="lbl"><span lang="en">What you do</span><span lang="ru">Направление</span>
+      <label><span lang="en">Practice name</span><span lang="ru">Название практики</span><span lang="et">Praktika nimi</span><span lang="lt">Praktikos pavadinimas</span><input type="text" id="gName" maxlength="40" autocomplete="organization" value=""></label>
+      <div class="lbl"><span lang="en">What you do</span><span lang="ru">Направление</span><span lang="et">Valdkond</span><span lang="lt">Sritis</span>
         <div class="chips" id="gNiche" role="group"></div></div>
-      <label><span lang="en">City</span><span lang="ru">Город</span><input type="text" id="gCity" maxlength="30" value="Riga"></label>
-      <div class="lbl"><span lang="en">Site language</span><span lang="ru">Язык сайта</span>
+      <label><span lang="en">City</span><span lang="ru">Город</span><span lang="et">Linn</span><span lang="lt">Miestas</span><input type="text" id="gCity" maxlength="30" value="Riga"></label>
+      <div class="lbl"><span lang="en">Site language</span><span lang="ru">Язык сайта</span><span lang="et">Kodulehe keel</span><span lang="lt">Svetainės kalba</span>
         <div class="chips" id="gLang" role="group"><button data-v="lv" aria-pressed="false">LV</button><button data-v="ru" aria-pressed="false">RU</button><button data-v="en" aria-pressed="true">EN</button><button data-v="et" aria-pressed="false">ET</button><button data-v="lt" aria-pressed="false">LT</button></div></div>
-      <div class="lbl"><span lang="en">Mood</span><span lang="ru">Настроение</span>
-        <div class="chips" id="gMood" role="group"><button data-v="light" aria-pressed="true"><span lang="en">Light</span><span lang="ru">Светлое</span></button><button data-v="dark" aria-pressed="false"><span lang="en">Evening</span><span lang="ru">Вечернее</span></button></div></div>
-      <a class="btn b-wine" id="gSend" href="https://ig.me/m/wearevelour" target="_blank" rel="noopener"><span lang="en">I want this for real</span><span lang="ru">Хочу такой по-настоящему</span></a>
+      <div class="lbl"><span lang="en">Mood</span><span lang="ru">Настроение</span><span lang="et">Meeleolu</span><span lang="lt">Nuotaika</span>
+        <div class="chips" id="gMood" role="group"><button data-v="light" aria-pressed="true"><span lang="en">Light</span><span lang="ru">Светлое</span><span lang="et">Hele</span><span lang="lt">Šviesi</span></button><button data-v="dark" aria-pressed="false"><span lang="en">Evening</span><span lang="ru">Вечернее</span><span lang="et">Õhtune</span><span lang="lt">Vakarinė</span></button></div></div>
+      <a class="btn b-wine" id="gSend" href="https://ig.me/m/wearevelour" target="_blank" rel="noopener"><span lang="en">I want this for real</span><span lang="ru">Хочу такой по-настоящему</span><span lang="et">Tahan seda päriselt</span><span lang="lt">Noriu tokios iš tikrųjų</span></a>
       <div class="copied" id="gCopied" role="status"></div>
     </div>
     <div class="view rv"><div class="chrome"><i></i><i></i><i></i><span id="gUrl">yourpractice.lv</span></div><div id="mock"></div></div>
@@ -377,30 +377,30 @@ footer a{text-decoration:none} footer a:hover{color:#fff}
   <div class="fallback"></div>
   <div class="wrap proc">
     <div class="stick">
-      <h2><span lang="en">From first message to launch.</span><span lang="ru">От первого сообщения до запуска.</span></h2>
-      <p><span lang="en">No calls and no meetings. Everything happens in writing, in English or Russian, whenever it suits you.</span><span lang="ru">Без звонков и встреч. Всё в переписке, на английском или русском, когда вам удобно.</span></p>
+      <h2><span lang="en">From first message to launch.</span><span lang="ru">От первого сообщения до запуска.</span><span lang="et">Esimesest sõnumist käivitamiseni.</span><span lang="lt">Nuo pirmos žinutės iki paleidimo.</span></h2>
+      <p><span lang="en">No calls and no meetings. Everything happens in writing, in English or Russian, whenever it suits you.</span><span lang="ru">Без звонков и встреч. Всё в переписке, на английском или русском, когда вам удобно.</span><span lang="et">Ilma kõnede ja kohtumisteta. Kõik käib kirja teel, eesti, inglise või vene keeles, just siis, kui teile sobib.</span><span lang="lt">Jokių skambučių ir susitikimų. Viskas raštu, lietuvių, anglų ar rusų kalba, kada jums patogu.</span></p>
     </div>
     <div class="steps" id="steps"><div class="fill" id="fill"></div>
-      <div class="step"><div class="n"><span lang="en">Step 1</span><span lang="ru">Шаг 1</span></div>
-        <h3><span lang="en">A short brief in chat</span><span lang="ru">Короткий бриф в переписке</span></h3>
-        <p><span lang="en">Five questions about you, your patients and your services. Then we send a fixed price.</span><span lang="ru">Пять вопросов о вас, пациентах и услугах. После этого присылаем фиксированную цену.</span></p></div>
-      <div class="step"><div class="n"><span lang="en">Step 2</span><span lang="ru">Шаг 2</span></div>
-        <h3><span lang="en">Your materials</span><span lang="ru">Ваши материалы</span></h3>
-        <p><span lang="en">The more we know, the more your site says for you. We help with anything you don't have yet.</span><span lang="ru">Чем больше мы знаем, тем больше сайт говорит за вас. Поможем со всем, чего пока нет.</span></p>
+      <div class="step"><div class="n"><span lang="en">Step 1</span><span lang="ru">Шаг 1</span><span lang="et">1. samm</span><span lang="lt">1 žingsnis</span></div>
+        <h3><span lang="en">A short brief in chat</span><span lang="ru">Короткий бриф в переписке</span><span lang="et">Lühike briif kirja teel</span><span lang="lt">Trumpas aprašas raštu</span></h3>
+        <p><span lang="en">Five questions about you, your patients and your services. Then we send a fixed price.</span><span lang="ru">Пять вопросов о вас, пациентах и услугах. После этого присылаем фиксированную цену.</span><span lang="et">Viis küsimust teie, teie patsientide ja teenuste kohta. Seejärel saadame fikseeritud hinna.</span><span lang="lt">Penki klausimai apie jus, jūsų pacientus ir paslaugas. Tada atsiunčiame fiksuotą kainą.</span></p></div>
+      <div class="step"><div class="n"><span lang="en">Step 2</span><span lang="ru">Шаг 2</span><span lang="et">2. samm</span><span lang="lt">2 žingsnis</span></div>
+        <h3><span lang="en">Your materials</span><span lang="ru">Ваши материалы</span><span lang="et">Teie materjalid</span><span lang="lt">Jūsų medžiaga</span></h3>
+        <p><span lang="en">The more we know, the more your site says for you. We help with anything you don't have yet.</span><span lang="ru">Чем больше мы знаем, тем больше сайт говорит за вас. Поможем со всем, чего пока нет.</span><span lang="et">Mida rohkem me teame, seda rohkem räägib koduleht teie eest. Aitame kõigega, mida teil veel ei ole.</span><span lang="lt">Kuo daugiau žinome, tuo daugiau svetainė pasako už jus. Padėsime su viskuo, ko dar neturite.</span></p>
         <ul>
-          <li><span lang="en">About you and your approach</span><span lang="ru">О вас и вашем подходе</span></li>
-          <li><span lang="en">Services and prices</span><span lang="ru">Услуги и цены</span></li>
-          <li><span lang="en">Photos of you and your space</span><span lang="ru">Фото вас и кабинета</span></li>
-          <li><span lang="en">Reviews from patients</span><span lang="ru">Отзывы пациентов</span></li>
-          <li><span lang="en">Address, hours, booking</span><span lang="ru">Адрес, часы, запись</span></li>
-          <li><span lang="en">Languages you need</span><span lang="ru">Нужные языки</span></li>
+          <li><span lang="en">About you and your approach</span><span lang="ru">О вас и вашем подходе</span><span lang="et">Teist ja teie lähenemisest</span><span lang="lt">Apie jus ir jūsų požiūrį</span></li>
+          <li><span lang="en">Services and prices</span><span lang="ru">Услуги и цены</span><span lang="et">Teenused ja hinnad</span><span lang="lt">Paslaugos ir kainos</span></li>
+          <li><span lang="en">Photos of you and your space</span><span lang="ru">Фото вас и кабинета</span><span lang="et">Fotod teist ja teie ruumidest</span><span lang="lt">Jūsų ir jūsų kabineto nuotraukos</span></li>
+          <li><span lang="en">Reviews from patients</span><span lang="ru">Отзывы пациентов</span><span lang="et">Patsientide arvustused</span><span lang="lt">Pacientų atsiliepimai</span></li>
+          <li><span lang="en">Address, hours, booking</span><span lang="ru">Адрес, часы, запись</span><span lang="et">Aadress, lahtiolekuajad, broneerimine</span><span lang="lt">Adresas, darbo laikas, registracija</span></li>
+          <li><span lang="en">Languages you need</span><span lang="ru">Нужные языки</span><span lang="et">Vajalikud keeled</span><span lang="lt">Reikalingos kalbos</span></li>
         </ul></div>
-      <div class="step"><div class="n"><span lang="en">Step 3</span><span lang="ru">Шаг 3</span></div>
-        <h3><span lang="en">Design concept</span><span lang="ru">Дизайн-концепт</span></h3>
-        <p><span lang="en">You see your main screen within about five days and tell us what to change. Then we build the rest and write the texts.</span><span lang="ru">Примерно через пять дней вы видите главный экран и говорите, что поменять. Потом делаем остальное и пишем тексты.</span></p></div>
-      <div class="step"><div class="n"><span lang="en">Step 4</span><span lang="ru">Шаг 4</span></div>
-        <h3><span lang="en">Launch and support</span><span lang="ru">Запуск и поддержка</span></h3>
-        <p><span lang="en">The site goes live on your own domain, we set up your Google profile and stay with you for updates.</span><span lang="ru">Сайт запускается на вашем домене, мы настраиваем профиль в Google и остаёмся на поддержке.</span></p></div>
+      <div class="step"><div class="n"><span lang="en">Step 3</span><span lang="ru">Шаг 3</span><span lang="et">3. samm</span><span lang="lt">3 žingsnis</span></div>
+        <h3><span lang="en">Design concept</span><span lang="ru">Дизайн-концепт</span><span lang="et">Kujunduskontseptsioon</span><span lang="lt">Dizaino koncepcija</span></h3>
+        <p><span lang="en">You see your main screen within about five days and tell us what to change. Then we build the rest and write the texts.</span><span lang="ru">Примерно через пять дней вы видите главный экран и говорите, что поменять. Потом делаем остальное и пишем тексты.</span><span lang="et">Umbes viie päeva pärast näete oma avalehte ja ütlete, mida muuta. Seejärel teeme ülejäänu ja kirjutame tekstid.</span><span lang="lt">Maždaug po penkių dienų pamatote savo pagrindinį ekraną ir pasakote, ką pakeisti. Tada sukuriame likusią dalį ir parašome tekstus.</span></p></div>
+      <div class="step"><div class="n"><span lang="en">Step 4</span><span lang="ru">Шаг 4</span><span lang="et">4. samm</span><span lang="lt">4 žingsnis</span></div>
+        <h3><span lang="en">Launch and support</span><span lang="ru">Запуск и поддержка</span><span lang="et">Käivitamine ja tugi</span><span lang="lt">Paleidimas ir priežiūra</span></h3>
+        <p><span lang="en">The site goes live on your own domain, we set up your Google profile and stay with you for updates.</span><span lang="ru">Сайт запускается на вашем домене, мы настраиваем профиль в Google и остаёмся на поддержке.</span><span lang="et">Koduleht läheb käima teie enda domeenil, seadistame teie Google'i profiili ja jääme teile toeks.</span><span lang="lt">Svetainė paleidžiama jūsų domene, sutvarkome jūsų Google profilį ir liekame jums padėti.</span></p></div>
     </div>
   </div>
 </section>
@@ -408,33 +408,33 @@ footer a{text-decoration:none} footer a:hover{color:#fff}
 <!-- PACKAGES -->
 <section class="pk-sec" id="packages"><div class="wrap">
   <div class="sec-hd rv">
-    <h2><span lang="en">Three formats for different practices.</span><span lang="ru">Три формата для разных практик.</span></h2>
-    <p><span lang="en">Every project starts with a design concept. Its cost is credited to the final price.</span><span lang="ru">Каждый проект начинается с дизайн-концепта. Его стоимость входит в итоговую цену.</span></p>
+    <h2><span lang="en">Three formats for different practices.</span><span lang="ru">Три формата для разных практик.</span><span lang="et">Kolm formaati erinevatele praktikatele.</span><span lang="lt">Trys formatai skirtingoms praktikoms.</span></h2>
+    <p><span lang="en">Every project starts with a design concept. Its cost is credited to the final price.</span><span lang="ru">Каждый проект начинается с дизайн-концепта. Его стоимость входит в итоговую цену.</span><span lang="et">Iga projekt algab kujunduskontseptsiooniga. Selle hind arvestatakse lõpphinna sisse.</span><span lang="lt">Kiekvienas projektas prasideda dizaino koncepcija. Jos kaina įskaičiuojama į galutinę kainą.</span></p>
   </div>
   <div class="pk">
-    <div class="card rv"><h3>Essential</h3><p class="for"><span lang="en">For a private specialist</span><span lang="ru">Для частного специалиста</span></p>
-      <ul><li><span lang="en">One-page site</span><span lang="ru">Одностраничный сайт</span></li><li><span lang="en">Services, prices, contacts</span><span lang="ru">Услуги, цены, контакты</span></li><li><span lang="en">Booking or message button</span><span lang="ru">Кнопка записи или сообщения</span></li><li><span lang="en">Two languages</span><span lang="ru">Два языка</span></li></ul>
-      <a class="btn b-line" href="https://ig.me/m/wearevelour" target="_blank" rel="noopener"><span lang="en">Ask about Essential</span><span lang="ru">Узнать про Essential</span></a></div>
-    <div class="card feat rv"><h3>Signature</h3><p class="for"><span lang="en">For a studio or cabinet</span><span lang="ru">Для студии или кабинета</span></p>
-      <ul><li><span lang="en">Multi-page site</span><span lang="ru">Многостраничный сайт</span></li><li><span lang="en">Online booking</span><span lang="ru">Онлайн-запись</span></li><li><span lang="en">Google Business profile setup</span><span lang="ru">Настройка профиля в Google</span></li><li><span lang="en">Up to three languages</span><span lang="ru">До трёх языков</span></li></ul>
-      <a class="btn b-ivory" href="https://ig.me/m/wearevelour" target="_blank" rel="noopener"><span lang="en">Ask about Signature</span><span lang="ru">Узнать про Signature</span></a></div>
-    <div class="card rv"><h3>Clinic</h3><p class="for"><span lang="en">For a team of doctors</span><span lang="ru">Для команды врачей</span></p>
-      <ul><li><span lang="en">Doctor profiles</span><span lang="ru">Страницы врачей</span></li><li><span lang="en">Full service catalogue</span><span lang="ru">Полный каталог услуг</span></li><li><span lang="en">Booking by doctor and service</span><span lang="ru">Запись по врачу и услуге</span></li><li><span lang="en">All languages you need</span><span lang="ru">Все нужные языки</span></li></ul>
-      <a class="btn b-line" href="https://ig.me/m/wearevelour" target="_blank" rel="noopener"><span lang="en">Ask about Clinic</span><span lang="ru">Узнать про Clinic</span></a></div>
+    <div class="card rv"><h3>Essential</h3><p class="for"><span lang="en">For a private specialist</span><span lang="ru">Для частного специалиста</span><span lang="et">Erapraktikale</span><span lang="lt">Privačiam specialistui</span></p>
+      <ul><li><span lang="en">One-page site</span><span lang="ru">Одностраничный сайт</span><span lang="et">Üheleheline koduleht</span><span lang="lt">Vieno puslapio svetainė</span></li><li><span lang="en">Services, prices, contacts</span><span lang="ru">Услуги, цены, контакты</span><span lang="et">Teenused, hinnad, kontaktid</span><span lang="lt">Paslaugos, kainos, kontaktai</span></li><li><span lang="en">Booking or message button</span><span lang="ru">Кнопка записи или сообщения</span><span lang="et">Broneerimis- või sõnuminupp</span><span lang="lt">Registracijos arba žinutės mygtukas</span></li><li><span lang="en">Two languages</span><span lang="ru">Два языка</span><span lang="et">Kaks keelt</span><span lang="lt">Dvi kalbos</span></li></ul>
+      <a class="btn b-line" href="https://ig.me/m/wearevelour" target="_blank" rel="noopener"><span lang="en">Ask about Essential</span><span lang="ru">Узнать про Essential</span><span lang="et">Küsi Essentiali kohta</span><span lang="lt">Klausti apie Essential</span></a></div>
+    <div class="card feat rv"><h3>Signature</h3><p class="for"><span lang="en">For a studio or cabinet</span><span lang="ru">Для студии или кабинета</span><span lang="et">Stuudiole või kabinetile</span><span lang="lt">Studijai ar kabinetui</span></p>
+      <ul><li><span lang="en">Multi-page site</span><span lang="ru">Многостраничный сайт</span><span lang="et">Mitmeleheline koduleht</span><span lang="lt">Kelių puslapių svetainė</span></li><li><span lang="en">Online booking</span><span lang="ru">Онлайн-запись</span><span lang="et">Online-broneerimine</span><span lang="lt">Registracija internetu</span></li><li><span lang="en">Google Business profile setup</span><span lang="ru">Настройка профиля в Google</span><span lang="et">Google'i ettevõtteprofiili seadistamine</span><span lang="lt">Google verslo profilio sutvarkymas</span></li><li><span lang="en">Up to three languages</span><span lang="ru">До трёх языков</span><span lang="et">Kuni kolm keelt</span><span lang="lt">Iki trijų kalbų</span></li></ul>
+      <a class="btn b-ivory" href="https://ig.me/m/wearevelour" target="_blank" rel="noopener"><span lang="en">Ask about Signature</span><span lang="ru">Узнать про Signature</span><span lang="et">Küsi Signature'i kohta</span><span lang="lt">Klausti apie Signature</span></a></div>
+    <div class="card rv"><h3>Clinic</h3><p class="for"><span lang="en">For a team of doctors</span><span lang="ru">Для команды врачей</span><span lang="et">Arstide meeskonnale</span><span lang="lt">Gydytojų komandai</span></p>
+      <ul><li><span lang="en">Doctor profiles</span><span lang="ru">Страницы врачей</span><span lang="et">Arstide profiilid</span><span lang="lt">Gydytojų profiliai</span></li><li><span lang="en">Full service catalogue</span><span lang="ru">Полный каталог услуг</span><span lang="et">Täielik teenuste kataloog</span><span lang="lt">Pilnas paslaugų katalogas</span></li><li><span lang="en">Booking by doctor and service</span><span lang="ru">Запись по врачу и услуге</span><span lang="et">Broneerimine arsti ja teenuse järgi</span><span lang="lt">Registracija pagal gydytoją ir paslaugą</span></li><li><span lang="en">All languages you need</span><span lang="ru">Все нужные языки</span><span lang="et">Kõik vajalikud keeled</span><span lang="lt">Visos reikalingos kalbos</span></li></ul>
+      <a class="btn b-line" href="https://ig.me/m/wearevelour" target="_blank" rel="noopener"><span lang="en">Ask about Clinic</span><span lang="ru">Узнать про Clinic</span><span lang="et">Küsi Clinicu kohta</span><span lang="lt">Klausti apie Clinic</span></a></div>
   </div>
-  <div class="pnote rv"><p><span lang="en">The price is fixed after a short brief and agreed in writing before we start. No hidden extras later.</span><span lang="ru">Цену фиксируем после короткого брифа и согласуем письменно до начала работы. Никаких скрытых доплат потом.</span></p>
-    <a class="btn b-wine" href="https://ig.me/m/wearevelour" target="_blank" rel="noopener"><span lang="en">Get your price</span><span lang="ru">Узнать стоимость</span></a></div>
+  <div class="pnote rv"><p><span lang="en">The price is fixed after a short brief and agreed in writing before we start. No hidden extras later.</span><span lang="ru">Цену фиксируем после короткого брифа и согласуем письменно до начала работы. Никаких скрытых доплат потом.</span><span lang="et">Hind fikseeritakse pärast lühikest briifi ja lepitakse kirjalikult kokku enne töö algust. Hiljem ei tule varjatud lisakulusid.</span><span lang="lt">Kaina nustatoma po trumpo aprašo ir raštu suderinama prieš pradedant darbą. Jokių paslėptų priemokų vėliau.</span></p>
+    <a class="btn b-wine" href="https://ig.me/m/wearevelour" target="_blank" rel="noopener"><span lang="en">Get your price</span><span lang="ru">Узнать стоимость</span><span lang="et">Küsi hinda</span><span lang="lt">Sužinoti kainą</span></a></div>
 </div></section>
 
 <!-- FAQ -->
 <section class="faq-sec" id="faq"><div class="wrap faq">
-  <div class="rv"><h2><span lang="en">Questions</span><span lang="ru">Вопросы</span></h2><p><span lang="en">Anything else, just write to us.</span><span lang="ru">Остальное просто спросите в переписке.</span></p></div>
+  <div class="rv"><h2><span lang="en">Questions</span><span lang="ru">Вопросы</span><span lang="et">Küsimused</span><span lang="lt">Klausimai</span></h2><p><span lang="en">Anything else, just write to us.</span><span lang="ru">Остальное просто спросите в переписке.</span><span lang="et">Kõige muu kohta kirjutage meile.</span><span lang="lt">Dėl visko kito tiesiog parašykite mums.</span></p></div>
   <div class="rv">
-    <details><summary><span lang="en">How long does it take?</span><span lang="ru">Сколько времени занимает работа?</span></summary><p><span lang="en">Usually two to four weeks from brief to launch, depending on the package and how quickly materials arrive.</span><span lang="ru">Обычно от двух до четырёх недель от брифа до запуска, в зависимости от пакета и того, как быстро приходят материалы.</span></p></details>
-    <details><summary><span lang="en">Why no calls?</span><span lang="ru">Почему без звонков?</span></summary><p><span lang="en">Written messages keep every decision on record and let you answer between patients. We work in English and Russian and prepare texts in Latvian, Estonian and Lithuanian.</span><span lang="ru">В переписке все решения остаются зафиксированными, и вы можете отвечать между приёмами. Мы общаемся на английском и русском, а тексты готовим также на латышском, эстонском и литовском.</span></p></details>
-    <details><summary><span lang="en">Who owns the domain and the site?</span><span lang="ru">Кому принадлежат домен и сайт?</span></summary><p><span lang="en">You do. The domain and all accounts are registered in your name, and we get administrator access to build and support the site.</span><span lang="ru">Вам. Домен и все аккаунты оформляются на вас, а мы получаем доступ администратора для работы и поддержки.</span></p></details>
-    <details><summary><span lang="en">Are there running costs after launch?</span><span lang="ru">Есть ли расходы после запуска?</span></summary><p><span lang="en">Usually only the domain, around 10 to 15 euros a year, paid directly to the registrar. Hosting for sites like these is free. Business email and paid booking tools are optional.</span><span lang="ru">Обычно только домен, примерно 10-15 евро в год, оплачивается напрямую регистратору. Хостинг для таких сайтов бесплатный. Корпоративная почта и платные сервисы записи по желанию.</span></p></details>
-    <details><summary><span lang="en">Can you update my existing site instead?</span><span lang="ru">Можно обновить мой текущий сайт?</span></summary><p><span lang="en">Yes. Send us the link and we will tell you whether a redesign or a new build makes more sense.</span><span lang="ru">Да. Пришлите ссылку, и мы скажем, что разумнее: обновить текущий сайт или сделать новый.</span></p></details>
+    <details><summary><span lang="en">How long does it take?</span><span lang="ru">Сколько времени занимает работа?</span><span lang="et">Kui kaua see aega võtab?</span><span lang="lt">Kiek laiko tai užtrunka?</span></summary><p><span lang="en">Usually two to four weeks from brief to launch, depending on the package and how quickly materials arrive.</span><span lang="ru">Обычно от двух до четырёх недель от брифа до запуска, в зависимости от пакета и того, как быстро приходят материалы.</span><span lang="et">Tavaliselt kaks kuni neli nädalat briifist käivitamiseni, olenevalt paketist ja sellest, kui kiiresti materjalid saabuvad.</span><span lang="lt">Paprastai nuo dviejų iki keturių savaičių nuo aprašo iki paleidimo, priklausomai nuo paketo ir nuo to, kaip greitai gauname medžiagą.</span></p></details>
+    <details><summary><span lang="en">Why no calls?</span><span lang="ru">Почему без звонков?</span><span lang="et">Miks ilma kõnedeta?</span><span lang="lt">Kodėl be skambučių?</span></summary><p><span lang="en">Written messages keep every decision on record and let you answer between patients. We work in English and Russian and prepare texts in Latvian, Estonian and Lithuanian.</span><span lang="ru">В переписке все решения остаются зафиксированными, и вы можете отвечать между приёмами. Мы общаемся на английском и русском, а тексты готовим также на латышском, эстонском и литовском.</span><span lang="et">Kirjalikult jääb iga otsus kirja ja saate vastata patsientide vahel. Suhtleme eesti, inglise ja vene keeles ning valmistame tekstid ka läti ja leedu keeles.</span><span lang="lt">Raštu kiekvienas sprendimas lieka užfiksuotas, o jūs galite atsakyti tarp pacientų. Bendraujame lietuvių, anglų ir rusų kalbomis, o tekstus ruošiame ir latvių bei estų kalbomis.</span></p></details>
+    <details><summary><span lang="en">Who owns the domain and the site?</span><span lang="ru">Кому принадлежат домен и сайт?</span><span lang="et">Kellele kuuluvad domeen ja koduleht?</span><span lang="lt">Kam priklauso domenas ir svetainė?</span></summary><p><span lang="en">You do. The domain and all accounts are registered in your name, and we get administrator access to build and support the site.</span><span lang="ru">Вам. Домен и все аккаунты оформляются на вас, а мы получаем доступ администратора для работы и поддержки.</span><span lang="et">Teile. Domeen ja kõik kontod registreeritakse teie nimele ning meie saame administraatori ligipääsu lehe tegemiseks ja hooldamiseks.</span><span lang="lt">Jums. Domenas ir visos paskyros registruojamos jūsų vardu, o mes gauname administratoriaus prieigą svetainei kurti ir prižiūrėti.</span></p></details>
+    <details><summary><span lang="en">Are there running costs after launch?</span><span lang="ru">Есть ли расходы после запуска?</span><span lang="et">Kas pärast käivitamist on jooksvaid kulusid?</span><span lang="lt">Ar po paleidimo yra nuolatinių išlaidų?</span></summary><p><span lang="en">Usually only the domain, around 10 to 15 euros a year, paid directly to the registrar. Hosting for sites like these is free. Business email and paid booking tools are optional.</span><span lang="ru">Обычно только домен, примерно 10-15 евро в год, оплачивается напрямую регистратору. Хостинг для таких сайтов бесплатный. Корпоративная почта и платные сервисы записи по желанию.</span><span lang="et">Tavaliselt ainult domeen, umbes 10-15 eurot aastas, mis makstakse otse registripidajale. Selliste kodulehtede majutus on tasuta. Ettevõtte e-post ja tasulised broneerimistööriistad on valikulised.</span><span lang="lt">Paprastai tik domenas, apie 10-15 eurų per metus, mokama tiesiai registratoriui. Tokių svetainių talpinimas nemokamas. Įmonės el. paštas ir mokami registracijos įrankiai pasirinktinai.</span></p></details>
+    <details><summary><span lang="en">Can you update my existing site instead?</span><span lang="ru">Можно обновить мой текущий сайт?</span><span lang="et">Kas saate minu praegust kodulehte hoopis uuendada?</span><span lang="lt">Ar galite atnaujinti mano esamą svetainę?</span></summary><p><span lang="en">Yes. Send us the link and we will tell you whether a redesign or a new build makes more sense.</span><span lang="ru">Да. Пришлите ссылку, и мы скажем, что разумнее: обновить текущий сайт или сделать новый.</span><span lang="et">Jah. Saatke meile link ja ütleme, kas on mõistlikum uuendada praegust lehte või teha uus.</span><span lang="lt">Taip. Atsiųskite nuorodą ir pasakysime, kas protingiau: atnaujinti esamą svetainę ar kurti naują.</span></p></details>
   </div>
 </div></section>
 
@@ -444,11 +444,11 @@ footer a{text-decoration:none} footer a:hover{color:#fff}
   <canvas data-velvet aria-hidden="true"></canvas>
   <div class="wrap">
     <img src="img/mono-ivory.svg" alt="">
-    <h2><span lang="en">Let's make yours <em>unforgettable.</em></span><span lang="ru">Сделаем ваш сайт <em>незабываемым.</em></span></h2>
-    <p><span lang="en">A few words about what you do and where is enough. We reply within one working day.</span><span lang="ru">Достаточно пары слов о том, чем вы занимаетесь и где. Мы отвечаем в течение рабочего дня.</span></p>
+    <h2><span lang="en">Let's make yours <em>unforgettable.</em></span><span lang="ru">Сделаем ваш сайт <em>незабываемым.</em></span><span lang="et">Teeme teie kodulehe <em>unustamatuks.</em></span><span lang="lt">Padarykime jūsų svetainę <em>nepamirštamą.</em></span></h2>
+    <p><span lang="en">A few words about what you do and where is enough. We reply within one working day.</span><span lang="ru">Достаточно пары слов о том, чем вы занимаетесь и где. Мы отвечаем в течение рабочего дня.</span><span lang="et">Piisab paarist sõnast selle kohta, millega tegelete ja kus. Vastame ühe tööpäeva jooksul.</span><span lang="lt">Užtenka kelių žodžių apie tai, ką veikiate ir kur. Atsakome per vieną darbo dieną.</span></p>
     <div class="cta">
-      <a class="btn b-ivory" href="https://ig.me/m/wearevelour" target="_blank" rel="noopener"><span lang="en">Message on Instagram</span><span lang="ru">Написать в Instagram</span></a>
-      <a class="btn b-ghost" href="mailto:wearestudiovelour@gmail.com">wearestudiovelour@gmail.com</a>
+      <a class="btn b-ivory" href="https://ig.me/m/wearevelour" target="_blank" rel="noopener"><span lang="en">Message on Instagram</span><span lang="ru">Написать в Instagram</span><span lang="et">Kirjuta Instagramis</span><span lang="lt">Rašyti Instagram</span></a>
+      <a class="btn b-ghost" href="mailto:hello@velour.studio">hello@velour.studio</a>
     </div>
   </div>
 </section>
@@ -462,11 +462,11 @@ var root=document.documentElement,reduce=window.matchMedia('(prefers-reduced-mot
 var lang='en';
 
 /* ---------------- language ---------------- */
-var rotWords={en:['dentists','cosmetologists','podiatrists','massage therapists','hair clinics','private doctors'],ru:['стоматологов','косметологов','подологов','массажистов','клиник пересадки волос','частных врачей']};
+var rotWords={en:['dentists','cosmetologists','podiatrists','massage therapists','hair clinics','private doctors'],ru:['стоматологов','косметологов','подологов','массажистов','клиник пересадки волос','частных врачей'],et:["Hambaarstidele", "Kosmeetikutele", "Podoloogidele", "Massööridele", "Juuksekliinikutele", "Eraarstidele"],lt:["Odontologams", "Kosmetologams", "Podologams", "Masažuotojams", "Plaukų klinikoms", "Privatiems gydytojams"]};
 var wi=0,rot=document.getElementById('rot');
 function splitWords(el,cls){var html='';el.childNodes.forEach(function(n){if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(function(t){html+=/\s+/.test(t)||!t?t:'<span class="'+cls+'">'+t+'</span>'})}else{var inner=n.textContent.split(/(\s+)/).map(function(t){return /\s+/.test(t)||!t?t:'<span class="'+cls+'">'+t+'</span>'}).join('');html+='<'+n.tagName.toLowerCase()+'>'+inner+'</'+n.tagName.toLowerCase()+'>'}});el.innerHTML=html}
-['h1en','h1ru'].forEach(function(id){splitWords(document.getElementById(id),'w')});
-['st-en','st-ru'].forEach(function(id){splitWords(document.getElementById(id),'sw')});
+['h1en','h1ru','h1et','h1lt'].forEach(function(id){splitWords(document.getElementById(id),'w')});
+['st-en','st-ru','st-et','st-lt'].forEach(function(id){splitWords(document.getElementById(id),'sw')});
 document.querySelectorAll('.hero h1 .w').forEach(function(w,i){w.style.transitionDelay=(i%6)*0.08+'s'});
 function setLang(l){lang=l;root.setAttribute('data-lang',l);root.lang=l;
   document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.l===l))});
@@ -513,42 +513,42 @@ if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(fu
 
 /* ---------------- generator ---------------- */
 var NICHES={
- dental:{label:{en:'Dentistry',ru:'Стоматология'},font:'"Manrope",sans-serif',hfont:'"Fraunces",serif',light:['#F5F7FB','#0F1B4D','#2C3FCF','#E4E9FB'],dark:['#0E1430','#EEF1FF','#7D8CFF','#1A2350'],
+ dental:{label:{en:'Dentistry',ru:'Стоматология',et:'Hambaravi',lt:'Odontologija'},font:'"Manrope",sans-serif',hfont:'"Fraunces",serif',light:['#F5F7FB','#0F1B4D','#2C3FCF','#E4E9FB'],dark:['#0E1430','#EEF1FF','#7D8CFF','#1A2350'],
   icon:'<path d="M30 18c-10 0-16 8-16 20 0 12 5 18 8 28 3 10 4 22 10 22 7 0 6-20 18-20s11 20 18 20c6 0 7-12 10-22 3-10 8-16 8-28 0-12-6-20-16-20-8 0-12 4-20 4s-12-4-20-4z"/>',
   t:{en:['Healthy smiles, calm visits.','Implants, hygiene and aesthetic dentistry. Prices are listed, booking takes a minute.',['Implants','Hygiene','Whitening'],'Book a visit','Prices'],
      ru:['Здоровая улыбка без стресса.','Имплантация, гигиена и эстетическая стоматология. Цены на сайте, запись за минуту.',['Импланты','Гигиена','Отбеливание'],'Записаться','Цены'],
      lv:['Veselīgs smaids bez stresa.','Implanti, higiēna un estētiskā zobārstniecība. Cenas redzamas, pieraksts minūtē.',['Implanti','Higiēna','Balināšana'],'Pierakstīties','Cenas'],
      et:['Terve naeratus, rahulik visiit.','Implantaadid, suuhügieen ja esteetiline hambaravi. Hinnad näha, broneering minutiga.',['Implantaadid','Hügieen','Valgendamine'],'Broneeri aeg','Hinnad'],
      lt:['Sveika šypsena be streso.','Implantai, higiena ir estetinė odontologija. Kainos matomos, registracija per minutę.',['Implantai','Higiena','Balinimas'],'Registruotis','Kainos']}},
- cosmo:{label:{en:'Cosmetology',ru:'Косметология'},font:'"Inter",sans-serif',hfont:'"Cormorant",serif',light:['#FBF3EF','#3B1F33','#B0567A','#F2DCD6'],dark:['#2A1424','#F8E9EF','#F2A585','#3B1F33'],
+ cosmo:{label:{en:'Cosmetology',ru:'Косметология',et:'Kosmetoloogia',lt:'Kosmetologija'},font:'"Inter",sans-serif',hfont:'"Cormorant",serif',light:['#FBF3EF','#3B1F33','#B0567A','#F2DCD6'],dark:['#2A1424','#F8E9EF','#F2A585','#3B1F33'],
   icon:'<path d="M50 12C40 30 26 44 26 62a24 24 0 0 0 48 0c0-18-14-32-24-50z"/><path d="M38 66a12 12 0 0 0 10 12"/>',
   t:{en:['Skin that feels like yours again.','Facial treatments chosen for your skin, not for a trend. A personal plan after the first visit.',['Peels','Hydration','Laser'],'Book a consultation','Treatments'],
      ru:['Кожа, в которой снова комфортно.','Процедуры под вашу кожу, а не под тренд. Персональный план после первого визита.',['Пилинги','Увлажнение','Лазер'],'Записаться','Процедуры'],
      lv:['Āda, kurā atkal ir ērti.','Procedūras jūsu ādai, nevis modei. Personīgs plāns pēc pirmās vizītes.',['Pīlingi','Mitrināšana','Lāzers'],'Pierakstīties','Procedūras'],
      et:['Nahk, milles on taas hea olla.','Protseduurid teie nahale, mitte trendile. Isiklik plaan pärast esimest visiiti.',['Koorimine','Niisutus','Laser'],'Broneeri','Protseduurid'],
      lt:['Oda, kurioje vėl gera.','Procedūros jūsų odai, ne madai. Asmeninis planas po pirmo vizito.',['Pilingai','Drėkinimas','Lazeris'],'Registruotis','Procedūros']}},
- podo:{label:{en:'Podiatry',ru:'Подология'},font:'"Manrope",sans-serif',hfont:'"Fraunces",serif',light:['#F3F6F2','#1F3A32','#5E7F6E','#DFE9E2'],dark:['#14241F','#E9F2EC','#E3B34C','#1F3A32'],
+ podo:{label:{en:'Podiatry',ru:'Подология',et:'Podoloogia',lt:'Podologija'},font:'"Manrope",sans-serif',hfont:'"Fraunces",serif',light:['#F3F6F2','#1F3A32','#5E7F6E','#DFE9E2'],dark:['#14241F','#E9F2EC','#E3B34C','#1F3A32'],
   icon:'<path d="M40 88c-12 0-16-10-14-22 2-12 6-20 6-32 0-8 4-14 12-14s14 8 14 18c0 12-4 20-2 30 2 8 4 20-16 20z"/><circle cx="44" cy="11" r="3.5"/><circle cx="55" cy="10" r="3"/><circle cx="64" cy="13" r="2.6"/><circle cx="72" cy="18" r="2.3"/>',
   t:{en:['Lighter steps, every day.','Ingrown nails, calluses and foot care without pain. Prices up front, booking in one tap.',['Ingrown nails','Foot care','Insoles'],'Book a visit','Prices'],
      ru:['Лёгкие шаги каждый день.','Вросшие ногти, мозоли и уход за стопами без боли. Цены на виду, запись в одно касание.',['Вросший ноготь','Уход за стопами','Стельки'],'Записаться','Цены'],
      lv:['Vieglāki soļi katru dienu.','Ieauguši nagi, varžacis un pēdu aprūpe bez sāpēm. Cenas redzamas, pieraksts vienā pieskārienā.',['Ieaugušie nagi','Pēdu aprūpe','Zolītes'],'Pierakstīties','Cenas'],
      et:['Kergemad sammud iga päev.','Sissekasvanud küüned, konnasilmad ja jalahooldus ilma valuta. Hinnad näha, broneering ühe puudutusega.',['Sissekasvanud küüs','Jalahooldus','Sisetallad'],'Broneeri','Hinnad'],
      lt:['Lengvesni žingsniai kasdien.','Įaugę nagai, nuospaudos ir pėdų priežiūra be skausmo. Kainos matomos, registracija vienu paspaudimu.',['Įaugę nagai','Pėdų priežiūra','Įklotai'],'Registruotis','Kainos']}},
- massage:{label:{en:'Massage',ru:'Массаж'},font:'"Inter",sans-serif',hfont:'"Playfair Display",serif',light:['#F7F0E8','#3A1D10','#B8692F','#EFDCC8'],dark:['#241109','#F7E9DA','#E9A15C','#3A1D10'],
+ massage:{label:{en:'Massage',ru:'Массаж',et:'Massaaž',lt:'Masažas'},font:'"Inter",sans-serif',hfont:'"Playfair Display",serif',light:['#F7F0E8','#3A1D10','#B8692F','#EFDCC8'],dark:['#241109','#F7E9DA','#E9A15C','#3A1D10'],
   icon:'<path d="M50 80c-16 0-28-10-34-22 12 2 24 8 34 22zm0 0c16 0 28-10 34-22-12 2-24 8-34 22zm0 0c-8-10-10-24-0-44 10 20 8 34 0 44z"/>',
   t:{en:['An hour that belongs to you.','Classic, deep tissue and relaxing massage. Choose a ritual, see the price, book through WhatsApp.',['Relax','Deep tissue','Gift cards'],'Book a ritual','Rituals'],
      ru:['Час, который принадлежит вам.','Классический, глубокий и расслабляющий массаж. Выберите ритуал, увидьте цену, запишитесь в WhatsApp.',['Релакс','Глубокий','Сертификаты'],'Записаться','Ритуалы'],
      lv:['Stunda, kas pieder jums.','Klasiskā, dziļo audu un relaksējošā masāža. Izvēlieties rituālu un pierakstieties WhatsApp.',['Relakss','Dziļo audu','Dāvanu kartes'],'Pierakstīties','Rituāli'],
      et:['Tund, mis kuulub teile.','Klassikaline, sügavkoe ja lõõgastav massaaž. Valige rituaal ja broneerige WhatsAppis.',['Lõõgastus','Sügavkude','Kinkekaardid'],'Broneeri','Rituaalid'],
      lt:['Valanda, kuri priklauso jums.','Klasikinis, giliųjų audinių ir atpalaiduojantis masažas. Pasirinkite ritualą ir registruokitės per WhatsApp.',['Atpalaidavimas','Gilusis','Dovanų kuponai'],'Registruotis','Ritualai']}},
- hair:{label:{en:'Hair restoration',ru:'Пересадка волос'},font:'"Inter",sans-serif',hfont:'"Cormorant",serif',light:['#FAFAF9','#1C1917','#A16207','#EDE7DC'],dark:['#1C1917','#FAF6EE','#D4A24C','#2a2420'],
+ hair:{label:{en:'Hair restoration',ru:'Пересадка волос',et:'Juuksesiirdamine',lt:'Plaukų persodinimas'},font:'"Inter",sans-serif',hfont:'"Cormorant",serif',light:['#FAFAF9','#1C1917','#A16207','#EDE7DC'],dark:['#1C1917','#FAF6EE','#D4A24C','#2a2420'],
   icon:'<path d="M20 80C26 50 34 34 46 18M34 82c4-24 10-38 20-56M48 84c2-18 8-32 18-48M62 84c0-14 6-26 16-38"/>',
   t:{en:['A natural hairline, not a conveyor.','FUE hair transplantation, one patient a day. Free online photo consultation.',['Hairline','Crown','Beard'],'Photo consultation','Results'],
      ru:['Естественная линия волос, а не конвейер.','Пересадка волос FUE, один пациент в день. Бесплатная онлайн фото-консультация.',['Линия лба','Макушка','Борода'],'Фото-консультация','Результаты'],
      lv:['Dabīga matu līnija, nevis konveijers.','FUE matu transplantācija, viens pacients dienā. Bezmaksas foto konsultācija tiešsaistē.',['Matu līnija','Pakausis','Bārda'],'Foto konsultācija','Rezultāti'],
      et:['Loomulik juuksepiir, mitte konveier.','FUE juuksesiirdamine, üks patsient päevas. Tasuta veebipõhine fotokonsultatsioon.',['Juuksepiir','Pealagi','Habe'],'Fotokonsultatsioon','Tulemused'],
      lt:['Natūrali plaukų linija, ne konvejeris.','FUE plaukų persodinimas, vienas pacientas per dieną. Nemokama nuotraukų konsultacija internetu.',['Plaukų linija','Viršugalvis','Barzda'],'Nuotraukų konsultacija','Rezultatai']}},
- clinic:{label:{en:'Clinic',ru:'Клиника'},font:'"Manrope",sans-serif',hfont:'"Playfair Display",serif',light:['#F4EFE6','#3A0F19','#5B1F2A','#E7CFC6'],dark:['#2a0a12','#F4EFE6','#C9A39A','#3A0F19'],
+ clinic:{label:{en:'Clinic',ru:'Клиника',et:'Kliinik',lt:'Klinika'},font:'"Manrope",sans-serif',hfont:'"Playfair Display",serif',light:['#F4EFE6','#3A0F19','#5B1F2A','#E7CFC6'],dark:['#2a0a12','#F4EFE6','#C9A39A','#3A0F19'],
   icon:'<path d="M40 14h20v26h26v20H60v26H40V60H14V40h26z"/>',
   t:{en:['Care you can see before you book.','Doctors, services and prices in one place. Booking by doctor and time, in your language.',['Doctors','Services','Reviews'],'Book an appointment','Our doctors'],
      ru:['Забота, которую видно ещё до записи.','Врачи, услуги и цены в одном месте. Запись к врачу на удобное время, на вашем языке.',['Врачи','Услуги','Отзывы'],'Записаться','Наши врачи'],
@@ -577,8 +577,8 @@ function render(){var n=NICHES[G.niche],c=n[G.mood],t=n.t[G.site],name=(nameEl.v
 function chipGroup(id,key){var el=document.getElementById(id);el.querySelectorAll('button').forEach(function(b){b.type='button';b.onclick=function(){G[key]=b.dataset.v;el.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});render()}})}
 chipGroup('gLang','site');chipGroup('gMood','mood');
 nameEl.addEventListener('input',render);cityEl.addEventListener('input',render);
-document.getElementById('gSend').addEventListener('click',function(){var n=NICHES[G.niche];var msg=(lang==='ru'?'Здравствуйте! Попробовал(а) демо на вашем сайте: ':'Hello! I tried the demo on your site: ')+(nameEl.value.trim()||defaultName[G.niche])+', '+n.label[lang]+', '+(cityEl.value.trim()||'Riga')+', '+G.site.toUpperCase()+'.';
-  try{navigator.clipboard.writeText(msg);document.getElementById('gCopied').textContent=lang==='ru'?'Текст скопирован, вставьте его в сообщение.':'Message copied, paste it into the chat.'}catch(e){}});
+document.getElementById('gSend').addEventListener('click',function(){var n=NICHES[G.niche];var msg=({ru:'Здравствуйте! Попробовал(а) демо на вашем сайте: ',et:'Tere! Proovisin teie kodulehel demot: ',lt:'Sveiki! Išbandžiau demonstraciją jūsų svetainėje: '}[lang]||'Hello! I tried the demo on your site: ')+(nameEl.value.trim()||defaultName[G.niche])+', '+n.label[lang]+', '+(cityEl.value.trim()||'Riga')+', '+G.site.toUpperCase()+'.';
+  try{navigator.clipboard.writeText(msg);document.getElementById('gCopied').textContent={ru:'Текст скопирован, вставьте его в сообщение.',et:'Tekst kopeeritud, kleepige see sõnumisse.',lt:'Tekstas nukopijuotas, įklijuokite jį į žinutę.'}[lang]||'Message copied, paste it into the chat.'}catch(e){}});
 
 /* ---------------- velvet WebGL ---------------- */
 var VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
@@ -626,7 +626,7 @@ document.querySelectorAll('canvas[data-velvet]').forEach(velvet);
 /* ---------------- init ---------------- */
 var saved=null;try{saved=localStorage.getItem('velour-lang')}catch(e){}
 layoutWork();
-setLang(saved||((navigator.language||'').toLowerCase().indexOf('ru')===0?'ru':'en'));
+var nl=(navigator.language||'').toLowerCase().slice(0,2);setLang((saved&&/^(en|ru|et|lt)$/.test(saved))?saved:({ru:'ru',et:'et',lt:'lt'}[nl]||'en'));
 all();
 requestAnimationFrame(function(){document.getElementById('hero').classList.add('ready')});
 })();
